@@ -123,6 +123,16 @@ def stage(site):
         '</div><p class="caption">Steps 01–03 use signed-in Drive search to keep private file IDs out of public Pages. Start here contains direct links. No automatic Doc-to-Sheet transfer is active.</p></section>'
     )
 
+    sharada_navigation = (
+        "<section class=\"section-card\" id=\"sharada-project-expenditure\"><h2>31 Sharada Adhikari — Project expenditure</h2><p>Fishtail Builders · Evidence intake prepared; verified expenditure pending.</p>"
+        "<p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Start here — project finance navigator ↗</a></p>"
+        "<div class=\"project-grid\">"
+        "<article class=\"project\"><h3>01 Extract</h3><p>Separate project notebook.</p><a href=\"https://drive.google.com/drive/u/0/search?q=Sharada_Adhikari_Discord_Finance_Intake_LIVE.ipynb\">Open Colab source ↗</a></article>"
+        "<article class=\"project\"><h3>02 Review</h3><p>Original evidence, separated by source.</p><a href=\"https://drive.google.com/drive/u/0/search?q=31%20Sharada%20Adhikari%20Project%20Expenditure\">Find channel review documents ↗</a></article>"
+        "<article class=\"project\"><h3>03 Prepare</h3><p>Individual clean statements for Fabin payments, Rajesh Hardware, Suvakamana Traders and P Raj Trade Concern.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Find clean statements via navigator ↗</a></article>"
+        "<article class=\"project\"><h3>04 Reconcile and register</h3><p>Use the existing finance registers; no automatic posting.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Open register links via navigator ↗</a></article>"
+        "</div><p class=\"caption\">Sign in with the authorized Google account. Raw Discord evidence and unverified figures are not published.</p></section>"
+    )
     def comparison_page():
         data=read(site/'data/plumbing-comparison.json')
         assert data['schema']=='jp.plumbing-comparison.v1' and data['source']=='REVIEWED_SHEET_SNAPSHOT'
@@ -152,7 +162,7 @@ def stage(site):
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),
-      'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
+      'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+sharada_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
       'projects.html':page('projects.html','Project accounts by organization','Existing payment and bill summaries, read directly from the working Sheets. Expand a project to view each source separately.','<div id="projectDirectory"><p>Loading project records…</p></div>'),
       'source-sheets.html':'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html#registeredWorkbookLinks"><title>Working Google Sheets</title></head><body><a href="index.html#registeredWorkbookLinks">Open the workbook galleries</a></body></html>'
     }
