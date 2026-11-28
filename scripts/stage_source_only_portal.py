@@ -119,10 +119,34 @@ def stage(site):
         '<a href="https://drive.google.com/drive/u/0/search?q=KKG%20Discord%20Evidence%20Review%20LIVE" target="_blank" rel="noopener noreferrer">Find evidence and review document ↗</a></p>'
         '<p class="caption">Google account access applies. Supporting records remain in the working Drive.</p></section>'
     )
+
+    def comparison_page():
+        data=read(site/'data/plumbing-comparison.json')
+        assert data['schema']=='jp.plumbing-comparison.v1' and data['source']=='REVIEWED_SHEET_SNAPSHOT'
+        assert re.fullmatch(r'https://docs[.]google[.]com/spreadsheets/d/[A-Za-z0-9_-]{20,160}/edit',data['url'])
+        def n(v):
+            if v is None: return 'Not confirmed'
+            s=f'{v:.2f}'.rstrip('0').rstrip('.')
+            whole,sep,frac=s.partition('.')
+            if len(whole)>3:
+                lead,tail=whole[:-3],whole[-3:]
+                parts=[]
+                while lead:
+                    parts.insert(0,lead[-2:]);lead=lead[:-2]
+                whole=','.join(parts+[tail])
+            return whole+sep+frac
+        def table(rows,basket=False):
+            cards=[]
+            for name,gross,discount,final,scope in rows:
+                reduction=('Not stated' if discount is None else (f'{discount*100:g}%' if basket else 'NPR '+n(discount)))
+                cards.append(f'<article class="project"><h3>{ESC(name)}</h3><div class="source-row">Gross or partial<strong>NPR {n(gross)}</strong></div><div class="source-row">Discount<strong>{reduction}</strong></div><div class="source-row">{"Effective basket" if basket else "Final quotation"}<strong>{("NPR "+n(final)) if final is not None else "Not confirmed"}</strong></div><p class="caption">{ESC(scope)}</p></article>')
+            return '<div class="project-grid">'+''.join(cards)+'</div>'
+        return f'<p><a href="rate-sources.html">Back to Rates</a> · <a href="{ESC(data["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Open comparison Google Sheet ↗</a></p><section class="section-card"><h2>{ESC(data["title"])}</h2><p class="caption">Final quoted amounts; incomplete totals are not ranked.</p>{table(data["groups"][0])}</section><section class="section-card"><h2>Matching-description basket</h2><p class="caption">27 provisional matches. Excludes unspecified pipe lengths, solvent volumes, ambiguous Pradip rates and unmatched accessories. Confirm brand, pressure class, tax and specifications before ordering.</p>{table(data["groups"][1],True)}</section>'
     pages={
       'index.html':page('index.html','Cost & quantity dashboard','48 working Google Sheets.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
       'rate-sources.html':page('rate-sources.html','Rates','Working rate libraries and source-derived handbook references.',gallery('rates')+(ROOT/'scripts/vendor-quotation-static.html').read_text(encoding='utf-8')+'<section class="section-card"><h2>Extracted rate handbook</h2><p class="caption">Browse original work-item descriptions, units, provisional values and source pages. Select an illustrated item to see its original scan.</p><div id="rateEvidence">Loading source evidence…</div></section>'),
       'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Reinforcement, concrete quantity takeoff and measurement sources. Engineering approval remains separate.','<div class="formula-strip"><span>V = L × B × H</span><span>Steel kg ≈ L(m) × d(mm)² / 162</span><span>Bar count = ⌈clear bar-centre span / max spacing⌉ + 1</span></div>'+'<section class="section-card"><h2>Project material &amp; work summary</h2><a href="'+ESC(groups[5]['cards'][0]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open project-wise summary workbook ↗</a><p class="caption">Values only · manual snapshot · no purchase release</p></section>'+gallery('quantity')+'<section class="section-card"><h2>Measured site work — Fishtail</h2><a href="'+ESC(groups[5]['cards'][1]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open CLEAN work measurement register ↗</a><p class="caption">Reviewed quantities, normalized units and preserved source evidence. No automatic admission of archived messages.</p></section>'),
+      'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),
       'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
@@ -179,7 +203,7 @@ def stage(site):
     assert sorted(p.name for p in site.glob('*.html'))==sorted(list(pages)+['particle-study.html'])
     assert not (site/'measurements-boq.html').exists()
     assert not (site/'projects').exists()
-    assert len(list(site.rglob('*.html')))==9
+    assert len(list(site.rglob('*.html')))==10
     print('CALCULATION STUDIO PASS: 7 working routes + source-directory redirect; 48 original links; restored reviewed PDF evidence.')
 
 if __name__=='__main__':
