@@ -525,6 +525,31 @@ def publish_business_directories(session, registry, site):
     print(f'Business directory: {len(vendors)} vendor and {len(contractors)} contractor source rows; zero amounts published')
 
 
+
+def publish_plumbing_comparison(session, registry, site):
+    file, tab, mode = registry['plumbing-quotation-comparison']
+    if tab != 'Comparison summary' or mode != 'Reviewed comparison summary':
+        raise SourceHold('Comparison source contract changed')
+    rows = sheet_rows(session, file, "'Comparison summary'!A1:E17", 'Reviewed quotation comparison')
+    if len(rows) != 17 or rows[1] != ['Vendor','Gross or partial (NPR)','Discount (NPR)','Final (NPR)','Scope'] or rows[7] != ['Vendor','Gross basket (NPR)','Discount allocation','Effective basket (NPR)','Scope']:
+        raise SourceHold('Quotation comparison headers changed')
+    groups=[]
+    for block in (rows[2:5],rows[8:11]):
+        out=[]
+        for row in block:
+            if len(row)!=5 or not isinstance(row[0],str) or not isinstance(row[4],str) or PRIVATE.search(row[0]) or PRIVATE.search(row[4]):
+                raise SourceHold('Invalid comparison label')
+            values=[None if v in ('',None) else v for v in row[1:4]]
+            if not all(v is None or (numeric(v) and v>=0) for v in values):
+                raise SourceHold('Invalid comparison number')
+            out.append([row[0],*values,row[4]])
+        if len({r[0] for r in out})!=3:
+            raise SourceHold('Comparison vendor identity mismatch')
+        groups.append(out)
+    if [r[0] for r in groups[0]] != [r[0] for r in groups[1]]:
+        raise SourceHold('Comparison vendor order mismatch')
+    write_json(site/'data/plumbing-comparison.json', {'schema':'jp.plumbing-comparison.v1','source':'REVIEWED_SHEET_SNAPSHOT','url':f'https://docs.google.com/spreadsheets/d/{file}/edit','title':rows[0][0],'groups':groups})
+
 def sync(site):
     import google.auth
     from google.auth.transport.requests import AuthorizedSession
@@ -538,6 +563,7 @@ def sync(site):
         registry = read_registry(session, worker_codes)
         publish_workbook_links(registry, site)
         publish_business_directories(session, registry, site)
+        publish_plumbing_comparison(session, registry, site)
         publish_quantity_and_projects(session, registry, site)
         try:
             publish_clean_wages(session, registry, site, worker_codes)

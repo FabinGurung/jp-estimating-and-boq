@@ -33,6 +33,7 @@ with TemporaryDirectory() as tmp:
         if kind=='contractors':
             record['project']='Fixture Project'
         payloads[f'{kind}-directory.json']=dict(schema='jp.business-directory.v1',kind=kind,source='AUTHENTICATED_SHEET_READ',readAtUtc='2026-11-27T00:00:00Z',registerUrl=url,records=[record])
+    payloads['plumbing-comparison.json']=dict(schema='jp.plumbing-comparison.v1',source='REVIEWED_SHEET_SNAPSHOT',url='https://docs.google.com/spreadsheets/d/fixture-comparison-12345678901234567890/edit',title='Fixture comparison',groups=[[['Fixture A',100,None,None,'Partial'],['Fixture B',100,30,70,'Complete'],['Fixture C',200,60,140,'Complete']],[['Fixture A',10,None,10,'Quoted'],['Fixture B',20,.3,14,'Material'],['Fixture C',30,.3,21,'Indicative']]])
     for name,value in payloads.items():
         (data/name).write_text(json.dumps(value))
     (site/'measurements-boq.html').write_text('Archived')
@@ -58,6 +59,7 @@ with TemporaryDirectory() as tmp:
     assert 'id="rateEvidence"' in (site/'rate-sources.html').read_text()
     assert (data/'contractor-summary-v0.1/page-005.jpg').is_file()
     assert len(json.loads((data/'contractor-work-items.v0.1.json').read_text())['items'])==158
+    assert 'Fixture comparison' in (site/'rate-comparisons.html').read_text()
     assert 'Fixture Vendor' in (site/'vendors.html').read_text()
     assert 'Fixture Contractor' in (site/'contractors.html').read_text()
     assert 'Fixture Vendor' not in (site/'finance.html').read_text()
