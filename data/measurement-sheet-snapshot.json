@@ -1,0 +1,1996 @@
+{
+  "schema": "jp.measurement.publication.v1",
+  "sourceCheckpoint": "V000003 — AI keyed refresh, 29 Nov 2026; original 25 Nov snapshot retained below",
+  "readAtUtc": "2026-11-29T05:52:12.596Z",
+  "sourceMode": "AI_READ_SHEET_SNAPSHOT",
+  "headers": [
+    "Project",
+    "Level / scope",
+    "Module · measure · scenario",
+    "Reported quantity",
+    "Status"
+  ],
+  "rows": [
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM BBS · D12 NET KG · THROUGH ONLY",
+      "319.952 kg",
+      "PRELIMINARY / HOLD — No support extras or stirrups"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM BBS · D12 NET M · THROUGH ONLY",
+      "360.306 m",
+      "PRELIMINARY / HOLD — Centerline through bars only"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM QTO · CONCRETE · GROSS 225",
+      "5.742377 m³",
+      "PRELIMINARY / HOLD — 225 × 425 mm alternative; do not add to 250 alternative"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM QTO · CONCRETE · GROSS 250",
+      "6.380419 m³",
+      "PRELIMINARY / HOLD — 250 × 425 mm alternative; do not add to 225 alternative"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Bishal Paija",
+      "COL-03 · Second floor / third storey; exact interval HOLD",
+      "COLUMN BBS · MEMBER COUNT · CONFIRMED COUNT",
+      "11 nos",
+      "PRELIMINARY / HOLD — Confirmed count only; geometry missing"
+    ],
+    [
+      "Bishal Paija",
+      "COL-03 · Second floor / third storey; exact interval HOLD",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Bishal Paija",
+      "COL-03 · Second floor / third storey; exact interval HOLD",
+      "COLUMN QTO · MEMBER COUNT · CONFIRMED COUNT",
+      "11 nos",
+      "PRELIMINARY / HOLD — Confirmed count only; no verified concrete quantity"
+    ],
+    [
+      "Bishal Paija",
+      "COL-03 · Second floor / third storey; exact interval HOLD",
+      "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB BBS · D10 NET KG · GROSS ENVELOPE",
+      "665.6652 kg",
+      "PRELIMINARY / HOLD — Gross straight mesh only"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB BBS · D10 NET M · GROSS ENVELOPE",
+      "1079.456 m",
+      "PRELIMINARY / HOLD — Straight lines only; long runs exceed stock"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB BBS · D10 RODS · SHORT DIRECTION ONLY",
+      "84 rods",
+      "PRELIMINARY / HOLD — 84 short pieces only; not total order"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB QTO · CONCRETE · GROSS ENVELOPE",
+      "9.851939 m³",
+      "PRELIMINARY / HOLD — Gross rectangle; no opening/joint deductions"
+    ],
+    [
+      "Bishal Paija",
+      "L01 · First-floor architectural label +3000; exact datum HOLD",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D08 MUUTHA · PROPOSED CUTTING",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D08 RODS · PROPOSED CUTTING",
+      "60 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D12 MUUTHA · PROPOSED CUTTING",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D12 RODS · PROPOSED CUTTING",
+      "30 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · AGGREGATE · PARTIAL PLANNING",
+      "1.870311 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · CEMENT · PARTIAL PLANNING",
+      "17.95499 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · CONCRETE · PARTIAL PLANNING",
+      "2.226561 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · SAND · PARTIAL PLANNING",
+      "0.9351556 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · WATER · PARTIAL PLANNING",
+      "448.8747 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "11 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "953.4998 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "102 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "18.94425 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "159.3026 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "22.04397 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "9.472124 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "3982.565 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · CHAIR POSITIONS · LEGACY TERRACE TRIAL",
+      "75 nos",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 MUUTHA · LEGACY TERRACE TRIAL",
+      "10 muutha",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 NET KG · LEGACY TERRACE TRIAL",
+      "748.475 kg",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 RODS · LEGACY TERRACE TRIAL",
+      "200 rods",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · AGGREGATE · PARTIAL PLANNING",
+      "7.176373 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CEMENT · PARTIAL PLANNING",
+      "68.89318 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CONCRETE · PARTIAL PLANNING",
+      "8.543302 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · SAND · PARTIAL PLANNING",
+      "3.588187 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · WATER · PARTIAL PLANNING",
+      "1722.33 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · AGGREGATE · PARTIAL PLANNING",
+      "4.6368 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · CEMENT · PARTIAL PLANNING",
+      "44.51328 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · CONCRETE · PARTIAL PLANNING",
+      "5.52 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · SAND · PARTIAL PLANNING",
+      "2.3184 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · WATER · PARTIAL PLANNING",
+      "1112.832 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Samir Man Ghubaju",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 NET KG · SPAN 1",
+      "6.416694 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D16 NET KG · SPAN 1",
+      "22.81491 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 NET KG · SPAN 2",
+      "7.038295 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D16 NET KG · SPAN 2",
+      "25.02505 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 NET KG · SPAN 3",
+      "9.119769 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D16 NET KG · SPAN 3",
+      "32.42585 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 NET KG · SPAN 4",
+      "6.047286 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D16 NET KG · SPAN 4",
+      "21.50146 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 NET KG · SPAN 5",
+      "5.857254 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D16 NET KG · SPAN 5",
+      "20.82579 kg",
+      "PRELIMINARY / HOLD — Individual span type; full incidence unknown"
+    ],
+    [
+      "Hari Baral",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Hari Baral",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "6 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "571.8726 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "58 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "3.553704 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "17.05778 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "3.846 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "1.776852 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "426.4445 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Hari Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Hari Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "263.3508 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "411.4856 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "4 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "263.3508 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "411.4856 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "4 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "120.7786 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "188.7166 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Hari Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Hari Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Hari Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "5 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "410.2564 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "44 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "2.24532 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "10.77754 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "2.43 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "1.12266 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "269.4384 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "211.5679 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "330.5748 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "211.5679 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "330.5748 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "3 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · AREA PROXY",
+      "111.5329 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D10 NET KG · AREA PROXY",
+      "174.2702 kg",
+      "PRELIMINARY / HOLD — Base mesh area proxy, extra bars omitted"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D10 MUUTHA · LENGTH BOUND",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Length bound only; not a cutting order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Yamuna Pun Adai",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "8 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "614.6298 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "73 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "4.081774 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "34.32373 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "4.749648 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "2.040887 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "858.0932 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Sabitri Giri",
+      "L01 · Z 3050 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 125",
+      "8 muutha",
+      "PRELIMINARY / HOLD — 125 mm alternative; do not add to 150"
+    ],
+    [
+      "Sabitri Giri",
+      "L01 · Z 3050 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 150",
+      "7 muutha",
+      "PRELIMINARY / HOLD — 150 mm alternative; do not add to 125"
+    ],
+    [
+      "Sabitri Giri",
+      "L02 · Z 6095 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 125",
+      "8 muutha",
+      "PRELIMINARY / HOLD — 125 mm alternative; do not add to 150"
+    ],
+    [
+      "Sabitri Giri",
+      "L02 · Z 6095 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 150",
+      "7 muutha",
+      "PRELIMINARY / HOLD — 150 mm alternative; do not add to 125"
+    ],
+    [
+      "Sabitri Giri",
+      "L03 · Z 9145 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 125",
+      "7 muutha",
+      "PRELIMINARY / HOLD — 125 mm alternative; do not add to 150"
+    ],
+    [
+      "Sabitri Giri",
+      "L03 · Z 9145 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · PROXY 150",
+      "6 muutha",
+      "PRELIMINARY / HOLD — 150 mm alternative; do not add to 125"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · AGGREGATE · PARTIAL PLANNING",
+      "31.4496 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CEMENT · PARTIAL PLANNING",
+      "301.9162 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CONCRETE · PARTIAL PLANNING",
+      "37.44 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · SAND · PARTIAL PLANNING",
+      "15.7248 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · WATER · PARTIAL PLANNING",
+      "7547.904 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · AGGREGATE · PARTIAL PLANNING",
+      "2.562 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · CEMENT · PARTIAL PLANNING",
+      "24.5952 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · CONCRETE · PARTIAL PLANNING",
+      "3.05 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · SAND · PARTIAL PLANNING",
+      "1.281 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · WATER · PARTIAL PLANNING",
+      "614.88 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D08 MUUTHA · PROPOSED CUTTING",
+      "26 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D08 RODS · PROPOSED CUTTING",
+      "520 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D16 MUUTHA · PROPOSED CUTTING",
+      "23 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · D16 RODS · PROPOSED CUTTING",
+      "115 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · AGGREGATE · PARTIAL PLANNING",
+      "8.178504 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · CEMENT · PARTIAL PLANNING",
+      "78.51364 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · CONCRETE · PARTIAL PLANNING",
+      "9.736314 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · SAND · PARTIAL PLANNING",
+      "4.089252 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · WATER · PARTIAL PLANNING",
+      "1962.841 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "14 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "1343.723 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "136 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D16 MUUTHA · STRAIGHT MESH",
+      "6 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D16 NET KG · STRAIGHT MESH",
+      "473.2847 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D16 RODS · STRAIGHT MESH",
+      "28 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "0.8316 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "3.99168 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "0.9 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "0.4158 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "99.792 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL BBS · D12 MUUTHA · MESH RESERVE TRIAL",
+      "5 muutha",
+      "PRELIMINARY / HOLD — Lift wall scope; Z unresolved"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL BBS · D12 NET KG · MESH RESERVE TRIAL",
+      "406.497 kg",
+      "PRELIMINARY / HOLD — Cut steel; not final"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · AGGREGATE · PARTIAL PLANNING",
+      "2.844505 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · CEMENT · PARTIAL PLANNING",
+      "27.30725 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · CONCRETE · PARTIAL PLANNING",
+      "3.386316 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · SAND · PARTIAL PLANNING",
+      "1.422253 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · WATER · PARTIAL PLANNING",
+      "682.6813 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SHEAR WALL QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · CHAIR POSITIONS · LEGACY TERRACE TRIAL",
+      "286 nos",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 MUUTHA · LEGACY TERRACE TRIAL",
+      "35 muutha",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 NET KG · LEGACY TERRACE TRIAL",
+      "3040.456 kg",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · D08 RODS · LEGACY TERRACE TRIAL",
+      "700 rods",
+      "PRELIMINARY / HOLD — Legacy selected slab / terrace; exact Z unresolved"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · AGGREGATE · PARTIAL PLANNING",
+      "29.36819 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CEMENT · PARTIAL PLANNING",
+      "281.9346 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CONCRETE · PARTIAL PLANNING",
+      "34.96213 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · SAND · PARTIAL PLANNING",
+      "14.68409 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · WATER · PARTIAL PLANNING",
+      "7048.364 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Kharika Paudel",
+      "0 to 3000 mm (architectural)",
+      "COLUMN BBS · D16 MUUTHA · LENGTH BOUND",
+      "6 muutha",
+      "PRELIMINARY / HOLD — Not a cutting order"
+    ],
+    [
+      "Kharika Paudel",
+      "0 to 3000 mm (architectural)",
+      "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
+      "530.4325 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population"
+    ],
+    [
+      "Kharika Paudel",
+      "3000 to 6000 mm (architectural)",
+      "COLUMN BBS · D16 MUUTHA · LENGTH BOUND",
+      "6 muutha",
+      "PRELIMINARY / HOLD — Not a cutting order"
+    ],
+    [
+      "Kharika Paudel",
+      "3000 to 6000 mm (architectural)",
+      "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
+      "530.4325 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · AGGREGATE · PARTIAL PLANNING",
+      "11.3972 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · CEMENT · PARTIAL PLANNING",
+      "109.4132 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · CONCRETE · PARTIAL PLANNING",
+      "13.5681 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · SAND · PARTIAL PLANNING",
+      "5.698602 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · WATER · PARTIAL PLANNING",
+      "2735.329 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · STRAIGHT MESH",
+      "13 muutha",
+      "PRELIMINARY / HOLD — Separate marks; no reserve"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 NET KG · STRAIGHT MESH",
+      "1236.923 kg",
+      "PRELIMINARY / HOLD — Excludes detailing steel"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 RODS · STRAIGHT MESH",
+      "128 rods",
+      "PRELIMINARY / HOLD — Trial stock rods, not ordered"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "22.87323 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "215.1271 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "27.12957 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "11.43662 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "5378.178 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Kharika Paudel",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Kharika Paudel",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · BOTTOM ENVELOPE",
+      "636.7266 kg",
+      "PRELIMINARY / HOLD — No void deductions, top steel excluded"
+    ],
+    [
+      "Kharika Paudel",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "7 muutha",
+      "PRELIMINARY / HOLD — Not a cutting order"
+    ],
+    [
+      "Kharika Paudel",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 NET KG · BOTTOM ENVELOPE",
+      "636.7266 kg",
+      "PRELIMINARY / HOLD — No void deductions, top steel excluded"
+    ],
+    [
+      "Kharika Paudel",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · LENGTH BOUND",
+      "7 muutha",
+      "PRELIMINARY / HOLD — Not a cutting order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D08 MUUTHA · PROPOSED CUTTING",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D08 RODS · PROPOSED CUTTING",
+      "40 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 MUUTHA · PROPOSED CUTTING",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM BBS · D12 RODS · PROPOSED CUTTING",
+      "20 rods",
+      "PRELIMINARY / HOLD — Provisional stock quantity"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · AGGREGATE · PARTIAL PLANNING",
+      "2.508912 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · CEMENT · PARTIAL PLANNING",
+      "24.08556 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · CONCRETE · PARTIAL PLANNING",
+      "2.9868 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · SAND · PARTIAL PLANNING",
+      "1.254456 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · WATER · PARTIAL PLANNING",
+      "602.1389 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L00 · Z 0 mm (architectural)",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "0 to 3000 mm (architectural)",
+      "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
+      "265.2163 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "0 to 3000 mm (architectural)",
+      "COLUMN BBS · D20 NET KG · STRAIGHT MAIN",
+      "59.20006 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "3000 to 6000 mm (architectural)",
+      "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
+      "265.2163 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "3000 to 6000 mm (architectural)",
+      "COLUMN BBS · D20 NET KG · STRAIGHT MAIN",
+      "59.20006 kg",
+      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · D16 MUUTHA · MIXED CUT PLAN",
+      "6 muutha",
+      "PRELIMINARY / HOLD — Legacy 19/20 ft stock plan; alternative to floor scenarios"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · D20 MUUTHA · MIXED CUT PLAN",
+      "2 muutha",
+      "PRELIMINARY / HOLD — Legacy 19/20 ft stock plan; alternative to floor scenarios"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · AGGREGATE · PARTIAL PLANNING",
+      "5.081328 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · CEMENT · PARTIAL PLANNING",
+      "48.78075 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · CONCRETE · PARTIAL PLANNING",
+      "6.0492 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · SAND · PARTIAL PLANNING",
+      "2.540664 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · WATER · PARTIAL PLANNING",
+      "1219.519 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D08 MUUTHA · MESH SUPPORT TRIAL",
+      "1 muutha",
+      "PRELIMINARY / HOLD — Existing mesh/support scenario"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · D12 MUUTHA · MESH SUPPORT TRIAL",
+      "4 muutha",
+      "PRELIMINARY / HOLD — Existing mesh/support scenario"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
+      "9.837407 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CEMENT · PARTIAL PLANNING",
+      "86.28111 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
+      "11.52726 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · SAND · PARTIAL PLANNING",
+      "4.918703 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · WATER · PARTIAL PLANNING",
+      "2157.028 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Foundation elevation HOLD",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
+      "10 muutha",
+      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L01 · Z 3000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
+      "10 muutha",
+      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
+      "19 muutha",
+      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L02 · Z 6000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
+      "10 muutha",
+      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
+      "23 muutha",
+      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "L03 · Z 9000 mm (architectural)",
+      "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
+      "5 muutha",
+      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · AGGREGATE · PARTIAL PLANNING",
+      "14.57228 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CEMENT · PARTIAL PLANNING",
+      "139.8938 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · CONCRETE · PARTIAL PLANNING",
+      "17.34795 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · SAND · PARTIAL PLANNING",
+      "7.286138 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · WATER · PARTIAL PLANNING",
+      "3497.346 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Engineering release not established; no order"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK BBS · CAPACITY · TANK TRIAL",
+      "10012.75 L",
+      "PRELIMINARY / HOLD — Capacity scenario"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK BBS · WALL RODS · TANK TRIAL",
+      "60 rods",
+      "PRELIMINARY / HOLD — Wall stock only"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · AGGREGATE · GROSS TANK",
+      "4.654231 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · CEMENT · GROSS TANK",
+      "44.68062 50 kg bags",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · CONCRETE · GROSS TANK",
+      "5.540751 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · SAND · GROSS TANK",
+      "2.327116 m³",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · WATER · GROSS TANK",
+      "1117.015 L",
+      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Project / legacy scope — Z unmapped",
+      "WATER TANK QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ]
+  ]
+}

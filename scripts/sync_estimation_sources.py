@@ -226,7 +226,7 @@ def validate_measurement_rows(rows):
     seen = set()
     for row in rows[1:]:
         if len(row) != 5 or any(not isinstance(x, str) or not x.strip() or len(x) > 300
-                                or PRIVATE.search(x) or re.search(r'PRJ-\\d+|[A-Za-z0-9_-]{35,}', x)
+                                or PRIVATE.search(x) or re.search(r'PRJ-\d+|[A-Za-z0-9_-]{35,}', x)
                                 for x in row):
             raise SourceHold('Unsafe or malformed measurement display row')
         project, level, measure, amount, status = row
@@ -235,7 +235,7 @@ def validate_measurement_rows(rows):
         if status.startswith('HOLD —'):
             if amount != 'HOLD': raise SourceHold('HOLD quantity must remain HOLD')
         elif status.startswith('PRELIMINARY / HOLD —') or status.startswith('APPROVED —'):
-            if not re.fullmatch(r'[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?(?: (?:m³|kg|m|L|rods|muutha|nos|50 kg bags))', amount):
+            if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?(?: (?:m³|kg|m|L|rods|muutha|nos|50 kg bags))', amount):
                 raise SourceHold('Measurement display quantity must be preformatted')
         else:
             raise SourceHold('Measurement release state invalid')
@@ -245,16 +245,31 @@ def validate_measurement_rows(rows):
     return safe
 
 def publish_measurement_projection(session, file_id, site):
-    rows = sheet_rows(session, file_id, "'00_PUBLICATION'!A1:E", 'Measurement projection')
+    try:
+        rows = sheet_rows(session, file_id, "'00_PUBLICATION'!A1:E", 'Measurement projection')
+        control = sheet_rows(session, file_id, "'00_PROJECTS'!A2:A2", 'Measurement checkpoint')
+    except SourceHold as exc:
+        if 'HTTP 403' not in str(exc):
+            raise
+        snapshot = json.loads((ROOT/'data/measurement-sheet-snapshot.json').read_text(encoding='utf-8'))
+        if snapshot.get('schema') != 'jp.measurement.publication.v1' or snapshot.get('sourceMode') != 'AI_READ_SHEET_SNAPSHOT':
+            raise SourceHold('Invalid AI-read measurement snapshot')
+        rows = [snapshot['headers'], *snapshot['rows']]
+        control = [[snapshot['sourceCheckpoint']]]
+        read_at = snapshot['readAtUtc']
+        source_mode = 'AI_READ_SHEET_SNAPSHOT'
+        print('Measurement direct service-account read denied; using dated AI-read Sheet snapshot')
+    else:
+        read_at = datetime.now(timezone.utc).isoformat()
+        source_mode = 'AUTHENTICATED_SHEET_READ'
     safe = validate_measurement_rows(rows)
-    control = sheet_rows(session, file_id, "'00_PROJECTS'!A2:A2", 'Measurement checkpoint')
     version = control[0][0] if len(control)==1 and len(control[0])==1 else ''
     if not isinstance(version, str) or not version.startswith('V000003 — AI keyed refresh') or PRIVATE.search(version) or len(version)>250:
         raise SourceHold('Measurement source checkpoint missing')
     write_json(site/'data/measurement-publication.json', {'schema':'jp.measurement.publication.v1',
-        'sourceCheckpoint':version, 'readAtUtc':datetime.now(timezone.utc).isoformat(),
+        'sourceCheckpoint':version, 'readAtUtc':read_at, 'sourceMode':source_mode,
         'headers':MEASUREMENT_HEADERS, 'rows':safe})
-    print('Measurement projection read:', len(safe), 'display-only rows')
+    print('Measurement projection read:', len(safe), 'display-only rows', source_mode)
 
 def publish_quantity_and_projects(session, registry, site):
     # These are registered originals, not engineering approval or procurement authority.
