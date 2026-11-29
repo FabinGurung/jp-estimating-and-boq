@@ -215,6 +215,47 @@ def publish_workbook_links(registry, site):
 
 
 
+MEASUREMENT_HEADERS = ['Project', 'Level / scope', 'Module · measure · scenario', 'Reported quantity', 'Status']
+
+def validate_measurement_rows(rows):
+    # Values-only, owner-authorized planning projection. Never read raw private
+    # calculation sheets into Pages or perform measurement arithmetic here.
+    if not rows or rows[0] != MEASUREMENT_HEADERS or not 1 <= len(rows)-1 <= 20000:
+        raise SourceHold('Measurement projection headers or row count invalid')
+    safe = []
+    seen = set()
+    for row in rows[1:]:
+        if len(row) != 5 or any(not isinstance(x, str) or not x.strip() or len(x) > 300
+                                or PRIVATE.search(x) or re.search(r'PRJ-\\d+|[A-Za-z0-9_-]{35,}', x)
+                                for x in row):
+            raise SourceHold('Unsafe or malformed measurement display row')
+        project, level, measure, amount, status = row
+        if not re.match(r'^(SLAB|BEAM|COLUMN|FOOTING|STAIRCASE|SHEAR WALL|WATER TANK) (BBS|QTO) · ', measure):
+            raise SourceHold('Unexpected measurement module')
+        if status.startswith('HOLD —'):
+            if amount != 'HOLD': raise SourceHold('HOLD quantity must remain HOLD')
+        elif status.startswith('PRELIMINARY / HOLD —') or status.startswith('APPROVED —'):
+            if not re.fullmatch(r'[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?(?: (?:m³|kg|m|L|rods|muutha|nos|50 kg bags))', amount):
+                raise SourceHold('Measurement display quantity must be preformatted')
+        else:
+            raise SourceHold('Measurement release state invalid')
+        key = tuple(row)
+        if key in seen: raise SourceHold('Duplicate public measurement row')
+        seen.add(key); safe.append(row)
+    return safe
+
+def publish_measurement_projection(session, file_id, site):
+    rows = sheet_rows(session, file_id, "'00_PUBLICATION'!A1:E", 'Measurement projection')
+    safe = validate_measurement_rows(rows)
+    control = sheet_rows(session, file_id, "'00_PROJECTS'!A2:A2", 'Measurement checkpoint')
+    version = control[0][0] if len(control)==1 and len(control[0])==1 else ''
+    if not isinstance(version, str) or not version.startswith('V000003 — AI keyed refresh') or PRIVATE.search(version) or len(version)>250:
+        raise SourceHold('Measurement source checkpoint missing')
+    write_json(site/'data/measurement-publication.json', {'schema':'jp.measurement.publication.v1',
+        'sourceCheckpoint':version, 'readAtUtc':datetime.now(timezone.utc).isoformat(),
+        'headers':MEASUREMENT_HEADERS, 'rows':safe})
+    print('Measurement projection read:', len(safe), 'display-only rows')
+
 def publish_quantity_and_projects(session, registry, site):
     # These are registered originals, not engineering approval or procurement authority.
     bbs_ids = [
@@ -264,7 +305,8 @@ def publish_quantity_and_projects(session, registry, site):
     material_id, material_tab, material_mode = registry['project-materials']
     if material_id != '1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI' or material_tab != '00_PROJECTS' or material_mode != 'Manual summary':
         raise SourceHold('Project materials workbook identity changed')
-    material_card = {'key':'project-materials','title':'Project Material & Work Summary','detail':'Values-only manual snapshot; no purchase release','url':f'https://docs.google.com/spreadsheets/d/{material_id}/edit'}
+    publish_measurement_projection(session, material_id, site)
+    material_card = {'key':'project-materials','title':'Project Material & Work Summary','detail':'AI-maintained keyed source snapshot; no purchase release','url':f'https://docs.google.com/spreadsheets/d/{material_id}/edit'}
     write_json(site / 'data/quantity-workbook-links.json', {'groups': [
         {'key': 'bbs', 'title': 'Reinforcement BBS', 'cards': cards},
         {'key': 'concrete', 'title': 'Concrete Quantity Takeoff', 'cards': concrete_cards},

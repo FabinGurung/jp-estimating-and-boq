@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from stage_source_only_portal import stage
-from sync_estimation_sources import WORKBOOK_GROUPS
+from sync_estimation_sources import WORKBOOK_GROUPS, MEASUREMENT_HEADERS, validate_measurement_rows, SourceHold
 
 with TemporaryDirectory() as tmp:
     site=Path(tmp)
@@ -34,6 +34,15 @@ with TemporaryDirectory() as tmp:
             record['project']='Fixture Project'
         payloads[f'{kind}-directory.json']=dict(schema='jp.business-directory.v1',kind=kind,source='AUTHENTICATED_SHEET_READ',readAtUtc='2026-11-27T00:00:00Z',registerUrl=url,records=[record])
     payloads['plumbing-comparison.json']=dict(schema='jp.plumbing-comparison.v1',source='REVIEWED_SHEET_SNAPSHOT',url='https://docs.google.com/spreadsheets/d/fixture-comparison-12345678901234567890/edit',title='Fixture comparison',groups=[[['Fixture A',100,None,None,'Partial'],['Fixture B',100,30,70,'Complete'],['Fixture C',200,60,140,'Complete']],[['Fixture A',10,None,10,'Quoted'],['Fixture B',20,.3,14,'Material'],['Fixture C',30,.3,21,'Indicative']]])
+    fixture_row=['Fixture Project','Z +3000 mm','SLAB BBS · D08 MUUTHA · TRIAL','3 muutha','PRELIMINARY / HOLD — not order']
+    assert validate_measurement_rows([MEASUREMENT_HEADERS,fixture_row])==[fixture_row]
+    for bad in ([*fixture_row[:3],'3 muutha','HOLD — blocked'],['PRJ-000001',*fixture_row[1:]]):
+        try:
+            validate_measurement_rows([MEASUREMENT_HEADERS,bad])
+            raise AssertionError('Unsafe measurement row accepted')
+        except SourceHold:
+            pass
+    payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',headers=MEASUREMENT_HEADERS,rows=[fixture_row])
     for name,value in payloads.items():
         (data/name).write_text(json.dumps(value))
     (site/'measurements-boq.html').write_text('Archived')
@@ -76,6 +85,9 @@ with TemporaryDirectory() as tmp:
     assert 'N / PAGE' not in (site/'index.html').read_text()
     assert 'W / SECTIONS' not in (site/'index.html').read_text()
     assert len(json.loads((data/'quantity-links.json').read_text())['groups']) == 2
+    assert 'id="measurement-control"' in (site/'quantity-workbooks.html').read_text()
+    assert '3 muutha' in (site/'quantity-workbooks.html').read_text()
+    assert 'PRELIMINARY / HOLD' in (site/'quantity-workbooks.html').read_text()
     assert 'Measured site work — Fishtail' in (site/'quantity-workbooks.html').read_text()
     assert 'Open CLEAN work measurement register' in (site/'quantity-workbooks.html').read_text()
     assert 'source-gallery.js' not in (site/'index.html').read_text()
