@@ -162,7 +162,7 @@ def stage(site):
         assert directory['schema']=='jp.measurement.links.v1'
         projects={}
         for name,item,kind,url in directory['rows']:
-            assert re.fullmatch(r'https://docs\\.google\\.com/spreadsheets/d/[A-Za-z0-9_-]+/edit#gid=\\d+(?:&range=[A-Z0-9:]+)?',url)
+            assert re.fullmatch(r'https://docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]+/edit#gid=\d+(?:&range=[A-Z0-9:]+)?',url)
             projects.setdefault(name,{}).setdefault(item,{})[kind]=url
         def link(url,label):
             return '<a href="'+ESC(url,quote=True)+'" target="_blank" rel="noopener noreferrer">'+ESC(label)+'</a>'
