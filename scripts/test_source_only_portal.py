@@ -55,7 +55,7 @@ with TemporaryDirectory() as tmp:
     assert {c['key'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards']} >= {'bbs-column','bbs-footing','bbs-water-tank'}
     assert any(c['key']=='bbs-water-tank' and 'no purchase release' in c['detail'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards'])
     assert any(g['key']=='concrete' and len(g['cards'])==7 for g in json.loads((data/'quantity-links.json').read_text())['groups'])
-    assert "group.key==='concrete'" in (site/'portal-carousels.js').read_text()
+    assert 'rotateY' in (site/'portal-carousels.js').read_text()
     assert 'id="homeOverview"' in (site/'index.html').read_text()
     assert 'id="approvedWorkbookGalleries"' not in (site/'index.html').read_text()
     assert 'id="registerDirectory"' in (site/'finance.html').read_text()
@@ -86,6 +86,8 @@ with TemporaryDirectory() as tmp:
     assert 'W / SECTIONS' not in (site/'index.html').read_text()
     assert len(json.loads((data/'quantity-links.json').read_text())['groups']) == 2
     assert 'id="measurement-control"' in (site/'quantity-workbooks.html').read_text()
+    assert 'id="measurement-navigation"' in (site/'quantity-workbooks.html').read_text()
+    assert 'Member register' in (site/'quantity-workbooks.html').read_text()
     assert '3 muutha' in (site/'quantity-workbooks.html').read_text()
     assert 'PRELIMINARY / HOLD' in (site/'quantity-workbooks.html').read_text()
     assert 'Measured site work — Fishtail' in (site/'quantity-workbooks.html').read_text()

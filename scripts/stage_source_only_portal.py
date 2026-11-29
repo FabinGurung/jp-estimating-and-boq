@@ -87,9 +87,8 @@ def stage(site):
       "const expected = JSON.parse(root.dataset.expected);")
     js=js.replace("data.groups.length!==3","data.groups.length!==expected.length")
     js=js.replace("fetch('data/estimating-workbook-links.json',{cache:'no-store'})","fetch(root.dataset.json,{cache:'no-store'})")
-    # Only the concrete gallery uses a planar curved path, not 3D rotation.
-    js=js.replace("card.style.transform='translateX(-50%) translate3d('+radius*Math.sin(r)+'px,0,'+radius*(Math.cos(r)-1)+'px) rotateY('+angle+'deg)';", "card.style.transform=group.key==='concrete'?'translateX(-50%) translate('+radius*Math.sin(r)+'px,'+(20*(1-Math.cos(r)))+'px) scale('+Math.max(.65,1-Math.abs(d)*.14)+')':'translateX(-50%) translate3d('+radius*Math.sin(r)+'px,0,'+radius*(Math.cos(r)-1)+'px) rotateY('+angle+'deg)';")
-    assert 'root.dataset.json' in js and 'root.dataset.expected' in js and "group.key==='concrete'" in js
+    # All workbook groups use the established cylindrical arc.
+    assert 'root.dataset.json' in js and 'root.dataset.expected' in js
     def gallery(key):
         expected=json.dumps([[g['key'],len(g['cards'])] for g in variants[key]],separators=(',',':'))
         return f'<section id="registeredWorkbookLinks"><div id="approvedWorkbookGalleries" data-json="data/{key}-links.json" data-expected="{ESC(expected,quote=True)}"><p data-workbook-loading>Loading working Google Sheets…</p></div></section>'
@@ -158,6 +157,24 @@ def stage(site):
     measurement = read(site/'data/measurement-publication.json')
     assert measurement['schema']=='jp.measurement.publication.v1'
     assert measurement['headers']==['Project','Level / scope','Module · measure · scenario','Reported quantity','Status']
+    def measurement_navigation():
+        directory=read(ROOT/'data/measurement-project-links.json')
+        assert directory['schema']=='jp.measurement.links.v1'
+        projects={}
+        for name,item,kind,url in directory['rows']:
+            assert re.fullmatch(r'https://docs\\.google\\.com/spreadsheets/d/[A-Za-z0-9_-]+/edit#gid=\\d+(?:&range=[A-Z0-9:]+)?',url)
+            projects.setdefault(name,{}).setdefault(item,{})[kind]=url
+        def link(url,label):
+            return '<a href="'+ESC(url,quote=True)+'" target="_blank" rel="noopener noreferrer">'+ESC(label)+'</a>'
+        master='https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid='
+        entries=[('Levels',980101),('Modules',980102),('Project coverage',980103),('Fact scope',980104),('Fact values',980105),('Project quantities',980106),('Reviewed totals',980107),('Member register',980201),('Member inputs',980202),('Bar marks',980203),('Concrete components',980204),('Project worksheet links',980206)]
+        links=' · '.join(link(master+str(gid),name) for name,gid in entries)
+        folders=[('Control and engines','1zlFjCYNw5HeZTjBq21057gElM1XPIkiV'),('Reinforcement BBS','13THAPYNSAPUjtE78xzWz5m0ZHrt-UtTE'),('Concrete QTO','1GYMm_g7a9VV7MppEKrR-cw_WWYI2yPN5'),('Project summaries','1Qwlmx0jmxgMCuTmgqJfhri11e0UvFOE7'),('Derived figures','1P13ScW9igza4_iBTop8npdsXwJK4pO_5')]
+        groups=[]
+        for name,items in projects.items():
+            trs=''.join('<tr><td>'+ESC(item.replace('_',' '))+'</td><td>'+ (link(kinds['BBS'],'Open BBS') if 'BBS' in kinds else '—')+'</td><td>'+(link(kinds['QTO'],'Open QTO') if 'QTO' in kinds else '—')+'</td></tr>' for item,kinds in items.items())
+            groups.append('<details class="source-group"><summary>'+ESC(name)+'</summary><table class="measurement-table" style="width:100%;border-collapse:collapse"><thead><tr><th>Structure</th><th>Reinforcement</th><th>Concrete</th></tr></thead><tbody>'+trs+'</tbody></table></details>')
+        return '<section class="section-card" id="measurement-navigation"><h2>Measurement source directory</h2><p>'+' · '.join(link('https://drive.google.com/drive/folders/'+fid,name) for name,fid in folders)+'</p><h3>Calculation registers</h3><p>'+links+'</p><h3>Project worksheets</h3>'+''.join(groups)+'</section>'
     def measurement_view():
         # Pure rendering: all quantities and statuses already come from Sheets.
         project_rows = {}
@@ -166,13 +183,13 @@ def stage(site):
             project_rows.setdefault(row[0],[]).append(row[1:])
         blocks=[]
         for name, rows in project_rows.items():
-            body=''.join('<tr><td>'+ESC(level)+'</td><td>'+ESC(measure)+'</td><td><strong>'+ESC(amount)+'</strong><small style="display:block;color:#607166">'+ESC(status)+'</small></td></tr>' for level,measure,amount,status in rows)
+            body=''.join('<tr><td>'+ESC(level)+'</td><td>'+ESC(measure)+'</td><td><strong>'+ESC(amount)+'</strong><small style="display:block;color:#607166">'+ESC(status.split(' — ',1)[0])+'</small></td></tr>' for level,measure,amount,status in rows)
             blocks.append('<details class="source-group"><summary>'+ESC(name)+'</summary><div style="overflow:auto"><table class="measurement-table" style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr><th>Level / scope</th><th>Measure / scenario</th><th>Reported amount / status</th></tr></thead><tbody>'+body+'</tbody></table></div></details>')
-        return '<section class="section-card" id="measurement-control"><h2>Measurement control tower</h2><p class="caption">'+ESC(measurement['sourceCheckpoint'])+'<br>Source read ('+ESC(measurement.get('sourceMode','AUTHENTICATED_SHEET_READ'))+'): '+ESC(measurement['readAtUtc'])+' · Values only. Preliminary, cumulative and alternative quantities are NOT additive or orders.</p><p><a href="https://drive.google.com/drive/folders/1fu6AnmvmhcobkS8RBAoGsJVDOGncZDK_">Measurement Drive</a> · <a href="https://docs.google.com/document/d/1Uda0m-ktGIG38u3X8-WheB_PKgIY8FrH27C0fkyEero/edit">Control protocol</a> · <a href="https://docs.google.com/document/d/1nHE776kWc0XTYQ0JDUk_Wbg5sKkVtkW9DU44fqazvk0/edit">Python kernel</a> · <a href="https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid=980106">Source display rows</a></p>'+''.join(blocks)+'</section>'
+        return '<section class="section-card" id="measurement-control"><h2>Measurement control tower</h2><p class="caption">'+'Preliminary, cumulative and alternative quantities are NOT additive or orders.</p><p><a href="https://drive.google.com/drive/folders/1fu6AnmvmhcobkS8RBAoGsJVDOGncZDK_">Measurement Drive</a> · <a href="https://docs.google.com/document/d/1Uda0m-ktGIG38u3X8-WheB_PKgIY8FrH27C0fkyEero/edit">Control protocol</a> · <a href="https://docs.google.com/document/d/1nHE776kWc0XTYQ0JDUk_Wbg5sKkVtkW9DU44fqazvk0/edit">Python kernel</a> · <a href="https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid=980106">Source display rows</a></p>'+''.join(blocks)+'</section>'
     pages={
       'index.html':page('index.html','Cost & quantity dashboard','48 working Google Sheets.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
       'rate-sources.html':page('rate-sources.html','Rates','Working rate libraries and source-derived handbook references.',gallery('rates')+(ROOT/'scripts/vendor-quotation-static.html').read_text(encoding='utf-8')+'<section class="section-card"><h2>Extracted rate handbook</h2><p class="caption">Browse original work-item descriptions, units, provisional values and source pages. Select an illustrated item to see its original scan.</p><div id="rateEvidence">Loading source evidence…</div></section>'),
-      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Reinforcement, concrete quantity takeoff and measurement sources. Engineering approval remains separate.','<div class="formula-strip"><span>V = L × B × H</span><span>Steel kg ≈ L(m) × d(mm)² / 162</span><span>Bar count = ⌈clear bar-centre span / max spacing⌉ + 1</span></div>'+'<section class="section-card"><h2>Project material &amp; work summary</h2><a href="'+ESC(groups[5]['cards'][0]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open project-wise summary workbook ↗</a><p class="caption">AI-maintained keyed snapshot · no purchase release</p></section>'+measurement_view()+gallery('quantity')+'<section class="section-card"><h2>Measured site work — Fishtail</h2><a href="'+ESC(groups[5]['cards'][1]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open CLEAN work measurement register ↗</a><p class="caption">Reviewed quantities, normalized units and preserved source evidence. No automatic admission of archived messages.</p></section>'),
+      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Reinforcement, concrete quantity takeoff and measurement sources. Engineering approval remains separate.','<div class="formula-strip"><span>V = L × B × H</span><span>Steel kg ≈ L(m) × d(mm)² / 162</span><span>Bar count = ⌈clear bar-centre span / max spacing⌉ + 1</span></div>'+'<section class="section-card"><h2>Project material &amp; work summary</h2><a href="'+ESC(groups[5]['cards'][0]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open project-wise summary workbook ↗</a><p class="caption">AI-maintained keyed snapshot · no purchase release</p></section>'+measurement_navigation()+measurement_view()+gallery('quantity')+'<section class="section-card"><h2>Measured site work — Fishtail</h2><a href="'+ESC(groups[5]['cards'][1]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open CLEAN work measurement register ↗</a><p class="caption">Reviewed quantities, normalized units and preserved source evidence. No automatic admission of archived messages.</p></section>'),
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),
