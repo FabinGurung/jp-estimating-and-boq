@@ -124,13 +124,13 @@ def stage(site):
     )
 
     sharada_navigation = (
-        "<section class=\"section-card\" id=\"sharada-project-expenditure\"><h2>31 Sharada Adhikari — Project expenditure</h2><p>Fishtail Builders · Evidence intake prepared; verified expenditure pending.</p>"
-        "<p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Start here — project finance navigator ↗</a></p>"
+        "<section class=\"section-card\" id=\"sharada-project-expenditure\"><h2>31 Sharada Adhikari Bill and Fabin Payment</h2><p>Fishtail Builders · Project bills and payments made by Fabin Gurung; evidence reconciliation pending.</p>"
+        "<p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20Bill%20and%20Fabin%20Payment\">Start here — project finance navigator ↗</a></p>"
         "<div class=\"project-grid\">"
-        "<article class=\"project\"><h3>01 Extract</h3><p>Separate project notebook.</p><a href=\"https://drive.google.com/drive/u/0/search?q=Sharada_Adhikari_Discord_Finance_Intake_LIVE.ipynb\">Open Colab source ↗</a></article>"
-        "<article class=\"project\"><h3>02 Review</h3><p>Original evidence, separated by source.</p><a href=\"https://drive.google.com/drive/u/0/search?q=31%20Sharada%20Adhikari%20Project%20Expenditure\">Find channel review documents ↗</a></article>"
-        "<article class=\"project\"><h3>03 Prepare</h3><p>Individual clean statements for Fabin payments, Rajesh Hardware, Suvakamana Traders and P Raj Trade Concern.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Find clean statements via navigator ↗</a></article>"
-        "<article class=\"project\"><h3>04 Reconcile and register</h3><p>Use the existing finance registers; no automatic posting.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20%E2%80%94%20Project%20Expenditure\">Open register links via navigator ↗</a></article>"
+        "<article class=\"project\"><h3>01 Extract</h3><p>Separate project notebook.</p><a href=\"https://drive.google.com/drive/u/0/search?q=Sharada_Adhikari_Bill_and_Fabin_Payment_LIVE.ipynb\">Open Colab source ↗</a></article>"
+        "<article class=\"project\"><h3>02 Review</h3><p>Original evidence, separated by source.</p><a href=\"https://drive.google.com/drive/u/0/search?q=31%20Sharada%20Adhikari%20Bill%20and%20Fabin%20Payment\">Find channel review documents ↗</a></article>"
+        "<article class=\"project\"><h3>03 Prepare</h3><p>Individual clean statements for Fabin payments, Rajesh Hardware, Suvakamana Traders and P Raj Trade Concern.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20Bill%20and%20Fabin%20Payment\">Find clean statements via navigator ↗</a></article>"
+        "<article class=\"project\"><h3>04 Reconcile and register</h3><p>Use the existing finance registers; no automatic posting.</p><a href=\"https://drive.google.com/drive/u/0/search?q=00%20READ%20FIRST%20%E2%80%94%2031%20Sharada%20Adhikari%20Bill%20and%20Fabin%20Payment\">Open register links via navigator ↗</a></article>"
         "</div><p class=\"caption\">Sign in with the authorized Google account. Raw Discord evidence and unverified figures are not published.</p></section>"
     )
     def comparison_page():
