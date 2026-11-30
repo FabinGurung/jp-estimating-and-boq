@@ -166,7 +166,7 @@ def stage(site):
         def link(url,label):
             return '<a href="'+ESC(url,quote=True)+'" target="_blank" rel="noopener noreferrer">'+ESC(label)+'</a>'
         master='https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid='
-        entries=[('Levels',980101),('Modules',980102),('Project coverage',980103),('Fact scope',980104),('Fact values',980105),('Project quantities',980106),('Reviewed totals',980107),('Member register',980201),('Member inputs',980202),('Bar marks',980203),('Concrete components',980204),('Project worksheet links',980206)]
+        entries=[('Levels',980101),('Modules',980102),('Project coverage',980103),('Fact scope',980104),('Fact values',980105),('Project quantities',980106),('Reviewed totals',980107),('Member register',980201),('Member inputs',980202),('Bar marks',980203),('Concrete components',980204),('Project worksheet links',980206),('Bar results',980207),('Area steel proxies',980208),('Bar source evidence',980209),('Model level totals',980210)]
         links=' · '.join(link(master+str(gid),name) for name,gid in entries)
         folders=[('Control and engines','1zlFjCYNw5HeZTjBq21057gElM1XPIkiV'),('Reinforcement BBS','13THAPYNSAPUjtE78xzWz5m0ZHrt-UtTE'),('Concrete QTO','1GYMm_g7a9VV7MppEKrR-cw_WWYI2yPN5'),('Project summaries','1Qwlmx0jmxgMCuTmgqJfhri11e0UvFOE7'),('Derived figures','1P13ScW9igza4_iBTop8npdsXwJK4pO_5')]
         groups=[]

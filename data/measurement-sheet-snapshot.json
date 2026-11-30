@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000003 — AI keyed refresh, 29 Nov 2026; original 25 Nov snapshot retained below",
-  "readAtUtc": "2026-11-29T05:52:12.596Z",
+  "sourceCheckpoint": "V000005 — AI keyed refresh, 30 Nov 2026; earlier snapshots retained; model scenario not additive",
+  "readAtUtc": "2026-11-30T13:36:48.575Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -1991,6 +1991,174 @@
       "WATER TANK QTO · RELEASE · RELEASE",
       "HOLD",
       "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "BEAM QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "15.669 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "BEAM BBS · MODEL STRAIGHT KG · MODEL V000005",
+      "949.036 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "BEAM QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "13.620 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "BEAM BBS · MODEL STRAIGHT KG · MODEL V000005",
+      "677.275 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 9144 mm (model datum)",
+      "BEAM QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "11.750 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 9144 mm (model datum)",
+      "BEAM BBS · MODEL STRAIGHT KG · MODEL V000005",
+      "601.889 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 0 to 3048 mm (model datum)",
+      "COLUMN QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "9.464 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 0 to 3048 mm (model datum)",
+      "COLUMN BBS · DRAWING SCHEDULE STRAIGHT KG · MODEL V000005",
+      "892.585 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 3048 to 6096 mm (model datum)",
+      "COLUMN QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "10.050 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 3048 to 6096 mm (model datum)",
+      "COLUMN BBS · DRAWING SCHEDULE STRAIGHT KG · MODEL V000005",
+      "892.585 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 6096 to 9144 mm (model datum)",
+      "COLUMN QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "8.389 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 6096 to 9144 mm (model datum)",
+      "COLUMN BBS · DRAWING SCHEDULE STRAIGHT KG · MODEL V000005",
+      "870.932 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "SLAB QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "24.397 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "SLAB BBS · AREA PROXY KG · MODEL V000005",
+      "1010.890 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "SLAB QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "30.914 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "SLAB BBS · AREA PROXY KG · MODEL V000005",
+      "1280.931 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 9144 mm (model datum)",
+      "SLAB QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "26.221 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model TF · 9144 mm (model datum)",
+      "SLAB BBS · AREA PROXY KG · MODEL V000005",
+      "1086.482 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "STAIRCASE QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "3.131 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model GF · 3048 mm (model datum)",
+      "STAIRCASE BBS · AREA PROXY KG · MODEL V000005",
+      "200.017 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "STAIRCASE QTO · MODEL GROSS CONCRETE · MODEL V000005",
+      "2.131 m³",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Model FF · 6096 mm (model datum)",
+      "STAIRCASE BBS · AREA PROXY KG · MODEL V000005",
+      "136.147 kg",
+      "PRELIMINARY / HOLD — Model or schedule scenario; do not add to drawing alternatives"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Model and drawing population conflict"
+    ],
+    [
+      "Narayani Parajuli",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — Model and drawing population conflict"
     ]
   ]
 }

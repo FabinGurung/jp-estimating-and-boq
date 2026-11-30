@@ -264,7 +264,7 @@ def publish_measurement_projection(session, file_id, site):
         source_mode = 'AUTHENTICATED_SHEET_READ'
     safe = validate_measurement_rows(rows)
     version = control[0][0] if len(control)==1 and len(control[0])==1 else ''
-    if not isinstance(version, str) or not version.startswith('V000003 — AI keyed refresh') or PRIVATE.search(version) or len(version)>250:
+    if not isinstance(version, str) or not re.match(r'^V[0-9]{6} — AI keyed refresh',version) or PRIVATE.search(version) or len(version)>250:
         raise SourceHold('Measurement source checkpoint missing')
     write_json(site/'data/measurement-publication.json', {'schema':'jp.measurement.publication.v1',
         'sourceCheckpoint':version, 'readAtUtc':read_at, 'sourceMode':source_mode,
