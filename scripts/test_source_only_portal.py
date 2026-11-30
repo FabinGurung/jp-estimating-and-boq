@@ -33,7 +33,7 @@ with TemporaryDirectory() as tmp:
         if kind=='contractors':
             record['project']='Fixture Project'
         payloads[f'{kind}-directory.json']=dict(schema='jp.business-directory.v1',kind=kind,source='AUTHENTICATED_SHEET_READ',readAtUtc='2026-11-27T00:00:00Z',registerUrl=url,records=[record])
-    payloads['plumbing-comparison.json']=dict(schema='jp.plumbing-comparison.v1',source='REVIEWED_SHEET_SNAPSHOT',url='https://docs.google.com/spreadsheets/d/fixture-comparison-12345678901234567890/edit',title='Fixture comparison',groups=[[['Fixture A',100,None,None,'Partial'],['Fixture B',100,30,70,'Complete'],['Fixture C',200,60,140,'Complete']],[['Fixture A',10,None,10,'Quoted'],['Fixture B',20,.3,14,'Material'],['Fixture C',30,.3,21,'Indicative']]])
+    payloads['plumbing-comparison.json']=dict(schema='jp.plumbing-comparison.v2',source='REVIEWED_SHEET_SNAPSHOT',url='https://docs.google.com/spreadsheets/d/fixture-comparison-12345678901234567890/edit',title='Fixture comparison',vendors=[['Fixture A',100,'Unknown',10,'Partial'],['Fixture B',100,'30%',14,'Complete'],['Fixture C',200,'30%',21,'Complete'],['Fixture D',90,'Unknown',9,'Complete']],strategies=[['Best one',90,'Fixture D'],['Best two',80,'Conditional'],['Best three',79,'Conditional'],['All four',78,'Conditional']])
     fixture_row=['Fixture Project','Z +3000 mm','SLAB BBS · D08 MUUTHA · TRIAL','3 muutha','PRELIMINARY / HOLD — not order']
     assert validate_measurement_rows([MEASUREMENT_HEADERS,fixture_row])==[fixture_row]
     for bad in ([*fixture_row[:3],'3 muutha','HOLD — blocked'],['PRJ-000001',*fixture_row[1:]]):
