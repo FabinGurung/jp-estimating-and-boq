@@ -584,28 +584,25 @@ def publish_business_directories(session, registry, site):
 
 
 def publish_plumbing_comparison(session, registry, site):
-    file, tab, mode = registry['plumbing-quotation-comparison']
+    file, tab, mode = registry['plumbing-four-vendor-comparison']
     if tab != 'Comparison summary' or mode != 'Reviewed comparison summary':
         raise SourceHold('Comparison source contract changed')
-    rows = sheet_rows(session, file, "'Comparison summary'!A1:E17", 'Reviewed quotation comparison')
-    if len(rows) != 17 or rows[1] != ['Vendor','Gross or partial (NPR)','Discount (NPR)','Final (NPR)','Scope'] or rows[7] != ['Vendor','Gross basket (NPR)','Discount allocation','Effective basket (NPR)','Scope']:
-        raise SourceHold('Quotation comparison headers changed')
-    groups=[]
-    for block in (rows[2:5],rows[8:11]):
-        out=[]
-        for row in block:
-            if len(row)!=5 or not isinstance(row[0],str) or not isinstance(row[4],str) or PRIVATE.search(row[0]) or PRIVATE.search(row[4]):
-                raise SourceHold('Invalid comparison label')
-            values=[None if v in ('',None) else v for v in row[1:4]]
-            if not all(v is None or (numeric(v) and v>=0) for v in values):
-                raise SourceHold('Invalid comparison number')
-            out.append([row[0],*values,row[4]])
-        if len({r[0] for r in out})!=3:
-            raise SourceHold('Comparison vendor identity mismatch')
-        groups.append(out)
-    if [r[0] for r in groups[0]] != [r[0] for r in groups[1]]:
-        raise SourceHold('Comparison vendor order mismatch')
-    write_json(site/'data/plumbing-comparison.json', {'schema':'jp.plumbing-comparison.v1','source':'REVIEWED_SHEET_SNAPSHOT','url':f'https://docs.google.com/spreadsheets/d/{file}/edit','title':rows[0][0],'groups':groups})
+    rows = sheet_rows(session, file, "'Comparison summary'!A1:E15", 'Reviewed four-vendor quotation comparison')
+    if len(rows) != 15 or rows[1] != ['Vendor','Written total / partial NPR','Discount basis','Observed 27 basket NPR','Status']:
+        raise SourceHold('Comparison headers changed')
+    vendors=[]
+    for row in rows[2:6]:
+        if len(row)!=5 or not all(isinstance(row[i],str) and not PRIVATE.search(row[i]) for i in (0,2,4)) or not all(numeric(row[i]) and row[i]>=0 for i in (1,3)):
+            raise SourceHold('Invalid vendor comparison row')
+        vendors.append(row)
+    if len({r[0] for r in vendors}) != 4:
+        raise SourceHold('Duplicate comparison identity')
+    strategies=[]
+    for row in rows[8:12]:
+        if len(row)!=3 or not all(isinstance(row[i],str) and not PRIVATE.search(row[i]) for i in (0,2)) or not numeric(row[1]) or row[1]<0:
+            raise SourceHold('Invalid procurement scenario')
+        strategies.append(row)
+    write_json(site/'data/plumbing-comparison.json', {'schema':'jp.plumbing-comparison.v2','source':'REVIEWED_SHEET_SNAPSHOT','url':f'https://docs.google.com/spreadsheets/d/{file}/edit','title':rows[0][0],'vendors':vendors,'strategies':strategies})
 
 def sync(site):
     import google.auth

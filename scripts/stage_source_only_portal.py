@@ -134,10 +134,9 @@ def stage(site):
     )
     def comparison_page():
         data=read(site/'data/plumbing-comparison.json')
-        assert data['schema']=='jp.plumbing-comparison.v1' and data['source']=='REVIEWED_SHEET_SNAPSHOT'
+        assert data['schema']=='jp.plumbing-comparison.v2' and data['source']=='REVIEWED_SHEET_SNAPSHOT'
         assert re.fullmatch(r'https://docs[.]google[.]com/spreadsheets/d/[A-Za-z0-9_-]{20,160}/edit',data['url'])
         def n(v):
-            if v is None: return 'Not confirmed'
             s=f'{v:.2f}'.rstrip('0').rstrip('.')
             whole,sep,frac=s.partition('.')
             if len(whole)>3:
@@ -147,13 +146,13 @@ def stage(site):
                     parts.insert(0,lead[-2:]);lead=lead[:-2]
                 whole=','.join(parts+[tail])
             return whole+sep+frac
-        def table(rows,basket=False):
-            cards=[]
-            for name,gross,discount,final,scope in rows:
-                reduction=('Not stated' if discount is None else (f'{discount*100:g}%' if basket else 'NPR '+n(discount)))
-                cards.append(f'<article class="project"><h3>{ESC(name)}</h3><div class="source-row">Gross or partial<strong>NPR {n(gross)}</strong></div><div class="source-row">Discount<strong>{reduction}</strong></div><div class="source-row">{"Effective basket" if basket else "Final quotation"}<strong>{("NPR "+n(final)) if final is not None else "Not confirmed"}</strong></div><p class="caption">{ESC(scope)}</p></article>')
-            return '<div class="project-grid">'+''.join(cards)+'</div>'
-        return f'<p><a href="rate-sources.html">Back to Rates</a> · <a href="{ESC(data["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Open comparison Google Sheet ↗</a></p><section class="section-card"><h2>{ESC(data["title"])}</h2><p class="caption">Final quoted amounts; incomplete totals are not ranked.</p>{table(data["groups"][0])}</section><section class="section-card"><h2>Matching-description basket</h2><p class="caption">27 provisional matches. Excludes unspecified pipe lengths, solvent volumes, ambiguous Pradip rates and unmatched accessories. Confirm brand, pressure class, tax and specifications before ordering.</p>{table(data["groups"][1],True)}</section>'
+        cards=[]
+        for name,total,discount,basket,scope in data['vendors']:
+            cards.append(f'<article class="project"><h3>{ESC(name)}</h3><div class="source-row">Written quote / partial<strong>NPR {n(total)}</strong></div><div class="source-row">Same 27 items<strong>NPR {n(basket)}</strong></div><p class="caption">{ESC(discount)} · {ESC(scope)}</p></article>')
+        strategies=[]
+        for name,cost,scope in data['strategies']:
+            strategies.append(f'<article class="project"><h3>{ESC(name)}</h3><p><strong>NPR {n(cost)}</strong></p><p class="caption">{ESC(scope)}</p></article>')
+        return f'<p><a href="rate-sources.html">Back to Rates</a> · <a href="{ESC(data["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Open four-vendor comparison Google Sheet ↗</a></p><section class="section-card"><h2>{ESC(data["title"])}</h2><p class="caption">Independent analysis only. Incomplete quotations are not ranked as full offers. 27 matching descriptions exclude estimates, unknown pipe lengths, solvents and unmatched accessories.</p><div class="project-grid">{"".join(cards)}</div></section><section class="section-card"><h2>Conditional procurement scenarios</h2><p class="caption">Verify specifications, VAT, delivery and partial-order discount eligibility before ordering.</p><div class="project-grid">{"".join(strategies)}</div></section>'
     measurement = read(site/'data/measurement-publication.json')
     assert measurement['schema']=='jp.measurement.publication.v1'
     assert measurement['headers']==['Project','Level / scope','Module · measure · scenario','Reported quantity','Status']
