@@ -1,6 +1,6 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000009 — AI keyed refresh, 3 Dec 2026; Suraj Giri full height measurement scenarios / HOLD",
+  "sourceCheckpoint": "V000009 — AI keyed refresh, 3 Dec 2026; Suraj Giri full height scenarios / HOLD; column starter non-additivity clarified",
   "readAtUtc": "2026-12-03T13:23:54.332Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
@@ -2788,63 +2788,63 @@
       "S01",
       "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
       "253.187 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S01",
       "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
       "113.664 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S01",
       "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
       "532.801 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S02",
       "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
       "253.187 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S02",
       "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
       "340.992 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S02",
       "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
       "177.600 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S03",
       "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
       "168.791 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S03",
       "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
       "303.104 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
       "S03",
       "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
       "0.000 kg",
-      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+      "PRELIMINARY / HOLD — Full-storey nominal; do not add to starter-inclusive budget; physical splices unresolved"
     ],
     [
       "Suraj Giri",
