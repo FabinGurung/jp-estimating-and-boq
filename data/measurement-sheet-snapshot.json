@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000006 — AI keyed refresh, 1 Dec 2026; drawing lower-storey scenarios and corrected model allocation",
-  "readAtUtc": "2026-12-01T14:04:38.081Z",
+  "sourceCheckpoint": "V000007 — 3 Dec 2026; Sabitri and Kharika dimensioned beam spans; source-supported partial quantities",
+  "readAtUtc": "2026-12-03T01:19:34.025Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -2283,6 +2283,146 @@
       "Sabitri Giri",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Sabitri Giri",
+      "Plinth · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "126.540 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "First · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "168.720 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Second · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "168.720 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Top · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "126.540 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Sabitri Giri",
+      "Plinth · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "4.478 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "First · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "9.015 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Second · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "9.015 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Top · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "6.919 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Sabitri Giri",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Kharika Paudel",
+      "Plinth · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "199.081 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "First · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "244.760 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Second · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "222.151 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Top · architectural Z",
+      "BEAM BBS · STRAIGHT BASE · drawing grid",
+      "80.666 kg",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Kharika Paudel",
+      "Plinth · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "5.050 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "First · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "8.075 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Second · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "7.295 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Top · architectural Z",
+      "BEAM QTO · GROSS CENTERLINE · drawing grid",
+      "2.331 m³",
+      "PRELIMINARY / HOLD — incomplete, not an order"
+    ],
+    [
+      "Kharika Paudel",
+      "Project / legacy scope — Z unmapped",
+      "BEAM QTO · RELEASE · RELEASE",
       "HOLD",
       "HOLD — missing/uncertified"
     ]
