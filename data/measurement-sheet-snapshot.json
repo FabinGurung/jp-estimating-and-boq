@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000008 — AI keyed refresh, 3 Dec 2026; Suraj Giri separate new intake, below-plinth budget / HOLD",
-  "readAtUtc": "2026-12-03T07:58:55.919Z",
+  "sourceCheckpoint": "V000009 — AI keyed refresh, 3 Dec 2026; Suraj Giri full height measurement scenarios / HOLD",
+  "readAtUtc": "2026-12-03T13:23:54.332Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -2719,6 +2719,321 @@
       "SLAB QTO · CONCRETE · SECOND AREA TITLE",
       "7.759 m³",
       "PRELIMINARY / HOLD — Gross area proxy; alternatives not additive"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "SLAB BBS · D10_KG · V9_UPPER_NOMINAL",
+      "714.281 kg",
+      "PRELIMINARY / HOLD — Assumed bottom mesh only; openings and top mesh unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "SLAB BBS · D10_KG · V9_UPPER_NOMINAL",
+      "714.281 kg",
+      "PRELIMINARY / HOLD — Assumed bottom mesh only; openings and top mesh unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "SLAB BBS · D10_KG · V9_UPPER_NOMINAL",
+      "382.384 kg",
+      "PRELIMINARY / HOLD — Assumed bottom mesh only; openings and top mesh unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "BEAM BBS · D08_KG · V9_UPPER_NOMINAL",
+      "263.594 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "BEAM BBS · D12_KG · V9_UPPER_NOMINAL",
+      "471.511 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "BEAM BBS · D08_KG · V9_UPPER_NOMINAL",
+      "263.594 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "BEAM BBS · D12_KG · V9_UPPER_NOMINAL",
+      "471.511 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "BEAM BBS · D08_KG · V9_UPPER_NOMINAL",
+      "158.739 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "BEAM BBS · D12_KG · V9_UPPER_NOMINAL",
+      "283.372 kg",
+      "PRELIMINARY / HOLD — Base, estimated extras and links; anchorage/laps unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
+      "253.187 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
+      "113.664 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
+      "532.801 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
+      "253.187 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
+      "340.992 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
+      "177.600 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "COLUMN BBS · D08_KG · V9_UPPER_NOMINAL",
+      "168.791 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "COLUMN BBS · D16_KG · V9_UPPER_NOMINAL",
+      "303.104 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "COLUMN BBS · D20_KG · V9_UPPER_NOMINAL",
+      "0.000 kg",
+      "PRELIMINARY / HOLD — Full-storey nominal, starter projection overlap unresolved"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "STAIRCASE BBS · D08_KG · V9_UPPER_NOMINAL",
+      "26.143 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "STAIRCASE BBS · D12_KG · V9_UPPER_NOMINAL",
+      "64.310 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "STAIRCASE BBS · D08_KG · V9_UPPER_NOMINAL",
+      "26.143 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "STAIRCASE BBS · D12_KG · V9_UPPER_NOMINAL",
+      "64.310 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "STAIRCASE BBS · D08_KG · V9_UPPER_NOMINAL",
+      "26.143 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "STAIRCASE BBS · D12_KG · V9_UPPER_NOMINAL",
+      "64.310 kg",
+      "PRELIMINARY / HOLD — Flight geometry assumed; spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "SLAB QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "9.443 m³",
+      "PRELIMINARY / HOLD — Clear panel envelope, openings and overhangs not resolved"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "SLAB QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "9.443 m³",
+      "PRELIMINARY / HOLD — Clear panel envelope, openings and overhangs not resolved"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "SLAB QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "5.068 m³",
+      "PRELIMINARY / HOLD — Clear panel envelope, openings and overhangs not resolved"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "BEAM QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "6.417 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "L01",
+      "BEAM QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "4.134 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "BEAM QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "6.417 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "L02",
+      "BEAM QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "4.134 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "BEAM QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "3.858 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "L03",
+      "BEAM QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "2.491 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "4.410 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "3.778 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "4.410 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "3.778 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "COLUMN QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "2.940 m³",
+      "PRELIMINARY / HOLD — Gross geometry; not net volume"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "COLUMN QTO · CONCRETE · V9_CLEAR_ALTERNATIVE",
+      "2.519 m³",
+      "PRELIMINARY / HOLD — Alternative clear geometry, not additive to gross"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "STAIRCASE QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "1.312 m³",
+      "PRELIMINARY / HOLD — Waist/steps/landings trial, spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "STAIRCASE QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "1.312 m³",
+      "PRELIMINARY / HOLD — Waist/steps/landings trial, spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "S03",
+      "STAIRCASE QTO · CONCRETE · V9_GROSS_OR_ENVELOPE",
+      "1.312 m³",
+      "PRELIMINARY / HOLD — Waist/steps/landings trial, spiral excluded"
+    ],
+    [
+      "Suraj Giri",
+      "FND",
+      "FOOTING QTO · CONCRETE · V9_ALL_FOOTINGS_TAPER",
+      "9.762 m³",
+      "PRELIMINARY / HOLD — All 12 trial; replaces prior partial eight-footing scenario, not additive"
+    ],
+    [
+      "Suraj Giri",
+      "FND",
+      "FOOTING QTO · PCC · V9_FOOTPRINT",
+      "2.381 m³",
+      "PRELIMINARY / HOLD — Plan footprint; no overbreak"
+    ],
+    [
+      "Suraj Giri",
+      "FND",
+      "FOOTING QTO · SOLING · V9_FOOTPRINT",
+      "3.174 m³",
+      "PRELIMINARY / HOLD — Plan footprint; no overbreak"
     ]
   ]
 }
