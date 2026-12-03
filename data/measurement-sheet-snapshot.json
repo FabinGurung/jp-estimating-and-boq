@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000007 — AI keyed refresh, 3 Dec 2026; Sabitri/Kharika beam spans and Samir column report-height quantities",
-  "readAtUtc": "2026-12-03T01:24:12.434Z",
+  "sourceCheckpoint": "V000008 — AI keyed refresh, 3 Dec 2026; Suraj Giri separate new intake, below-plinth budget / HOLD",
+  "readAtUtc": "2026-12-03T07:58:55.919Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -2495,6 +2495,230 @@
       "COLUMN QTO · RELEASE · RELEASE",
       "HOLD",
       "HOLD — missing/uncertified"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "BEAM BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "FOOTING BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "STAIRCASE BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SHEAR WALL BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "WATER TANK BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "COLUMN QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "FOOTING QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "STAIRCASE QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SHEAR WALL QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "WATER TANK QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified — No approved full scope"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation mesh",
+      "FOOTING BBS · D12 KG · BELOW PLINTH BUDGET",
+      "373.848 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation to plinth (budget)",
+      "COLUMN BBS · D08 KG · BELOW PLINTH BUDGET",
+      "225.055 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation to plinth (budget)",
+      "COLUMN BBS · D16 KG · BELOW PLINTH BUDGET",
+      "164.813 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation to plinth (budget)",
+      "COLUMN BBS · D20 KG · BELOW PLINTH BUDGET",
+      "772.561 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM BBS · D08 KG · BELOW PLINTH BUDGET",
+      "344.742 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM BBS · D12 KG · BELOW PLINTH BUDGET",
+      "156.539 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM BBS · D16 KG · BELOW PLINTH BUDGET",
+      "672.468 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM BBS · D20 KG · BELOW PLINTH BUDGET",
+      "368.540 kg",
+      "PRELIMINARY / HOLD — Budget allowances; not cut release"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation mesh",
+      "FOOTING QTO · CONCRETE · PARTIAL GROSS",
+      "6.694 m³",
+      "PRELIMINARY / HOLD — Eight symmetric footings only; four eccentric excluded"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM QTO · CONCRETE · GROSS",
+      "8.883 m³",
+      "PRELIMINARY / HOLD — Strap and plinth tie grid; no joint deductions"
+    ],
+    [
+      "Suraj Giri",
+      "Plinth / below-plinth",
+      "BEAM QTO · CONCRETE · RED MARK ALLOWANCE",
+      "0.345 m³",
+      "PRELIMINARY / HOLD — Separate candidate; not confirmed member"
+    ],
+    [
+      "Suraj Giri",
+      "Foundation to plinth (budget)",
+      "COLUMN QTO · CONCRETE · GROSS",
+      "3.308 m³",
+      "PRELIMINARY / HOLD — Gross centerline; continuity and joint deductions HOLD"
+    ],
+    [
+      "Suraj Giri",
+      "S01",
+      "COLUMN QTO · CONCRETE · GROSS",
+      "4.410 m³",
+      "PRELIMINARY / HOLD — Gross centerline; continuity and joint deductions HOLD"
+    ],
+    [
+      "Suraj Giri",
+      "S02",
+      "COLUMN QTO · CONCRETE · GROSS",
+      "4.410 m³",
+      "PRELIMINARY / HOLD — Gross centerline; continuity and joint deductions HOLD"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB QTO · CONCRETE · LOWER ENVELOPE",
+      "11.574 m³",
+      "PRELIMINARY / HOLD — Gross area proxy; alternatives not additive"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB QTO · CONCRETE · UPPER ENVELOPE",
+      "11.574 m³",
+      "PRELIMINARY / HOLD — Gross area proxy; alternatives not additive"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB QTO · CONCRETE · SECOND AREA PLAN",
+      "7.009 m³",
+      "PRELIMINARY / HOLD — Gross area proxy; alternatives not additive"
+    ],
+    [
+      "Suraj Giri",
+      "Project scope — level unverified",
+      "SLAB QTO · CONCRETE · SECOND AREA TITLE",
+      "7.759 m³",
+      "PRELIMINARY / HOLD — Gross area proxy; alternatives not additive"
     ]
   ]
 }
