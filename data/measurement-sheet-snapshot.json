@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000007 — 3 Dec 2026; Sabitri and Kharika dimensioned beam spans; source-supported partial quantities",
-  "readAtUtc": "2026-12-03T01:19:34.025Z",
+  "sourceCheckpoint": "V000007 — AI keyed refresh, 3 Dec 2026; Sabitri/Kharika beam spans and Samir column report-height quantities",
+  "readAtUtc": "2026-12-03T01:24:12.434Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -2423,6 +2423,76 @@
       "Kharika Paudel",
       "Project / legacy scope — Z unmapped",
       "BEAM QTO · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 1 · report height",
+      "COLUMN BBS · STRAIGHT STEEL · report height",
+      "783.117 kg",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 2 · report height",
+      "COLUMN BBS · STRAIGHT STEEL · report height",
+      "750.638 kg",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 3 · report height",
+      "COLUMN BBS · STRAIGHT STEEL · report height",
+      "701.317 kg",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 4 · report height",
+      "COLUMN BBS · STRAIGHT STEEL · report height",
+      "345.245 kg",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN BBS · RELEASE · RELEASE",
+      "HOLD",
+      "HOLD — missing/uncertified"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 1 · report height",
+      "COLUMN QTO · GROSS CONCRETE · report height",
+      "5.601 m³",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 2 · report height",
+      "COLUMN QTO · GROSS CONCRETE · report height",
+      "5.601 m³",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 3 · report height",
+      "COLUMN QTO · GROSS CONCRETE · report height",
+      "5.601 m³",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Storey 4 · report height",
+      "COLUMN QTO · GROSS CONCRETE · report height",
+      "2.987 m³",
+      "PRELIMINARY / HOLD — no cutting or net approval"
+    ],
+    [
+      "Samir Man Gubhaju",
+      "Project / legacy scope — Z unmapped",
+      "COLUMN QTO · RELEASE · RELEASE",
       "HOLD",
       "HOLD — missing/uncertified"
     ]
