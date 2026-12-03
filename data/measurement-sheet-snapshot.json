@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000009 — AI keyed refresh, 3 Dec 2026; Suraj Giri full height scenarios / HOLD; column starter non-additivity clarified",
-  "readAtUtc": "2026-12-03T13:23:54.332Z",
+  "sourceCheckpoint": "V000010 — AI keyed refresh, 4 Dec 2026; Suraj Giri strap beam Ld57 alternative / HOLD",
+  "readAtUtc": "2026-12-03T23:46:59.971Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -3034,6 +3034,34 @@
       "FOOTING QTO · SOLING · V9_FOOTPRINT",
       "3.174 m³",
       "PRELIMINARY / HOLD — Plan footprint; no overbreak"
+    ],
+    [
+      "Suraj Giri",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · D08_NET_KG · V10_LD57_BUDGET",
+      "125.978 kg",
+      "PRELIMINARY / HOLD — alternative; not additive to V8 below-plinth budget; no purchase release"
+    ],
+    [
+      "Suraj Giri",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · D16_NET_KG · V10_LD57_BUDGET",
+      "60.116 kg",
+      "PRELIMINARY / HOLD — alternative; not additive to V8 below-plinth budget; no purchase release"
+    ],
+    [
+      "Suraj Giri",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · D20_NET_KG · V10_LD57_BUDGET",
+      "360.252 kg",
+      "PRELIMINARY / HOLD — alternative; not additive to V8 below-plinth budget; no purchase release"
+    ],
+    [
+      "Suraj Giri",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · BINDING_WIRE_KG · V10_LD57_BUDGET",
+      "4.219 kg",
+      "PRELIMINARY / HOLD — alternative; not additive to V8 below-plinth budget; no purchase release"
     ]
   ]
 }
