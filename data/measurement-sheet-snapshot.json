@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "AI keyed refresh — 4 Dec 2026; Basanti foundation strap beam R01 design-review scenario / HOLD",
-  "readAtUtc": "2026-12-04T04:27:24.550Z",
+  "sourceCheckpoint": "V000012 — AI keyed refresh, 5 Dec 2026; Basanti R01 strap QTO and draft BOQ bridge / HOLD",
+  "readAtUtc": "2026-12-04T23:34:33.057Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -3139,6 +3139,34 @@
       "BEAM BBS · BINDING_WIRE_KG · R01_LD60_BUDGET",
       "3.744 kg",
       "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM QTO · CONCRETE · R01_PLAN_355X600_GROSS",
+      "3.297 m³",
+      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM QTO · CONCRETE · R01_PLAN_355X600_CLEAR",
+      "2.995 m³",
+      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM QTO · CONCRETE · R01_DETAIL_300X500_GROSS",
+      "2.322 m³",
+      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM QTO · CONCRETE · R01_DETAIL_300X500_CLEAR",
+      "2.109 m³",
+      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
     ]
   ]
 }
