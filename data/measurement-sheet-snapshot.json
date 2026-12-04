@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000010 — AI keyed refresh; Suraj strap and column R01 alternatives / HOLD",
-  "readAtUtc": "2026-12-04T00:00:03.778Z",
+  "sourceCheckpoint": "AI keyed refresh — 4 Dec 2026; Basanti foundation strap beam R01 design-review scenario / HOLD",
+  "readAtUtc": "2026-12-04T04:27:24.550Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -3118,6 +3118,27 @@
       "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_PROJECTION_ALTERNATIVE",
       "19.000 kg",
       "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · D08_NET_KG · R01_LD60_BUDGET",
+      "91.798 kg",
+      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · D16_NET_KG · R01_LD60_BUDGET",
+      "308.882 kg",
+      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "STRAP · actual Z HOLD",
+      "BEAM BBS · BINDING_WIRE_KG · R01_LD60_BUDGET",
+      "3.744 kg",
+      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
     ]
   ]
 }
