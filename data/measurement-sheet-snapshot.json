@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000010 — AI keyed refresh, 4 Dec 2026; Suraj Giri strap beam Ld57 alternative / HOLD",
-  "readAtUtc": "2026-12-03T23:46:59.971Z",
+  "sourceCheckpoint": "V000010 — AI keyed refresh; Suraj strap and column R01 alternatives / HOLD",
+  "readAtUtc": "2026-12-04T00:00:03.778Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -3062,6 +3062,62 @@
       "BEAM BBS · BINDING_WIRE_KG · V10_LD57_BUDGET",
       "4.219 kg",
       "PRELIMINARY / HOLD — alternative; not additive to V8 below-plinth budget; no purchase release"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +3000 mm (base)",
+      "COLUMN BBS · D08_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
+      "335.105 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +3000 mm (base)",
+      "COLUMN BBS · D16_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
+      "209.521 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +3000 mm (base)",
+      "COLUMN BBS · D20_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
+      "1020.846 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +3000 mm (base)",
+      "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_FIRST_CEILING_ALTERNATIVE",
+      "16.000 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +4500 mm (projection)",
+      "COLUMN BBS · D08_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
+      "335.105 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +4500 mm (projection)",
+      "COLUMN BBS · D16_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
+      "266.353 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +4500 mm (projection)",
+      "COLUMN BBS · D20_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
+      "1287.246 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
+    ],
+    [
+      "Suraj Giri",
+      "−2250 → +4500 mm (projection)",
+      "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_PROJECTION_ALTERNATIVE",
+      "19.000 kg",
+      "PRELIMINARY / HOLD — alternative budget; excludes approved lap/detail; not additive to prior starter/storey quantities"
     ]
   ]
 }
