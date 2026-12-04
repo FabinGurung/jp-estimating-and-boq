@@ -174,6 +174,8 @@ def stage(site):
             trs=''.join('<tr><td>'+ESC(item.replace('_',' '))+'</td><td>'+ (link(kinds['BBS'],'Open BBS') if 'BBS' in kinds else '—')+'</td><td>'+(link(kinds['QTO'],'Open QTO') if 'QTO' in kinds else '—')+'</td></tr>' for item,kinds in items.items())
             if name == "Suraj Giri":
                 trs += '<tr><td>Strap beam R02 drawings</td><td>'+link("https://drive.google.com/file/d/1iHZkdI-dq_Iy6Ng4k7KUcvTHY9Y_S-ub/view","Design review PDF") + '</td><td>'+link("https://drive.google.com/drive/folders/1931KRWbWr30ayZRsxSfD6I4ZfualWI1N","Project drawing folder") + '</td></tr>'
+            if name == "Basanti Poudel Baral":
+                trs += '<tr><td>Strap beam R01 drawings</td><td>'+link("https://drive.google.com/file/d/1kDdIxWs4I5ZSdHzddsWs3gyrQ7OoPbbQ/view","Design review PDF") + '</td><td>'+link("https://drive.google.com/drive/folders/1szPCjaZHyomZJaX22dcv8syqTR0b4srv","Project drawing folder") + '</td></tr>'
             groups.append('<details class="source-group"><summary>'+ESC(name)+'</summary><table class="measurement-table" style="width:100%;border-collapse:collapse"><thead><tr><th>Structure</th><th>Reinforcement</th><th>Concrete</th></tr></thead><tbody>'+trs+'</tbody></table></details>')
         return '<section class="section-card" id="measurement-navigation"><h2>Measurement source directory</h2><p>'+' · '.join(link('https://drive.google.com/drive/folders/'+fid,name) for name,fid in folders)+'</p><h3>Calculation registers</h3><p>'+links+'</p><h3>Project worksheets</h3>'+''.join(groups)+'</section>'
     def measurement_view():
