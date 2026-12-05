@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000012 — AI keyed refresh, 5 Dec 2026; Basanti R01 strap QTO and draft BOQ bridge / HOLD; R02 colour-coded column review, quantities unchanged",
-  "readAtUtc": "2026-12-05T00:26:54.979Z",
+  "sourceCheckpoint": "V000012 — AI keyed refresh, 5 Dec 2026; Basanti R000005 revised strap and grid-only tie/floor QTO / HOLD",
+  "readAtUtc": "2026-12-05T15:53:53.253Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -1598,399 +1598,399 @@
       "L00 · Z 0 mm (architectural)",
       "BEAM BBS · D08 MUUTHA · PROPOSED CUTTING",
       "2 muutha",
-      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM BBS · D08 RODS · PROPOSED CUTTING",
       "40 rods",
-      "PRELIMINARY / HOLD — Provisional stock quantity"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM BBS · D12 MUUTHA · PROPOSED CUTTING",
       "2 muutha",
-      "PRELIMINARY / HOLD — Provisional purchase scenario; not release"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM BBS · D12 RODS · PROPOSED CUTTING",
       "20 rods",
-      "PRELIMINARY / HOLD — Provisional stock quantity"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "BEAM BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · AGGREGATE · PARTIAL PLANNING",
       "2.508912 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · CEMENT · PARTIAL PLANNING",
       "24.08556 50 kg bags",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · CONCRETE · PARTIAL PLANNING",
       "2.9868 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · SAND · PARTIAL PLANNING",
       "1.254456 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · WATER · PARTIAL PLANNING",
       "602.1389 L",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L00 · Z 0 mm (architectural)",
       "BEAM QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "0 to 3000 mm (architectural)",
       "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
       "265.2163 kg",
-      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "0 to 3000 mm (architectural)",
       "COLUMN BBS · D20 NET KG · STRAIGHT MAIN",
       "59.20006 kg",
-      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "3000 to 6000 mm (architectural)",
       "COLUMN BBS · D16 NET KG · STRAIGHT MAIN",
       "265.2163 kg",
-      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "3000 to 6000 mm (architectural)",
       "COLUMN BBS · D20 NET KG · STRAIGHT MAIN",
       "59.20006 kg",
-      "PRELIMINARY / HOLD — Assumed continuing population, no laps/ties"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN BBS · D16 MUUTHA · MIXED CUT PLAN",
       "6 muutha",
-      "PRELIMINARY / HOLD — Legacy 19/20 ft stock plan; alternative to floor scenarios"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN BBS · D20 MUUTHA · MIXED CUT PLAN",
       "2 muutha",
-      "PRELIMINARY / HOLD — Legacy 19/20 ft stock plan; alternative to floor scenarios"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · AGGREGATE · PARTIAL PLANNING",
       "5.081328 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · CEMENT · PARTIAL PLANNING",
       "48.78075 50 kg bags",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · CONCRETE · PARTIAL PLANNING",
       "6.0492 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · SAND · PARTIAL PLANNING",
       "2.540664 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · WATER · PARTIAL PLANNING",
       "1219.519 L",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "COLUMN QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING BBS · D08 MUUTHA · MESH SUPPORT TRIAL",
       "1 muutha",
-      "PRELIMINARY / HOLD — Existing mesh/support scenario"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING BBS · D12 MUUTHA · MESH SUPPORT TRIAL",
       "4 muutha",
-      "PRELIMINARY / HOLD — Existing mesh/support scenario"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · AGGREGATE · PARTIAL PLANNING",
       "9.837407 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · CEMENT · PARTIAL PLANNING",
       "86.28111 50 kg bags",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · CONCRETE · PARTIAL PLANNING",
       "11.52726 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · SAND · PARTIAL PLANNING",
       "4.918703 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · WATER · PARTIAL PLANNING",
       "2157.028 L",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Foundation elevation HOLD",
       "FOOTING QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L01 · Z 3000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
       "10 muutha",
-      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L01 · Z 3000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
       "10 muutha",
-      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L02 · Z 6000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
       "19 muutha",
-      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L02 · Z 6000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
       "10 muutha",
-      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L03 · Z 9000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · CUMULATIVE ENVELOPE",
       "23 muutha",
-      "PRELIMINARY / HOLD — Cumulative through level; do not sum levels"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "L03 · Z 9000 mm (architectural)",
       "SLAB BBS · D08 MUUTHA · SEPARATE ORDER",
       "5 muutha",
-      "PRELIMINARY / HOLD — Independent order estimate; do not add to cumulative"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · AGGREGATE · PARTIAL PLANNING",
       "14.57228 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · CEMENT · PARTIAL PLANNING",
       "139.8938 50 kg bags",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · CONCRETE · PARTIAL PLANNING",
       "17.34795 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · SAND · PARTIAL PLANNING",
       "7.286138 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · WATER · PARTIAL PLANNING",
       "3497.346 L",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "SLAB QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "STAIRCASE BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "STAIRCASE QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK BBS · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Engineering release not established; no order"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK BBS · CAPACITY · TANK TRIAL",
       "10012.75 L",
-      "PRELIMINARY / HOLD — Capacity scenario"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK BBS · WALL RODS · TANK TRIAL",
       "60 rods",
-      "PRELIMINARY / HOLD — Wall stock only"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · AGGREGATE · GROSS TANK",
       "4.654231 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · CEMENT · GROSS TANK",
       "44.68062 50 kg bags",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · CONCRETE · GROSS TANK",
       "5.540751 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · SAND · GROSS TANK",
       "2.327116 m³",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · WATER · GROSS TANK",
       "1117.015 L",
-      "PRELIMINARY / HOLD — Source partial/gross quantity; not net project total"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "Project / legacy scope — Z unmapped",
       "WATER TANK QTO · RELEASE · RELEASE",
       "HOLD",
-      "HOLD — missing/uncertified — Complete scope, net geometry and mix approval not released"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Narayani Parajuli",
@@ -3124,105 +3124,133 @@
       "STRAP · actual Z HOLD",
       "BEAM BBS · D08_NET_KG · R01_LD60_BUDGET",
       "91.798 kg",
-      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+      "PRELIMINARY / HOLD — v2.0 reconciled; R01 scenario key retained"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM BBS · D16_NET_KG · R01_LD60_BUDGET",
-      "308.882 kg",
-      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+      "309.325 kg",
+      "PRELIMINARY / HOLD — v2.0 reconciled; R01 scenario key retained"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM BBS · BINDING_WIRE_KG · R01_LD60_BUDGET",
       "3.744 kg",
-      "PRELIMINARY / HOLD — strap-only plan-section estimate; no purchase release"
+      "PRELIMINARY / HOLD — v2.0 reconciled; R01 scenario key retained"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM QTO · CONCRETE · R01_PLAN_355X600_GROSS",
-      "3.297 m³",
-      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+      "3.305 m³",
+      "PRELIMINARY / HOLD — v2.0 reconciled; R01 scenario key retained"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM QTO · CONCRETE · R01_PLAN_355X600_CLEAR",
-      "2.995 m³",
-      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+      "3.001 m³",
+      "PRELIMINARY / HOLD — v2.0 reconciled; R01 scenario key retained"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM QTO · CONCRETE · R01_DETAIL_300X500_GROSS",
-      "2.322 m³",
-      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+      "2.327 m³",
+      "HOLD — unselected detail comparison; v2.0 geometry"
     ],
     [
       "Basanti Poudel Baral",
       "STRAP · actual Z HOLD",
       "BEAM QTO · CONCRETE · R01_DETAIL_300X500_CLEAR",
-      "2.109 m³",
-      "PRELIMINARY / HOLD — mutually exclusive section/length alternatives; not net approval"
+      "2.114 m³",
+      "HOLD — unselected detail comparison; v2.0 geometry"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D08_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "481.595 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D16_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "509.215 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D20_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "116.585 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "22.000 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D08_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "481.595 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D16_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "641.823 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D20_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "146.185 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_PROJECTION_ALTERNATIVE",
       "22.000 kg",
-      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
+      "HOLD — source v1.0 superseded 05 Dec 2026; revalidate against Floor Plans Final v2.0"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Tie grid — clear-axis",
+      "BEAM QTO · CONCRETE · R000005",
+      "2.956321 m³",
+      "PRELIMINARY / HOLD — R000005 grid-only; non-additive gross/clear alternatives; level and overlaps unresolved"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Tie grid — gross",
+      "BEAM QTO · CONCRETE · R000005",
+      "3.276178 m³",
+      "PRELIMINARY / HOLD — R000005 grid-only; non-additive gross/clear alternatives; level and overlaps unresolved"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Typical floor grid — clear-axis",
+      "BEAM QTO · CONCRETE · R000005",
+      "3.589810 m³",
+      "PRELIMINARY / HOLD — R000005 grid-only; non-additive gross/clear alternatives; level and overlaps unresolved"
+    ],
+    [
+      "Basanti Poudel Baral",
+      "Typical floor grid — gross",
+      "BEAM QTO · CONCRETE · R000005",
+      "3.985109 m³",
+      "PRELIMINARY / HOLD — R000005 grid-only; non-additive gross/clear alternatives; level and overlaps unresolved"
     ]
   ]
 }
