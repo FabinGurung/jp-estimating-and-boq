@@ -434,19 +434,32 @@ def publish_quantity_and_projects(session, registry, site):
             candidate_projects[c['id']] = (org, project['name'])
     if not set(vendor_totals).issubset(candidate_projects):
         raise SourceHold('Vendor project summary has an unmapped project ID')
-    contractor = rows('finance-2', "'CT_PROJECT_SUMMARY'!A1:I")
-    if not contractor or contractor[0][:3] != ['Project As Recorded','Candidate Project ID','Contractor Source']:
-        raise SourceHold('Contractor summary header changed')
+    contractor = rows('finance-2', "'CT_CURRENT_BILLS'!A1:N")
+    if not contractor or contractor[0][:3] != ['Assignment key','Contractor','Project ID'] or contractor[0][12:14] != ['Verified company','Canonical project label']:
+        raise SourceHold('Current contractor summary header changed')
+    selected = {}
+    assignment_keys = set()
     for r in contractor[1:]:
         if not r or not r[0]:
             continue
-        if len(r) < 9 or not numeric(r[3]) or not numeric(r[4]) or not numeric(r[5]) or not numeric(r[6]):
-            raise SourceHold('Contractor project summary numeric cells changed')
-        org, name = candidate_projects.get(r[1], (existing(r[0]), r[0]))
+        if len(r) < 14 or not re.fullmatch(r'PRJ-\d{6}', r[2]) or not numeric(r[5]) or r[5] < 1 or not numeric(r[6]) or r[6] <= 0 or r[9] != 'NOT_CERTIFIED' or not safe_name(r[12]) or not safe_name(r[13]):
+            raise SourceHold('Invalid selected contractor bill')
+        key = (r[1], r[2])
+        if key in assignment_keys:
+            raise SourceHold('Duplicate selected contractor assignment')
+        assignment_keys.add(key)
+        p = selected.setdefault(r[2], {'org':r[12], 'name':r[13], 'bills':0, 'lines':0})
+        if (p['org'],p['name']) != (r[12],r[13]):
+            raise SourceHold('Conflicting contractor project identity')
+        p['bills'] += 1
+        p['lines'] += r[5]
+    for project_id, p in selected.items():
+        org, name = candidate_projects.get(project_id, (p['org'],p['name']))
+        if org == 'Organization not established':
+            org, name = p['org'],p['name']
         add_project(name, org, 'Contractor Bills', {'metrics': {
-            'Claimed Amount (NPR, provisional)': r[3], '33-Line Sum (NPR)': r[4],
-            'Difference NPR': r[5], 'Primary Work Lines': r[6]},
-            'range': 'CT_PROJECT_SUMMARY!A:I', 'state': 'Recorded claim reference; not certified or paid'})
+            'Selected bill bases': p['bills'], 'Selected source work lines': p['lines']},
+            'range': 'CT_CURRENT_BILLS', 'state': 'Selected source records only; amounts private; no certified payment balance'})
     payload = {'schema': 'jp.estimating.project-directory.v1',
                'readAtUtc': datetime.now(timezone.utc).isoformat(),
                'groups': [{'organization': k, 'projects': v} for k,v in groups.items()],
@@ -554,21 +567,23 @@ def publish_business_directories(session, registry, site):
             raise SourceHold('Vendor identity record invalid')
         seen.add(row[0])
         vendors.append({'name':label(row[1]), 'url':source_link(vfile,row[1],vtabs)})
-    cr = sheet_rows(session, cfile, "'CT_CONTRACTOR_REGISTER'!A1:F2000", 'Contractor identity register')
-    if not cr or cr[0] != ['Candidate Contractor ID','Source Name','Source Project','Candidate Project ID','Original Worksheet','Identity Status']:
-        raise SourceHold('Contractor identity header mismatch')
+    cr = sheet_rows(session, cfile, "'CT_CURRENT_BILLS'!A1:N50", 'Current selected contractor bills')
+    if not cr or cr[0][:3] != ['Assignment key','Contractor','Project ID'] or cr[0][12:14] != ['Verified company','Canonical project label']:
+        raise SourceHold('Current contractor identity header mismatch')
     ctabs = tabs(cfile)
     contractors, seen = [], set()
     for row in cr[1:]:
-        if not row:
+        if not row or not row[0]:
             continue
-        if len(row) != 6 or not row[0] or row[5] != 'SOURCE_NAME_CANDIDATE':
-            raise SourceHold('Invalid contractor identity record')
-        key = (row[0], row[4])
+        if len(row) < 14 or row[9] != 'NOT_CERTIFIED':
+            raise SourceHold('Invalid selected contractor identity record')
+        key = (row[1],row[2])
         if key in seen:
-            raise SourceHold('Duplicate contractor worksheet mapping')
+            raise SourceHold('Duplicate contractor assignment')
         seen.add(key)
-        contractors.append({'name':label(row[1]), 'project':label(row[2]), 'url':source_link(cfile,row[4],ctabs)})
+        # Public navigation uses the existing access-controlled master link.
+        # Do not expose private party names, bill amounts or new workbook IDs.
+        contractors.append({'name':f'Selected bill {len(contractors)+1:02d}', 'project':label(row[13]), 'url':source_link(cfile,'CT_CURRENT_BILLS',ctabs)})
     if not contractors:
         raise SourceHold('Contractor directory empty')
     # These are source identities, not certification or payment status.
