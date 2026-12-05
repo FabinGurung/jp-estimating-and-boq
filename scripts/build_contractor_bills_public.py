@@ -21,6 +21,9 @@ SOURCE_TABS = (
 )
 READ_RANGES = {
     "00_MANIFEST": "A1:C30",
+    "CT_CURRENT_BILLS": "A1:L50",
+    "CT_PAYMENT_EVIDENCE": "A1:I50",
+    "Hari_Chaudhari — Basanta Baral Poudel": "A9:K26",
     "CT_CLAIM_REGISTER": "A1:L50",
     "CT_WORK_ITEMS": "A1:N100",
     "CT_HISTORICAL_ROWS": "A1:L110",
@@ -142,6 +145,75 @@ def derive(sheets):
     return valid(result)
 
 
+CURRENT_SNAPSHOT = ROOT / "data/contractor-bills-current.v1.json"
+CURRENT_FIELDS = {"schema", "sourceMode", "revision", "selectedBills", "workLines",
+                  "paymentEvidenceRows", "certifiedBills", "legacyOpenReviews"}
+CURRENT_COUNTS = ("selectedBills", "workLines", "paymentEvidenceRows", "certifiedBills", "legacyOpenReviews")
+
+
+def valid_current(payload):
+    if set(payload) != CURRENT_FIELDS or payload["schema"] != "jp.contractor-bills-current.v1":
+        raise ValueError("CURRENT_PUBLIC_SCHEMA")
+    if payload["sourceMode"] not in ("VERIFIED_SNAPSHOT", "MANUAL_AUTHENTICATED_READ"):
+        raise ValueError("CURRENT_PUBLIC_MODE")
+    if not re.fullmatch(r"V[0-9]{6}", payload["revision"]):
+        raise ValueError("CURRENT_PUBLIC_VERSION")
+    if any(type(payload[k]) is not int or payload[k] < 0 for k in CURRENT_COUNTS):
+        raise ValueError("CURRENT_PUBLIC_COUNT")
+    if payload["certifiedBills"] > payload["selectedBills"] or payload["workLines"] < payload["selectedBills"]:
+        raise ValueError("CURRENT_PUBLIC_GRAIN")
+    return payload
+
+
+def derive_current(sheets, legacy):
+    manifest = {r[0]: r[1] for r in sheets["00_MANIFEST"][1:] if len(r) > 1 and r[0]}
+    revision = manifest.get("CURRENT_SELECTION_REVISION")
+    if not revision or revision != manifest.get("CONTROL_VERSION"):
+        raise ValueError("CURRENT_SELECTION_VERSION")
+    bills = populated(sheets["CT_CURRENT_BILLS"], "Assignment key")
+    payments = populated(sheets["CT_PAYMENT_EVIDENCE"], "Evidence ID")
+    if not bills or any(len(r) < 12 or not all(r[j] for j in (1,2,4,7,8,9,10,11)) for r in bills):
+        raise ValueError("CURRENT_BILL_FIELDS")
+    if len({(r[1], r[2]) for r in bills}) != len(bills):
+        raise ValueError("CURRENT_DUPLICATE_ASSIGNMENT")
+    if any(type(r[5]) not in (int, float) or r[5] < 1 or int(r[5]) != r[5]
+           or not amount(r[6]).is_finite() or amount(r[6]) <= 0
+           or r[9] != "NOT_CERTIFIED" for r in bills):
+        raise ValueError("CURRENT_BILL_VALUE_OR_CERTIFICATE")
+    if any(len(r) < 9 or not all(r[j] for j in (1,2,3,6,7,8))
+           or r[6] not in ("RECORDED_NOT_CERTIFIED", "PAYMENT_ONLY_NO_BILL_MATCH")
+           or not amount(r[4]).is_finite() or amount(r[4]) <= 0 for r in payments):
+        raise ValueError("CURRENT_PAYMENT_FIELDS")
+    if len({(r[1],r[2],r[3]) for r in payments}) != len(payments):
+        raise ValueError("CURRENT_PAYMENT_DUPLICATE")
+    # The two intra-workbook selections must reconcile to their actual source formulas.
+    # External native workbooks are dated, owner-read source snapshots in the master,
+    # never claimed to be a separately authenticated read or a certified balance.
+    by_id = {r[0]:r for r in bills}
+    source = sheets["Hari_Chaudhari — Basanta Baral Poudel"]
+    if len(source) != 18 or len(source[17]) < 9:
+        raise ValueError("CURRENT_BASANTA_RANGE")
+    if (amount(by_id["CTB-001"][6]).quantize(Decimal("0.01")) !=
+            amount(sheets["Hari_Chaudhari"][1][1]).quantize(Decimal("0.01"))
+        or amount(by_id["CTB-002"][6]).quantize(Decimal("0.01")) !=
+            amount(source[17][8]).quantize(Decimal("0.01"))
+        or by_id["CTB-001"][5] != legacy["workRows"]
+        or by_id["CTB-002"][5] != 8):
+        raise ValueError("CURRENT_SOURCE_AMOUNT")
+    if int(manifest.get("CURRENT_SELECTED_BILLS", -1)) != len(bills) or int(manifest.get("CURRENT_PAYMENT_EVIDENCE", -1)) != len(payments):
+        raise ValueError("CURRENT_MANIFEST_COUNTS")
+    return valid_current({
+        "schema": "jp.contractor-bills-current.v1",
+        "sourceMode": "MANUAL_AUTHENTICATED_READ",
+        "revision": revision,
+        "selectedBills": len(bills),
+        "workLines": sum(int(r[5]) for r in bills),
+        "paymentEvidenceRows": len(payments),
+        "certifiedBills": 0,
+        "legacyOpenReviews": legacy["reviewFlags"],
+    })
+
+
 LIVE_TITLE = "JP Cost Estimation — Bills — Contractors — LIVE"
 
 
@@ -204,6 +276,11 @@ def read_live(source_id):
 def self_test():
     sample = json.loads(SNAPSHOT.read_text())
     valid(sample)
+    current = valid_current(json.loads(CURRENT_SNAPSHOT.read_text()))
+    if current['sourceMode'] != 'VERIFIED_SNAPSHOT' or current['revision'] != 'V000008':
+        raise ValueError('CURRENT_STATIC_VERSION')
+    if [current[k] for k in CURRENT_COUNTS] != [4, 182, 6, 0, 11]:
+        raise ValueError('CURRENT_STATIC_COUNTS')
     if sample["sourceMode"] != "VERIFIED_SNAPSHOT":
         raise ValueError("UNSAFE_STATIC_SOURCE")
     if sample["revision"] != "V000002" or sample["normalizedDataRevision"] != "V000001":
@@ -251,9 +328,12 @@ def main():
                 raise ValueError("SOURCE_CONFIGURATION")
         else:
             source_id = discover_source_id()
-        data = derive(read_live(source_id))
+        sheets = read_live(source_id)
+        data = derive(sheets)
+        current = derive_current(sheets, data)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        args.output.with_name("contractor-bills-current.v1.json").write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
