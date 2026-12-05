@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
-  "sourceCheckpoint": "V000011 — AI keyed refresh, 5 Dec 2026; Basanti column R01 HOLD alternatives",
-  "readAtUtc": "2026-12-05T00:16:52.093Z",
+  "sourceCheckpoint": "V000011 — Basanti column R02 colour-coded review issue; R01 quantities unchanged",
+  "readAtUtc": "2026-12-05T00:24:56.162Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
@@ -3173,56 +3173,56 @@
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D08_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "481.595 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D16_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "509.215 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · D20_BUDGET_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "116.585 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +3000 mm (base)",
       "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_FIRST_CEILING_ALTERNATIVE",
       "22.000 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D08_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "481.595 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D16_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "641.823 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · D20_BUDGET_KG · R01_PROJECTION_ALTERNATIVE",
       "146.185 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ],
     [
       "Basanti Poudel Baral",
       "−2400 → +4500 mm (projection)",
       "COLUMN BBS · BINDING_WIRE_PLANNING_KG · R01_PROJECTION_ALTERNATIVE",
       "22.000 kg",
-      "PRELIMINARY / HOLD — alternative; assumed grades, tie/anchor details and installed starter stock require approval; not additive"
+      "PRELIMINARY / HOLD — R01 quantity basis; R02 colour-coded review drawing via COLUMN_BBS; alternatives not additive; engineering approval required"
     ]
   ]
 }
