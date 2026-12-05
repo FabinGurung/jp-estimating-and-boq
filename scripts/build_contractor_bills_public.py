@@ -22,7 +22,7 @@ SOURCE_TABS = (
 READ_RANGES = {
     "00_MANIFEST": "A1:C30",
     "CT_CURRENT_BILLS": "A1:L50",
-    "CT_PAYMENT_EVIDENCE": "A1:I50",
+    "CT_PAYMENT_EVIDENCE": "A1:S50",
     "CT_CLAIM_REGISTER": "A1:L50",
     "CT_WORK_ITEMS": "A1:N100",
     "CT_HISTORICAL_ROWS": "A1:L110",
@@ -185,6 +185,18 @@ def derive_current(sheets, legacy):
         raise ValueError("CURRENT_PAYMENT_FIELDS")
     if len({(r[1],r[2],r[3]) for r in payments}) != len(payments):
         raise ValueError("CURRENT_PAYMENT_DUPLICATE")
+    detail = populated([row[10:19] for row in sheets["CT_PAYMENT_EVIDENCE"]], "Detail ID")
+    totals = {r[0]: Decimal("0") for r in payments}
+    counts = {r[0]: 0 for r in payments}
+    if len(detail) != int(manifest.get("CURRENT_PAYMENT_DETAIL", -1)):
+        raise ValueError("PAYMENT_DETAIL_COUNT")
+    for row in detail:
+        if len(row) < 9 or row[1] not in totals or not row[2] or not row[6] or row[7] != "RECORDED_NOT_CERTIFIED" or not amount(row[4]).is_finite() or amount(row[4]) <= 0:
+            raise ValueError("PAYMENT_DETAIL_FIELDS")
+        totals[row[1]] += amount(row[4])
+        counts[row[1]] += 1
+    if any(not counts[r[0]] or totals[r[0]].quantize(Decimal("0.01")) != amount(r[4]).quantize(Decimal("0.01")) for r in payments):
+        raise ValueError("PAYMENT_DETAIL_SUM")
     # The two intra-workbook selections must reconcile to their actual source formulas.
     # External native workbooks are dated, owner-read source snapshots in the master,
     # never claimed to be a separately authenticated read or a certified balance.
@@ -290,9 +302,9 @@ def self_test():
     sample = json.loads(SNAPSHOT.read_text())
     valid(sample)
     current = valid_current(json.loads(CURRENT_SNAPSHOT.read_text()))
-    if current['sourceMode'] != 'VERIFIED_SNAPSHOT' or current['revision'] != 'V000008':
+    if current['sourceMode'] != 'VERIFIED_SNAPSHOT' or current['revision'] != 'V000009':
         raise ValueError('CURRENT_STATIC_VERSION')
-    if [current[k] for k in CURRENT_COUNTS] != [4, 182, 6, 0, 11]:
+    if [current[k] for k in CURRENT_COUNTS] != [4, 182, 6, 0, 10]:
         raise ValueError('CURRENT_STATIC_COUNTS')
     if sample["sourceMode"] != "VERIFIED_SNAPSHOT":
         raise ValueError("UNSAFE_STATIC_SOURCE")
