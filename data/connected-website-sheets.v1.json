@@ -110,16 +110,16 @@
     {
       "ref": "JP-CONTRACTOR-BILLS-LIVE",
       "title": "JP Cost Estimation — Bills — Contractors — LIVE",
-      "authority": "Permanent native contractor work-claim register in Cost Estimation; 6 original source tabs preserved plus 2 controls and 10 CT_ human/normalized QA tabs, A7 V000002 PRE/POST, normalized data V000001",
-      "usedFor": "Contractor work claim summaries, line descriptions, source rates/dates, historical overlap comparisons, project/party candidate mapping, manual evidence review; not a certified payable or payment register",
+      "authority": "Permanent native contractor work-claim register; current selected bill bases and payer evidence are separate from the preserved V000001 normalized legacy tables and PRE/POST history.",
+      "usedFor": "Selected bill bases per assignment; source links, line counts and separate payment evidence; original and alternative versions preserved; not certified payable or payment balance.",
       "usagePage": "memory-posters.html#contractor-bills-intake",
-      "publicationStatus": "A 17 Nov 2026 manually authorized GitHub Actions run verified MANUAL_AUTHENTICATED_READ V000002 (6 source tabs, 80 rows, 2 claims, 33 work items, 16 OPEN reviews). The checked-in JSON remains a VERIFIED_SNAPSHOT fallback on ordinary builds. Source title normalized without changing Sheet ID/version.",
+      "publicationStatus": "V000008 current selection verified in Drive; authenticated master read is indicated by the published status receipt, not by a code change. V000002 legacy checked snapshot remains available.",
       "originalFolder": "02 Estimating Sources and History / 02_HUMAN_WORKING_SHEETS / Cost Estimation — Working Google Sheets",
       "kind": "contractor_bills_manual_source",
       "doesNotImply": "Contractor certificate, quantity measurement approval, legally verified party, correct project allocation, supplier invoice or money paid; private original and A7 audit in restricted Google Drive",
-      "controlVersion": "V000002",
+      "controlVersion": "V000008",
       "normalizedDataVersion": "V000001",
-      "liveTabCount": 18,
+      "liveTabCount": 21,
       "originalSourceTabs": 6,
       "fetchContract": {
         "mode": "OPTIONAL_AUTHENTICATED_ON_MANUAL_DISPATCH",
@@ -133,13 +133,16 @@
           "CT_REVIEW_QUEUE",
           "CT_SOURCE_INDEX",
           "Hari_Chaudhari",
-          "Khem_Bahadur_Thapa"
+          "Khem_Bahadur_Thapa",
+          "CT_CURRENT_BILLS",
+          "CT_PAYMENT_EVIDENCE"
         ],
         "output": "data/contractor-bills-status.v1.json",
-        "approval": "0 APPROVED claims; 16 OPEN evidence flags; candidate party/project identities and units unverified; 34 overlapping historical rows excluded from sums",
+        "approval": "No approved claims; five historical issues resolved with evidence; current selected bills and separate payer evidence remain uncertified.",
         "trigger": "Explicit manual research Pages workflow_dispatch with require_contractor_live=true, OR a user-authorized publishing commit tagged [contractor-manual-read]. Existing WIF Google identity discovers the single viewer-shared exact-title LIVE workbook by Drive metadata if JP_CONTRACTOR_BILLS_SHEET_ID private secret is absent; only a verified read may publish MANUAL_AUTHENTICATED_READ.",
-        "historicalPublication": "GitHub Pages push deploys VERIFIED_SNAPSHOT V000002; manual authenticated read is NOT implied",
-        "privacy": "Never commit the live Sheet ID, private bills or row-level values. Optional secret override, or exact LIVE-title discovery through Drive metadata with existing viewer-shared WIF identity."
+        "historicalPublication": "Ordinary builds retain checked snapshots or the newest previously authenticated receipt. No new source read is implied.",
+        "privacy": "Never commit the live Sheet ID, private bills or row-level values. Optional secret override, or exact LIVE-title discovery through Drive metadata with existing viewer-shared WIF identity.",
+        "currentOutput": "data/contractor-bills-current.v1.json"
       }
     },
     {
