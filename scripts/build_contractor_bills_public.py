@@ -23,7 +23,6 @@ READ_RANGES = {
     "00_MANIFEST": "A1:C30",
     "CT_CURRENT_BILLS": "A1:L50",
     "CT_PAYMENT_EVIDENCE": "A1:I50",
-    "Hari_Chaudhari — Basanta Baral Poudel": "A9:K26",
     "CT_CLAIM_REGISTER": "A1:L50",
     "CT_WORK_ITEMS": "A1:N100",
     "CT_HISTORICAL_ROWS": "A1:L110",
@@ -190,7 +189,7 @@ def derive_current(sheets, legacy):
     # External native workbooks are dated, owner-read source snapshots in the master,
     # never claimed to be a separately authenticated read or a certified balance.
     by_id = {r[0]:r for r in bills}
-    source = sheets["Hari_Chaudhari — Basanta Baral Poudel"]
+    source = sheets["current_measurement_source"]
     if len(source) != 18 or len(source[17]) < 9:
         raise ValueError("CURRENT_BASANTA_RANGE")
     if (amount(by_id["CTB-001"][6]).quantize(Decimal("0.01")) !=
@@ -270,7 +269,21 @@ def read_live(source_id):
     values = reply.json().get("valueRanges", [])
     if len(values) != len(READ_RANGES):
         raise ValueError("SOURCE_TAB_COUNT")
-    return {name: v.get("values", []) for name, v in zip(READ_RANGES, values)}
+    result = {name: v.get("values", []) for name, v in zip(READ_RANGES, values)}
+    manifest = {r[0]: r[1] for r in result["00_MANIFEST"][1:] if len(r) > 1 and r[0]}
+    tab = manifest.get("PROVISIONAL_MEASUREMENT_TAB")
+    if not isinstance(tab, str) or not tab or tab in READ_RANGES:
+        raise ValueError("CURRENT_MEASUREMENT_TAB")
+    escaped = tab.replace("'", "''")
+    source_reply = session.get(url, params=[("ranges", f"'{escaped}'!A9:K26"),
+                                            ("valueRenderOption", "UNFORMATTED_VALUE")], timeout=30)
+    if not source_reply.ok:
+        raise RuntimeError("CURRENT_MEASUREMENT_READ")
+    source_values = source_reply.json().get("valueRanges", [])
+    if len(source_values) != 1:
+        raise ValueError("CURRENT_MEASUREMENT_RANGE")
+    result["current_measurement_source"] = source_values[0].get("values", [])
+    return result
 
 
 def self_test():
