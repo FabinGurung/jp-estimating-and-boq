@@ -1,10 +1,10 @@
 {
   "schema": "jp.contractor-bills-current.v1",
   "sourceMode": "VERIFIED_SNAPSHOT",
-  "revision": "V000008",
+  "revision": "V000009",
   "selectedBills": 4,
   "workLines": 182,
   "paymentEvidenceRows": 6,
   "certifiedBills": 0,
-  "legacyOpenReviews": 11
+  "legacyOpenReviews": 10
 }
