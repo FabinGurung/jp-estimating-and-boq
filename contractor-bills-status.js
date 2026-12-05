@@ -39,3 +39,25 @@
     })
     .catch(() => { status.textContent = 'Contractor Bills status temporarily unavailable.'; });
 })();
+(() => {
+  'use strict';
+  const root = document.getElementById('contractor-bills-current-status');
+  if (!root) return;
+  const status = root.querySelector('[data-contractor-current-status]');
+  const labels = {selectedBills:'Selected project bills',workLines:'Selected source work lines',
+    paymentEvidenceRows:'Payer/project evidence records',certifiedBills:'Certified bills',
+    legacyOpenReviews:'Unresolved legacy reviews'};
+  fetch('data/contractor-bills-current.v1.json', {cache:'no-store'})
+    .then(r=>{if(!r.ok) throw Error('unavailable');return r.json();})
+    .then(d=>{
+      if(d.schema!=='jp.contractor-bills-current.v1'||!/^V[0-9]{6}$/.test(d.revision)||
+         !['VERIFIED_SNAPSHOT','MANUAL_AUTHENTICATED_READ'].includes(d.sourceMode)||
+         Object.keys(labels).some(k=>!Number.isSafeInteger(d[k])||d[k]<0)) throw Error('invalid');
+      const dl=root.querySelector('dl'); dl.replaceChildren();
+      for(const [key,label] of Object.entries(labels)){
+        const div=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd');
+        dt.textContent=label; dd.textContent=new Intl.NumberFormat('en-IN').format(d[key]); div.append(dt,dd); dl.append(div);
+      }
+      status.textContent=(d.sourceMode==='MANUAL_AUTHENTICATED_READ'?'Authenticated master-register read':'Verified master snapshot')+' · '+d.revision;
+    }).catch(()=>{status.textContent='Current contractor source status unavailable.'});
+})();
