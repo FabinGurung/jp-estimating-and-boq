@@ -173,6 +173,7 @@ jobs:
           receipts = {
               'vendor-bills-status.v2.json': 'jp.vendor-bills-status.v2',
               'contractor-bills-status.v1.json': 'jp.contractor-bills-status.v1',
+              'contractor-bills-current.v1.json': 'jp.contractor-bills-current.v1',
               'income-register-status.v1.json': 'jp.fabin-income.status.v1',
           }
           for name, schema in receipts.items():
@@ -187,7 +188,10 @@ jobs:
                   raise ValueError('Unexpected size for a public source status receipt')
               status = json.loads(original)
               if status.get('schema') == schema and status.get('sourceMode') == 'MANUAL_AUTHENTICATED_READ':
-                  Path('_site/data', name).write_bytes(original)
+                  destination = Path('_site/data', name)
+                  staged = json.loads(destination.read_text()) if destination.exists() else {}
+                  if status.get('revision', '') >= staged.get('revision', ''):
+                      destination.write_bytes(original)
           PY
 
       # This marked push is a user-authorized one-time source-read release.
@@ -248,14 +252,18 @@ jobs:
           from pathlib import Path
           p=json.loads(Path('_site/data/contractor-bills-status.v1.json').read_text())
           assert p['sourceMode']=='MANUAL_AUTHENTICATED_READ'
-          assert p['revision']=='V000002'
+          current = json.loads(Path('_site/data/contractor-bills-current.v1.json').read_text())
+          expected = json.loads(Path('data/contractor-bills-current.v1.json').read_text())
+          assert current['sourceMode']=='MANUAL_AUTHENTICATED_READ'
+          assert p['revision']==current['revision']==expected['revision']
+          assert all(current[k]==expected[k] for k in ('selectedBills','workLines','paymentEvidenceRows','certifiedBills','legacyOpenReviews'))
           assert p['normalizedDataRevision']=='V000001'
           assert p['sourceTabs']==6 and p['sourceRows']==80
           assert p['claimRows']==2 and p['workRows']==33
           assert p['historicalRows']==34 and p['comparisonRows']==5
-          assert p['reviewFlags']==16 and p['approvedClaims']==0
+          assert p['reviewFlags']==current['legacyOpenReviews'] and p['approvedClaims']==0
           PY
-          echo 'Contractor Bills: AUTHENTICATED LIVE GOOGLE SHEETS READ passed; private source remained private, 16 reviews open, zero certified claims.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Contractor Bills: AUTHENTICATED LIVE GOOGLE SHEETS READ passed; legacy and current aggregate counts reconciled; no financial source rows published.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Refuse requested income status read without Google authentication
         if: (github.event_name == 'workflow_dispatch' && inputs.require_income_live == true || github.event_name == 'push' && (contains(github.event.head_commit.message, '[income-manual-read]') || contains(github.event.head_commit.message, '[estimation-source-sync]'))) && steps.google_connection.outputs.configured != 'true'
