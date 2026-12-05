@@ -141,6 +141,13 @@
         <p class="memory-snapshot-lead"><strong>Historical V000002 contractor QA — 16 November 2026.</strong> The existing permanent native working Google Sheet was renamed and moved into the Cost Estimation source folder without changing its ID. Six original source tabs and all original formulas are retained; ten new human/normalized views show two claim summaries, <strong>33 primary work lines</strong>, 34 historical non-additive lines, five source comparisons and 16 OPEN review issues. The primary 33-line claim and source subtotal agree arithmetically; <strong>no claim is certified, and no payment is proven.</strong> The published status below displays <strong>Manual source read</strong> only after a successful authenticated workflow; normal code releases retain the checked aggregate snapshot fallback.</p>
       </div>
     </div>
+    <div id="contractor-bills-current-status">
+      <h3>Current selected bill bases and payment evidence</h3>
+      <p data-contractor-current-status aria-live="polite">Loading current contractor source status…</p>
+      <dl class="memory-stat-grid" aria-label="Current contractor assignment counts"></dl>
+      <p>Current selections include dated external workbook readbacks and linked native source formulas. Payment-evidence rows are payer/project records, not net outstanding balances. No private amounts or identities are published.</p>
+    </div>
+    <h3>Legacy normalized evidence register (separate, non-additive)</h3>
     <div id="contractor-bills-status">
       <p data-contractor-status aria-live="polite">Loading Contractor Bills status…</p>
       <dl class="memory-stat-grid" aria-label="Contractor claim and evidence counts"></dl>
@@ -152,11 +159,11 @@
       </article>
       <article class="memory-mini memory-hold">
         <h3>Hold: certificate and payment evidence</h3>
-        <p>The 16 review issues remain OPEN. Rates, measured quantities, work dates, project/contractor identities and signed running bills still need manual verification. A legacy empty source formula is flagged and preserved, not treated as a zero liability. These counts describe the historical normalized snapshot, not all later private workbook recoveries.</p>
+        <p>The historical snapshot contained 16 review issues; current unresolved counts appear above. Rates, measured quantities, work dates, project/contractor identities and signed running bills still need manual verification. A legacy empty source formula is flagged and preserved, not treated as a zero liability. These counts describe the historical normalized snapshot, not all later private workbook recoveries.</p>
       </article>
       <article class="memory-mini memory-next">
         <h3>Manual read-only projection</h3>
-        <p>GitHub can publish a <strong>Verified snapshot · V000002</strong> without accessing the private Sheet. A separate authenticated source read is optional on explicit manual GitHub Actions dispatch and uses the existing viewer-authorized Google publishing identity, discovering the uniquely named LIVE Sheet via read-only Drive metadata. The private `JP_CONTRACTOR_BILLS_SHEET_ID` secret is optional. A live read occurs only on explicit manual workflow selection or an authorized marked release push. No cron or automatic approval.</p>
+        <p>GitHub can publish a <strong>Verified snapshot</strong> without accessing the private Sheet. A separate authenticated source read is optional on explicit manual GitHub Actions dispatch and uses the existing viewer-authorized Google publishing identity, discovering the uniquely named LIVE Sheet via read-only Drive metadata. The private `JP_CONTRACTOR_BILLS_SHEET_ID` secret is optional. A live read occurs only on explicit manual workflow selection or an authorized marked release push. No cron or automatic approval.</p>
         <a href="docs/source-intake/CONTRACTOR_BILLS_REVIEW_V000002.md">Read historical V000002 source-contract and QA checkpoint →</a>
       </article>
     </div>
