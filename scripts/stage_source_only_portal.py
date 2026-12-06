@@ -119,6 +119,35 @@ def stage(site):
             project=f'<p class="caption">{ESC(r["project"])}</p>' if 'project' in r else ''
             items.append(f'<article class="project"><h3>{ESC(r["name"])}</h3>{project}<a href="{ESC(r["url"],quote=True)}" target="_blank" rel="noopener noreferrer">Open original worksheet ↗</a></article>')
         return f'<section class="section-card"><p><a href="{ESC(data["registerUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">Open LIVE working register ↗</a></p><p class="caption">{len(records)} source entries · read {ESC(data["readAtUtc"][:10])} · original Google Sheet permissions apply</p><div class="project-grid">{"".join(items)}</div></section>'
+    # Contractor package status contains aggregate counts only; use the existing
+    # access-controlled register to resolve each private contractor's three sources.
+    pkg = read(site/'data/contractor-packages-status.v1.json')
+    assert pkg['schema']=='jp.contractor-packages-status.v1'
+    assert pkg['sourceMode'] in ('VERIFIED_SNAPSHOT','MANUAL_AUTHENTICATED_READ')
+    assert re.fullmatch(r'V[0-9]{6}',pkg['revision'])
+    for k in ('packages','registeredIdentities','selectedPricedSources','partitionBaselines','intakeHolds','codeLinks'):
+        assert type(pkg[k]) is int and pkg[k]>=0
+    assert pkg['packages']==pkg['selectedPricedSources']+pkg['partitionBaselines']+pkg['intakeHolds']
+    assert pkg['codeLinks']==pkg['packages']
+    assert pkg['registeredIdentities']<=pkg['packages']
+    cb = read(site/'data/contractor-bills-current.v1.json')
+    assert cb['schema']=='jp.contractor-bills-current.v1'
+    assert cb['sourceMode'] in ('VERIFIED_SNAPSHOT','MANUAL_AUTHENTICATED_READ')
+    for k in ('selectedBills','workLines','paymentEvidenceRows','certifiedBills','legacyOpenReviews'):
+        assert type(cb[k]) is int and cb[k]>=0
+    package_mode = 'Authenticated master-index read' if pkg['sourceMode']=='MANUAL_AUTHENTICATED_READ' else 'Verified dated snapshot'
+    contractor_rule = (
+        '<section class="section-card" id="contractor-bills-intake"><p class="caption">JP-CB-01 · '
+        + ESC(pkg['revision']) + ' · ' + package_mode + '</p><h2>One contractor, three source documents</h2>'
+        + '<p>Estimation owns contractor work measurements, rates and bills. A7 governs identities, source ownership and revision preflight. The private master register is a routing and reconciliation index.</p>'
+        + '<div class="project-grid"><article class="project"><h3>Google Sheet</h3><p>Editable measurements, rates, bill items and separate payment evidence. One selected basis per project assignment.</p></article>'
+        + '<article class="project"><h3>Methods Google Doc</h3><p>Scope, evidence, assumptions, review decisions and handover.</p></article>'
+        + '<article class="project"><h3>Executable-source Google Doc</h3><p>Readable code is source, not a native Python runtime. An authorized external runner must fetch the approved revision, verify the fingerprint and validate the workbook adapter before execution.</p></article>'
+        + '<article class="project"><h3>Client PDF and Pages</h3><p>Derive one monochrome manuscript per project from admitted rows. Public Pages link to the restricted source navigator; no private contractor names, amounts or document identifiers are exposed in the package projection.</p></article></div>'
+        + f'<p><strong>{pkg["packages"]}</strong> private packages · {pkg["registeredIdentities"]} registered identities · {pkg["selectedPricedSources"]} established selected sources · {pkg["partitionBaselines"]} partition baseline · {pkg["intakeHolds"]} intake/payment/identity holds · {pkg["codeLinks"]} indexed code links.</p>'
+        + f'<p class="caption">Financial selection {ESC(cb["revision"])}: {cb["selectedBills"]} selected bills, {cb["workLines"]} source lines, {cb["paymentEvidenceRows"]} payment evidence summaries, {cb["certifiedBills"]} certified bills, {cb["legacyOpenReviews"]} unresolved legacy reviews. Package partition does not change bill amounts or certify payment. Live per-owner Doc-to-runner binding is not yet certified.</p>'
+        + '<p><a href="contractors.html">Contractor workspace ↗</a> · <a href="https://drive.google.com/drive/u/0/search?q=JP-CB-01%20Contractor%20Source%20Authority%20and%20Handover" target="_blank" rel="noopener noreferrer">Find the private rule and handovers ↗</a></p></section>'
+    )
     # KKG person/work navigation: the Sheet URL comes from the approved live Source Index.
     # Private Docs are resolved in the signed-in Drive account, never by private IDs in Git.
     kkg_sheet = next(c['url'] for c in cards if c['key']=='finance-5')
@@ -177,10 +206,10 @@ def stage(site):
       'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Browse measurement specialists and the latest published project quantities.',render(measurement, variants['quantity'], coverage)),
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
-      'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),
+      'contractors.html':page('contractors.html','Contractors','Contractor-wise source packages and selected project bill views. A recorded claim is not a certified payment.',contractor_rule+business_page('contractors')),
       'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+sharada_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
       'projects.html':page('projects.html','Project accounts by organization','Existing payment and bill summaries, read directly from the working Sheets. Expand a project to view each source separately.','<div id="projectDirectory"><p>Loading project records…</p></div>'),
-      'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'+normalization_rule),
+      'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'+normalization_rule+contractor_rule),
       'source-sheets.html':redirect('index.html#homeOverview','Open the working source directory'),
       'measurements-boq.html':redirect('quantity-workbooks.html#closed-and-archived-work','Open the measurement archive'),
     }
@@ -224,7 +253,7 @@ def stage(site):
             destination.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(source,destination)
         # Preserve only the previously approved manual-source receipt files for future manual refreshes.
-        for name in ('vendor-bills-status.v1.json','vendor-bills-status.v2.json','contractor-bills-status.v1.json','income-register-status.v1.json'):
+        for name in ('vendor-bills-status.v1.json','vendor-bills-status.v2.json','contractor-bills-status.v1.json','contractor-bills-current.v1.json','contractor-packages-status.v1.json','income-register-status.v1.json'):
             p=site/'data'/name
             if p.is_file():
                 shutil.copy2(p,out/'data'/name)
