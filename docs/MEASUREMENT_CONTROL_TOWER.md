@@ -1,0 +1,19 @@
+# Measurement Control Tower
+
+JP-MEAS-NORM-01 applies to the existing Estimating & BOQ measurement workstreams. JP-RESUME-01 requires a fresh read of the A7 governance register, source owners, checkpoint and publication evidence at each continuation.
+
+Use the live Measurement Control Protocol for private source locations, revisions and engineering restrictions. Existing reinforcement and concrete workbooks retain their separate calculation authorities. The Measurement Master integrates facts and retains compatibility with its project views. Trade intake uses existing catalog and work-method identities. Historical rates and field records remain evidence until scope, unit, owner and acceptance are verified.
+
+## Calculation and release
+
+- Project and level identify the scope. A member or measured surface links its geometry and deductions to a scenario and an exact source revision. A quantity fact identifies one member or surface, scenario, measure and revision.
+- Use `python3 scripts/trade_measurement.py inputs.json facts.json` for verified trade geometry. Input rows carry the module, project, level, member, scenario, measure and source identities, the selected geometry basis and its named millimetre dimensions, reviewed deductions and drawing or field basis. Gross, deducted and net values preserve decimal precision. All results carry HOLD pending the owning release gate.
+- Use `python3 scripts/pcc_measurement_projection.py readback.json projection.json` for the PCC member bridge. The input contains the exact workbook revision, the sourced free-side projection and keyed tables from the existing workbook. The runner independently reproduces the footprint, applicable full-bed and per-scenario material calculations, preserving recorded precision and source-cell references. Keep lower, upper and full-bed scenarios separate.
+- Use `python3 scripts/render_pcc_measurement.py projection.json project-names.json destination` in the authorized runtime with ReportLab to reproduce the vector review reports. The renderer uses reviewed relative grid stations and member dimensions from the projection.
+- Engineers and project owners release quantities and approve overlaps, units and the BOQ work-item and rate crosswalk. Procurement, contractor claims and certified client billing remain independently controlled.
+
+## Publication
+
+The existing research Pages workflow stages the canonical `quantity-workbooks.html` from the approved display rows. Its source receipt identifies the checkpoint, read time, source mode, byte-independent display-row digest and build commit. An AI-read snapshot remains dated evidence when the publishing identity cannot read the Measurement Master. `measurements-boq.html` sends old links to the archived measurement section. Direct working-source IDs and historical nested project pages stay out of the new measurement projection. Use authenticated Drive search to reach the working sources.
+
+Run `python3 scripts/test_source_only_portal.py` for the site fixture, privacy checks and calculation checks. Verify the source receipt, archive redirect and Memory Wall on the served site independently of Actions completion.

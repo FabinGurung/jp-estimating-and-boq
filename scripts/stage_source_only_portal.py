@@ -8,6 +8,7 @@ import re
 import shutil
 import tempfile
 from calculation_studio_theme import EXTRA_CSS, MASCOT, HOME_JS, RATE_JS
+from measurement_portal import MEASUREMENT_CSS, memory_rule, projection_receipt, render, search_link, workbook_galleries
 
 ROOT=Path(__file__).resolve().parents[1]
 NAV=[('index.html','Home'),('rate-sources.html','Rates'),('projects.html','Project accounts'),
@@ -54,7 +55,17 @@ def write(path,value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def page(path,title,subtitle,body):
     nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if u==path else '')+f'>{ESC(label)}</a>' for u,label in NAV)
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js"></script><script defer src="portal-rate-evidence.js"></script><script defer src="portal-wages.js"></script></head><body><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer"><a href="https://docs.google.com/spreadsheets/d/12TvdU4pI_qiTPCe1JGkc1pn1QzKqwLSIS79QUk4ATEY/edit">Source Index</a> · <a href="https://drive.google.com/drive/folders/126AVR4iacXV3bwK8St66QrUFrYqlRtWS">Estimating Drive</a></p></main>{MASCOT}</body></html>'
+    measurement = path == 'quantity-workbooks.html'
+    body_class = ' class="measurement-route"' if measurement else ''
+    footer = (search_link('JP Estimating and BOQ Source Index', 'Find the Source Index in Drive') if measurement else
+              '<a href="https://docs.google.com/spreadsheets/d/12TvdU4pI_qiTPCe1JGkc1pn1QzKqwLSIS79QUk4ATEY/edit">Source Index</a> · <a href="https://drive.google.com/drive/folders/126AVR4iacXV3bwK8St66QrUFrYqlRtWS">Estimating Drive</a>')
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js"></script><script defer src="portal-rate-evidence.js"></script><script defer src="portal-wages.js"></script></head><body{body_class}><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer">{footer}</p></main>{MASCOT}</body></html>'
+def redirect(target, label):
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}">'
+            f'<title>{label}</title></head><body><a href="{target}">{label}</a></body></html>')
+
+
 def stage(site):
     directory=read(site/'data/estimating-workbook-links.json')
     quantity=read(site/'data/quantity-workbook-links.json')
@@ -81,7 +92,8 @@ def stage(site):
     core=groups[0]['cards']
     rates=select('rates','Rate workbooks',core[:2])
     finance=select('finance','Payments and bills',core[2:])
-    variants={'home':groups,'rates':[rates],'registers':[finance,groups[1],groups[2]],'quantity':groups[3:5]}
+    variants={'home':groups[:3],'rates':[rates],'registers':[finance,groups[1],groups[2]],
+              'quantity':workbook_galleries(*groups[3:5])}
     oldjs=(ROOT/'estimating-workbook-carousels.js').read_text()
     js=oldjs.replace("const expected = [['core',8],['wages',4],['workforce',21]];",
       "const expected = JSON.parse(root.dataset.expected);")
@@ -156,61 +168,32 @@ def stage(site):
     measurement = read(site/'data/measurement-publication.json')
     assert measurement['schema']=='jp.measurement.publication.v1'
     assert measurement['headers']==['Project','Level / scope','Module · measure · scenario','Reported quantity','Status']
-    def measurement_navigation():
-        directory=read(ROOT/'data/measurement-project-links.json')
-        assert directory['schema']=='jp.measurement.links.v1'
-        projects={}
-        for name,item,kind,url in directory['rows']:
-            assert re.fullmatch(r'https://docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]+/edit#gid=\d+(?:&range=[A-Z0-9:]+)?',url)
-            projects.setdefault(name,{}).setdefault(item,{})[kind]=url
-        def link(url,label):
-            return '<a href="'+ESC(url,quote=True)+'" target="_blank" rel="noopener noreferrer">'+ESC(label)+'</a>'
-        master='https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid='
-        entries=[('Levels',980101),('Modules',980102),('Project coverage',980103),('Fact scope',980104),('Fact values',980105),('Project quantities',980106),('Reviewed totals',980107),('Member register',980201),('Member inputs',980202),('Bar marks',980203),('Concrete components',980204),('Project worksheet links',980206),('Bar results',980207),('Area steel proxies',980208),('Bar source evidence',980209),('Model level totals',980210)]
-        links=' · '.join(link(master+str(gid),name) for name,gid in entries)
-        folders=[('Control and engines','1zlFjCYNw5HeZTjBq21057gElM1XPIkiV'),('Reinforcement BBS','13THAPYNSAPUjtE78xzWz5m0ZHrt-UtTE'),('Concrete QTO','1GYMm_g7a9VV7MppEKrR-cw_WWYI2yPN5'),('Project summaries','1Qwlmx0jmxgMCuTmgqJfhri11e0UvFOE7'),('Derived figures','1P13ScW9igza4_iBTop8npdsXwJK4pO_5')]
-        groups=[]
-        for name,items in projects.items():
-            trs=''.join('<tr><td>'+ESC(item.replace('_',' '))+'</td><td>'+ (link(kinds['BBS'],'Open BBS') if 'BBS' in kinds else '—')+'</td><td>'+(link(kinds['QTO'],'Open QTO') if 'QTO' in kinds else '—')+'</td></tr>' for item,kinds in items.items())
-            if name == "Suraj Giri":
-                trs += '<tr><td>Strap beam R02 drawings</td><td>'+link("https://drive.google.com/file/d/1iHZkdI-dq_Iy6Ng4k7KUcvTHY9Y_S-ub/view","Design review PDF") + '</td><td>'+link("https://drive.google.com/drive/folders/1931KRWbWr30ayZRsxSfD6I4ZfualWI1N","Project drawing folder") + '</td></tr>'
-            if name == "Basanti Poudel Baral":
-                trs += '<tr><td>Strap beam R02 drawings</td><td>'+link("https://drive.google.com/file/d/1kDdIxWs4I5ZSdHzddsWs3gyrQ7OoPbbQ/view","R02 colour print PDF") + '</td><td>'+link("https://drive.google.com/drive/folders/1szPCjaZHyomZJaX22dcv8syqTR0b4srv","Project drawing folder") + '</td></tr>'
-            groups.append('<details class="source-group"><summary>'+ESC(name)+'</summary><table class="measurement-table" style="width:100%;border-collapse:collapse"><thead><tr><th>Structure</th><th>Reinforcement</th><th>Concrete</th></tr></thead><tbody>'+trs+'</tbody></table></details>')
-        return '<section class="section-card" id="measurement-navigation"><h2>Measurement source directory</h2><p>'+' · '.join(link('https://drive.google.com/drive/folders/'+fid,name) for name,fid in folders)+'</p><h3>Calculation registers</h3><p>'+links+'</p><h3>Project worksheets</h3>'+''.join(groups)+'</section>'
-    def measurement_view():
-        # Pure rendering: all quantities and statuses already come from Sheets.
-        project_rows = {}
-        for row in measurement['rows']:
-            assert len(row)==5 and all(isinstance(x,str) for x in row)
-            project_rows.setdefault(row[0],[]).append(row[1:])
-        blocks=[]
-        for name, rows in project_rows.items():
-            body=''.join('<tr><td>'+ESC(level)+'</td><td>'+ESC(measure)+'</td><td><strong>'+ESC(amount)+'</strong><small style="display:block;color:#607166">'+ESC(status.split(' — ',1)[0])+'</small></td></tr>' for level,measure,amount,status in rows)
-            blocks.append('<details class="source-group"><summary>'+ESC(name)+'</summary><div style="overflow:auto"><table class="measurement-table" style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr><th>Level / scope</th><th>Measure / scenario</th><th>Reported amount / status</th></tr></thead><tbody>'+body+'</tbody></table></div></details>')
-        return '<section class="section-card" id="measurement-control"><h2>Measurement control tower</h2><p class="caption">'+'Preliminary, cumulative and alternative quantities are NOT additive or orders.</p><p><a href="https://drive.google.com/drive/folders/1fu6AnmvmhcobkS8RBAoGsJVDOGncZDK_">Measurement Drive</a> · <a href="https://docs.google.com/document/d/1Uda0m-ktGIG38u3X8-WheB_PKgIY8FrH27C0fkyEero/edit">Control protocol</a> · <a href="https://docs.google.com/document/d/1nHE776kWc0XTYQ0JDUk_Wbg5sKkVtkW9DU44fqazvk0/edit">Python kernel</a> · <a href="https://docs.google.com/spreadsheets/d/1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI/edit#gid=980106">Source display rows</a></p>'+''.join(blocks)+'</section>'
+    measurement_receipt = projection_receipt(measurement)
+    normalization_rule = memory_rule(read(ROOT/'memory-posters.json'))
     pages={
       'index.html':page('index.html','Cost & quantity dashboard','48 working Google Sheets.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
       'rate-sources.html':page('rate-sources.html','Rates','Working rate libraries and source-derived handbook references.',gallery('rates')+(ROOT/'scripts/vendor-quotation-static.html').read_text(encoding='utf-8')+'<section class="section-card"><h2>Extracted rate handbook</h2><p class="caption">Browse original work-item descriptions, units, provisional values and source pages. Select an illustrated item to see its original scan.</p><div id="rateEvidence">Loading source evidence…</div></section>'),
-      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Reinforcement, concrete quantity takeoff and measurement sources. Engineering approval remains separate.','<div class="formula-strip"><span>V = L × B × H</span><span>Steel kg ≈ L(m) × d(mm)² / 162</span><span>Bar count = ⌈clear bar-centre span / max spacing⌉ + 1</span></div>'+'<section class="section-card"><h2>Project material &amp; work summary</h2><a href="'+ESC(groups[5]['cards'][0]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open project-wise summary workbook ↗</a><p class="caption">AI-maintained keyed snapshot · no purchase release</p></section>'+measurement_navigation()+measurement_view()+gallery('quantity')+'<section class="section-card"><h2>Measured site work — Fishtail</h2><a href="'+ESC(groups[5]['cards'][1]['url'],quote=True)+'" target="_blank" rel="noopener noreferrer">Open CLEAN work measurement register ↗</a><p class="caption">Reviewed quantities, normalized units and preserved source evidence. No automatic admission of archived messages.</p></section>'),
+      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Browse measurement specialists and the latest published project quantities.',render(measurement, variants['quantity'])),
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),
       'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+sharada_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
       'projects.html':page('projects.html','Project accounts by organization','Existing payment and bill summaries, read directly from the working Sheets. Expand a project to view each source separately.','<div id="projectDirectory"><p>Loading project records…</p></div>'),
-      'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'),
-      'source-sheets.html':'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html#registeredWorkbookLinks"><title>Working Google Sheets</title></head><body><a href="index.html#registeredWorkbookLinks">Open the workbook galleries</a></body></html>'
+      'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'+normalization_rule),
+      'source-sheets.html':redirect('index.html#homeOverview','Open the working source directory'),
+      'measurements-boq.html':redirect('quantity-workbooks.html#closed-and-archived-work','Open the measurement archive'),
     }
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(tmp)
         for path,body in pages.items():
             (out/path).write_text(body,encoding='utf-8')
-        (out/'portal.css').write_text(CSS+EXTRA_CSS+'\n.measurement-table th,.measurement-table td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #d3ddd5;overflow-wrap:anywhere}.measurement-table th{background:#e8eee7}.measurement-table td:nth-child(1){min-width:120px}.measurement-table td:nth-child(3){min-width:150px}\n',encoding='utf-8')
+        (out/'portal.css').write_text(CSS+EXTRA_CSS+'\n.measurement-table th,.measurement-table td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #000}\n'+MEASUREMENT_CSS,encoding='utf-8')
         (out/'portal-directory.js').write_text(HOME_JS,encoding='utf-8')
         (out/'portal-rate-evidence.js').write_text(RATE_JS,encoding='utf-8')
         (out/'portal-carousels.js').write_text(js,encoding='utf-8')
         (out/'portal-projects.js').write_text(PROJECTS_JS,encoding='utf-8')
         shutil.copy2(ROOT/'scripts/portal-wages.js',out/'portal-wages.js')
+        shutil.copy2(ROOT/'scripts/measurement-projects.js',out/'measurement-projects.js')
         shutil.copy2(ROOT/'scripts/particle-study.html',out/'particle-study.html')
         if (site/'data/clean-wage-summaries.json').is_file():
             (out/'data').mkdir(exist_ok=True)
@@ -219,6 +202,7 @@ def stage(site):
             write(out/'data'/f'{key}-links.json',{'schema':directory['schema'],'groups':variant})
         write(out/'data/estimating-workbook-links.json',directory)
         write(out/'data/estimating-project-directory.json',project)
+        write(out/'data/measurement-source-receipt.json',measurement_receipt)
         # Restore the previously published PDF evidence, not the old knowledge pages.
         rate_manifest = read(ROOT/'data/rate-source-derived.v0.5.15.json')
         road_manifest = read(ROOT/'data/contractor-work-items.v0.1.json')
@@ -249,10 +233,9 @@ def stage(site):
             else:child.unlink()
         shutil.copytree(out,site,dirs_exist_ok=True)
     assert sorted(p.name for p in site.glob('*.html'))==sorted(list(pages)+['particle-study.html'])
-    assert not (site/'measurements-boq.html').exists()
     assert not (site/'projects').exists()
-    assert len(list(site.rglob('*.html')))==11
-    print('CALCULATION STUDIO PASS: 8 working routes including Memory Wall + source-directory redirect; 48 original links; restored reviewed PDF evidence.')
+    assert len(list(site.rglob('*.html'))) == len(pages) + 1
+    print('CALCULATION STUDIO PASS: canonical measurement route, dated source receipt and archived route redirect.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--site',required=True,type=Path);stage(p.parse_args().site)
