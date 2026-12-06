@@ -69,7 +69,7 @@ def workbook_galleries(bbs_group, concrete_group):
 
 def coverage_snapshot(data):
     keys = {'schema', 'readAtUtc', 'registeredProjects', 'masterProjects', 'deskProjects', 'modules'}
-    if set(data) != keys or data['schema'] != 'jp.measurement.coverage.v1':
+    if set(data) not in (keys, keys | {'estimatingIssue'}) or data['schema'] != 'jp.measurement.coverage.v1':
         raise ValueError('Invalid coverage snapshot shape')
     date = datetime.fromisoformat(data['readAtUtc'])
     if date.tzinfo is None:
@@ -83,6 +83,18 @@ def coverage_snapshot(data):
     for _, count, aliases in data['modules']:
         if type(count) is not int or type(aliases) is not int or not 0 <= count <= registered or aliases < 0:
             raise ValueError('Invalid specialist project count')
+    if 'estimatingIssue' in data:
+        issue = data['estimatingIssue']
+        issue_counts = ('concreteProjects', 'scopeOnlyProjects', 'reinforcementProjects',
+                        'normalizedStructuralWorkbooks')
+        if (not isinstance(issue, dict) or set(issue) != {'revision', *issue_counts}
+                or not isinstance(issue['revision'], str)
+                or not re.fullmatch(r'PM-R[0-9]{6}', issue['revision'])
+                or any(type(issue[key]) is not int or issue[key] < 0 for key in issue_counts)
+                or issue['concreteProjects'] + issue['scopeOnlyProjects'] != registered
+                or issue['reinforcementProjects'] > registered
+                or issue['normalizedStructuralWorkbooks'] > 2 * len(STRUCTURAL_ITEMS)):
+            raise ValueError('Invalid estimating issue coverage')
     return data
 
 
@@ -147,11 +159,22 @@ def coverage_view(data):
         if aliases:
             status += f' · {aliases} separate source alias'
         rows.append(f'<tr><th scope="row">{label} {discipline}</th><td>{count}</td><td>{status}</td></tr>')
+    issue = data.get('estimatingIssue')
+    issue_status = ''
+    if issue:
+        issue_status = (
+            f'<p id="portfolio-estimating-issue">Estimating issue {escape(issue["revision"])} includes '
+            f'{issue["concreteProjects"]} registered projects with concrete quantities, '
+            f'{issue["scopeOnlyProjects"]} awaiting source measurements and '
+            f'{issue["reinforcementProjects"]} with reinforcement schedules. '
+            f'{issue["normalizedStructuralWorkbooks"]} specialist workbooks have keyed measurement views.</p>'
+        )
     return (
         '<details class="source-group" id="measurement-coverage">'
         '<summary>Portfolio coverage by workbook</summary>'
         f'<p>{data["registeredProjects"]} registered projects. {data["masterProjects"]} have Master quantity reviews. '
         f'{data["deskProjects"]} have a matching Desk Resources catalogue record.</p>'
+        + issue_status +
         f'<p class="caption">Coverage read {escape(data["readAtUtc"])}. A project row can represent intake or a partial review.</p>'
         '<table class="measurement-table"><thead><tr><th scope="col">Workbook</th>'
         '<th scope="col">Registered project rows</th><th scope="col">Scope status</th></tr></thead>'

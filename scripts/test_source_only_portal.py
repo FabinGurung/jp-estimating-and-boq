@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from stage_source_only_portal import stage
 from sync_estimation_sources import WORKBOOK_GROUPS, MEASUREMENT_HEADERS, validate_measurement_rows, SourceHold
 from pcc_measurement_projection import volumes
+from portfolio_measurement import estimate_materials, nominal_coefficients
 from trade_measurement import TRADE_BASES, batch, calculate
 
 
@@ -40,6 +41,16 @@ def check_measurement_engines():
     for side in ('Left projection', 'Right projection', 'Front projection', 'Rear projection'):
         rectangle[side] = None
     assert volumes(rectangle, 100) == (0.075, {'LOWER': 0.075, 'UPPER': 0.099})
+    mix = nominal_coefficients([
+        ['Grade', 'Cement kg/m³', 'Sand m³/m³', 'Aggregate m³/m³', 'Water L/m³'],
+        ['M10', 221.76, .462, .924, 110.88],
+        ['M15', 316.8, .44, .88, 158.4],
+        ['M20', 403.2, .42, .84, 201.6],
+        [],
+        ['M20', 1, 1.5, 3, .5],
+    ])
+    assert estimate_materials(1, 'M20', mix) == [1, 403.2 / 50, .42, .84, 201.6]
+    assert estimate_materials(1, None, mix) == [1, None, None, None, None]
 
 
 check_measurement_engines()
@@ -144,6 +155,8 @@ with TemporaryDirectory() as tmp:
     assert 'Open measured-work evidence' in measurement
     assert measurement.count('id="measurement-coverage"') == 1
     assert '32 registered projects. 9 have Master quantity reviews.' in measurement
+    assert 'PM-R000001 includes 11 registered projects with concrete quantities' in measurement
+    assert '21 awaiting source measurements' in measurement
     assert '<th scope="row">Plaster QTO</th><td>1</td><td>Intake / HOLD</td>' in measurement
     assert 'docs.google.com/' not in measurement and 'drive/folders/' not in measurement and '#gid=' not in measurement
     assert (site/'measurement-projects.js').is_file()
