@@ -135,11 +135,15 @@ with TemporaryDirectory() as tmp:
     assert measurement.count('data-measurement-project=') == 2
     assert '<summary>Samir Man Gubhaju</summary>' in measurement and 'Samir Man Ghubaju' not in measurement
     assert 'Open measured-work evidence' in measurement
+    assert measurement.count('id="measurement-coverage"') == 1
+    assert '32 registered projects. 9 have Master quantity reviews.' in measurement
+    assert '<th scope="row">Plaster QTO</th><td>1</td><td>Intake / HOLD</td>' in measurement
     assert 'docs.google.com/' not in measurement and 'drive/folders/' not in measurement and '#gid=' not in measurement
     assert (site/'measurement-projects.js').is_file()
     receipt = json.loads((data/'measurement-source-receipt.json').read_text())
     assert receipt['displayRows'] == 3 and len(receipt['displaySha256']) == 64
     assert receipt['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT'
+    assert len(receipt['coverageSha256']) == 64 and receipt['coverageReadAtUtc'].endswith('Z')
     assert (site/'memory-posters.html').read_text().count('id="jp-meas-norm-01"') == 1
     assert 'source-gallery.js' not in (site/'index.html').read_text()
     assert 'url=quantity-workbooks.html#closed-and-archived-work' in (site/'measurements-boq.html').read_text()
