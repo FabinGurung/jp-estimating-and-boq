@@ -66,6 +66,7 @@ jobs:
           node --check contractor-bills-status.js
           node scripts/qa-contractor-bills-status.mjs
           python3 scripts/build_contractor_bills_public.py --check
+          python3 scripts/contractor_manuscript_core.py --self-test
           python3 scripts/build_vendor_bills_current_v2.py --self-test
           python3 scripts/build_income_status_from_google_sheets.py --self-test
           python3 scripts/test_clean_payment_publication.py
@@ -174,6 +175,7 @@ jobs:
               'vendor-bills-status.v2.json': 'jp.vendor-bills-status.v2',
               'contractor-bills-status.v1.json': 'jp.contractor-bills-status.v1',
               'contractor-bills-current.v1.json': 'jp.contractor-bills-current.v1',
+              'contractor-packages-status.v1.json': 'jp.contractor-packages-status.v1',
               'income-register-status.v1.json': 'jp.fabin-income.status.v1',
           }
           for name, schema in receipts.items():
@@ -254,6 +256,10 @@ jobs:
           assert p['sourceMode']=='MANUAL_AUTHENTICATED_READ'
           current = json.loads(Path('_site/data/contractor-bills-current.v1.json').read_text())
           expected = json.loads(Path('data/contractor-bills-current.v1.json').read_text())
+          package = json.loads(Path('_site/data/contractor-packages-status.v1.json').read_text())
+          expected_package = json.loads(Path('data/contractor-packages-status.v1.json').read_text())
+          assert package['sourceMode']=='MANUAL_AUTHENTICATED_READ'
+          assert all(package[k]==v for k,v in expected_package.items() if k!='sourceMode')
           assert current['sourceMode']=='MANUAL_AUTHENTICATED_READ'
           assert p['revision']==current['revision']==expected['revision']
           assert all(current[k]==expected[k] for k in ('selectedBills','workLines','paymentEvidenceRows','certifiedBills','legacyOpenReviews'))
