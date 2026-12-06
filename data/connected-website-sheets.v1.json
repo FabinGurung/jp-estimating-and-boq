@@ -110,16 +110,16 @@
     {
       "ref": "JP-CONTRACTOR-BILLS-LIVE",
       "title": "JP Cost Estimation — Bills — Contractors — LIVE",
-      "authority": "Permanent native contractor work-claim register; current selected bill bases and payer evidence are separate from the preserved V000001 normalized legacy tables and PRE/POST history.",
+      "authority": "Private master routing/reconciliation index with separate contractor-owned Sheet, methods Doc and executable-source Doc; financial selection V000009 retained and V000010 contractor package partition separately versioned.",
       "usedFor": "Selected bill bases per assignment; source links, line counts and separate payment evidence; original and alternative versions preserved; not certified payable or payment balance.",
       "usagePage": "memory-posters.html#contractor-bills-intake",
-      "publicationStatus": "V000009 selected bills and payment detail reconciled in Drive; authenticated master read is indicated by the deployed receipt. Historical normalized snapshot remains separate.",
+      "publicationStatus": "JP-CB-01 contractor package directory V000010; authenticated master-index receipt counts only. Financial selection V000009 unchanged; owner-adapter and live code-Doc execution cutover pending.",
       "originalFolder": "02 Estimating Sources and History / 02_HUMAN_WORKING_SHEETS / Cost Estimation — Working Google Sheets",
       "kind": "contractor_bills_manual_source",
       "doesNotImply": "Contractor certificate, quantity measurement approval, legally verified party, correct project allocation, supplier invoice or money paid; private original and A7 audit in restricted Google Drive",
       "controlVersion": "V000009",
       "normalizedDataVersion": "V000001",
-      "liveTabCount": 21,
+      "liveTabCount": 22,
       "originalSourceTabs": 6,
       "fetchContract": {
         "mode": "OPTIONAL_AUTHENTICATED_ON_MANUAL_DISPATCH",
@@ -135,15 +135,18 @@
           "Hari_Chaudhari",
           "Khem_Bahadur_Thapa",
           "CT_CURRENT_BILLS",
-          "CT_PAYMENT_EVIDENCE"
+          "CT_PAYMENT_EVIDENCE",
+          "CT_CONTRACTOR_PACKAGES"
         ],
         "output": "data/contractor-bills-status.v1.json",
-        "approval": "No approved claims; six historical issues resolved, ten open or in review. Twenty transaction details reconcile to six payer summaries; funding and certified balances remain unresolved.",
+        "approval": "No certified payable. Ten private contractor packages; seven intake/payment/identity holds; selected financial facts remain V000009.",
         "trigger": "Explicit manual research Pages workflow_dispatch with require_contractor_live=true, OR a user-authorized publishing commit tagged [contractor-manual-read]. Existing WIF Google identity discovers the single viewer-shared exact-title LIVE workbook by Drive metadata if JP_CONTRACTOR_BILLS_SHEET_ID private secret is absent; only a verified read may publish MANUAL_AUTHENTICATED_READ.",
         "historicalPublication": "Ordinary builds retain checked snapshots or the newest previously authenticated receipt. No new source read is implied.",
         "privacy": "Never commit the live Sheet ID, private bills or row-level values. Optional secret override, or exact LIVE-title discovery through Drive metadata with existing viewer-shared WIF identity.",
-        "currentOutput": "data/contractor-bills-current.v1.json"
-      }
+        "currentOutput": "data/contractor-bills-current.v1.json",
+        "packageOutput": "data/contractor-packages-status.v1.json"
+      },
+      "packageRevision": "V000010"
     },
     {
       "ref": "JP-FABIN-INCOME-LIVE",
