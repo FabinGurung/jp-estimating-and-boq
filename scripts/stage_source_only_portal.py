@@ -8,7 +8,7 @@ import re
 import shutil
 import tempfile
 from calculation_studio_theme import EXTRA_CSS, MASCOT, HOME_JS, RATE_JS
-from measurement_portal import MEASUREMENT_CSS, memory_rule, projection_receipt, render, search_link, workbook_galleries
+from measurement_portal import MEASUREMENT_CSS, coverage_snapshot, memory_rule, projection_receipt, render, search_link, workbook_galleries
 
 ROOT=Path(__file__).resolve().parents[1]
 NAV=[('index.html','Home'),('rate-sources.html','Rates'),('projects.html','Project accounts'),
@@ -168,12 +168,13 @@ def stage(site):
     measurement = read(site/'data/measurement-publication.json')
     assert measurement['schema']=='jp.measurement.publication.v1'
     assert measurement['headers']==['Project','Level / scope','Module · measure · scenario','Reported quantity','Status']
-    measurement_receipt = projection_receipt(measurement)
+    coverage = coverage_snapshot(read(ROOT/'data/measurement-coverage-snapshot.json'))
+    measurement_receipt = projection_receipt(measurement, coverage)
     normalization_rule = memory_rule(read(ROOT/'memory-posters.json'))
     pages={
       'index.html':page('index.html','Cost & quantity dashboard','48 working Google Sheets.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
       'rate-sources.html':page('rate-sources.html','Rates','Working rate libraries and source-derived handbook references.',gallery('rates')+(ROOT/'scripts/vendor-quotation-static.html').read_text(encoding='utf-8')+'<section class="section-card"><h2>Extracted rate handbook</h2><p class="caption">Browse original work-item descriptions, units, provisional values and source pages. Select an illustrated item to see its original scan.</p><div id="rateEvidence">Loading source evidence…</div></section>'),
-      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Browse measurement specialists and the latest published project quantities.',render(measurement, variants['quantity'])),
+      'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Browse measurement specialists and the latest published project quantities.',render(measurement, variants['quantity'], coverage)),
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor identities from the live Contractor Bills register. A recorded claim is not a certified payment.',business_page('contractors')),

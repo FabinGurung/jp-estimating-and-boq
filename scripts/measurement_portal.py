@@ -1,6 +1,7 @@
 """Render the compact measurement route from the approved display projection."""
 
 from collections import defaultdict
+from datetime import datetime
 from hashlib import sha256
 from html import escape
 import json
@@ -21,6 +22,14 @@ WORKBOOK_NAMES = {
     'concrete-stair': 'STAIRCASE_CONCRETE_QTO', 'concrete-shear': 'SHEAR_WALL_CONCRETE_QTO',
     'concrete-water-tank': 'WATER_TANK_CONCRETE_QTO',
 }
+STRUCTURAL_ITEMS = ('SLAB', 'BEAM', 'COLUMN', 'FOOTING', 'STAIRCASE', 'SHEAR_WALL', 'WATER_TANK')
+INTAKE_ITEMS = ('EXCAVATION', 'BACKFILLING', 'SOLING', 'SHUTTERING', 'MASONRY', 'PLASTER',
+                'PAINT', 'FLOORING', 'TILING', 'WATERPROOFING', 'CEILING')
+COVERAGE_MODULES = (
+    *(f'{item}_{discipline}' for discipline in ('BBS', 'QTO') for item in STRUCTURAL_ITEMS),
+    'PCC_QTO',
+    *(f'{item}_QTO' for item in INTAKE_ITEMS),
+)
 
 MEASUREMENT_CSS = """
 .measurement-route{background:#fff;color:#000}
@@ -58,12 +67,32 @@ def workbook_galleries(bbs_group, concrete_group):
     ]
 
 
-def projection_receipt(publication):
+def coverage_snapshot(data):
+    keys = {'schema', 'readAtUtc', 'registeredProjects', 'masterProjects', 'deskProjects', 'modules'}
+    if set(data) != keys or data['schema'] != 'jp.measurement.coverage.v1':
+        raise ValueError('Invalid coverage snapshot shape')
+    date = datetime.fromisoformat(data['readAtUtc'])
+    if date.tzinfo is None:
+        raise ValueError('Coverage timestamp needs an offset')
+    registered, master, desk = (data[k] for k in ('registeredProjects', 'masterProjects', 'deskProjects'))
+    if (any(type(n) is not int for n in (registered, master, desk))
+            or registered < 1 or not 0 <= master <= registered or not 0 <= desk <= registered):
+        raise ValueError('Invalid project coverage counts')
+    if [row[0] for row in data['modules']] != list(COVERAGE_MODULES):
+        raise ValueError('Coverage snapshot modules do not match the registered catalogue')
+    for _, count, aliases in data['modules']:
+        if type(count) is not int or type(aliases) is not int or not 0 <= count <= registered or aliases < 0:
+            raise ValueError('Invalid specialist project count')
+    return data
+
+
+def projection_receipt(publication, coverage):
     build = os.environ.get('GITHUB_SHA', '')
     if build and not re.fullmatch(r'[0-9a-f]{40}', build):
         raise ValueError('Invalid Pages build commit')
     rows = publication['rows']
     fingerprint = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    coverage_fingerprint = json.dumps(coverage, sort_keys=True, separators=(',', ':')).encode('utf-8')
     return {
         'schema': 'jp.measurement.pages-receipt.v1',
         'sourceCheckpoint': publication['sourceCheckpoint'],
@@ -71,6 +100,8 @@ def projection_receipt(publication):
         'readAtUtc': publication['readAtUtc'],
         'displayRows': len(rows),
         'displaySha256': sha256(fingerprint).hexdigest(),
+        'coverageReadAtUtc': coverage['readAtUtc'],
+        'coverageSha256': sha256(coverage_fingerprint).hexdigest(),
         'buildCommit': build or None,
     }
 
@@ -107,7 +138,28 @@ def project_views(publication):
             f'<select id="measurement-project">{"".join(options)}</select></div>{"".join(blocks)}')
 
 
-def render(publication, galleries):
+def coverage_view(data):
+    rows = []
+    for module, count, aliases in data['modules']:
+        name, discipline = module.rsplit('_', 1)
+        label = name.replace('_', ' ').title() if name != 'PCC' else name
+        status = 'Intake / HOLD' if name in INTAKE_ITEMS else 'Scope review / HOLD'
+        if aliases:
+            status += f' · {aliases} separate source alias'
+        rows.append(f'<tr><th scope="row">{label} {discipline}</th><td>{count}</td><td>{status}</td></tr>')
+    return (
+        '<details class="source-group" id="measurement-coverage">'
+        '<summary>Portfolio coverage by workbook</summary>'
+        f'<p>{data["registeredProjects"]} registered projects. {data["masterProjects"]} have Master quantity reviews. '
+        f'{data["deskProjects"]} have a matching Desk Resources catalogue record.</p>'
+        f'<p class="caption">Coverage read {escape(data["readAtUtc"])}. A project row can represent intake or a partial review.</p>'
+        '<table class="measurement-table"><thead><tr><th scope="col">Workbook</th>'
+        '<th scope="col">Registered project rows</th><th scope="col">Scope status</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></details>'
+    )
+
+
+def render(publication, galleries, coverage):
     sections = [
         ('trade-reinforcement', 'Reinforcement BBS'), ('trade-concrete', 'Concrete QTO'),
         ('trade-foundations', 'Foundation and earthworks'), ('trade-formwork', 'Formwork and masonry'),
@@ -145,7 +197,8 @@ def render(publication, galleries):
                   + '<p>All HOLD and alternative rows are excluded from released totals.</p>'
                   + '<p>' + search_link('PROJECT_MATERIAL_AND_WORK_SUMMARY', 'Open Measurement Master') + ' · '
                   + search_link('Fishtail Builders Work Measurement Evidence', 'Open measured-work evidence')
-                  + ' · <a href="data/measurement-source-receipt.json">Source receipt</a></p>' + project_views(publication))
+                  + ' · <a href="data/measurement-source-receipt.json">Source receipt</a></p>'
+                  + coverage_view(coverage) + project_views(publication))
         + section(*sections[6], '<p><a href="memory-posters.html#jp-meas-norm-01">JP-MEAS-NORM-01 on the Memory Wall</a></p>'
                   + source_list([('Measurement Control Protocol', 'JP Measurement Control Protocol'),
                                  ('Python calculation kernel', 'JP Measurement Python Calculation Kernel')]))

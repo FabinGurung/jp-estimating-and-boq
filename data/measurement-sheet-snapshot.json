@@ -1,7 +1,7 @@
 {
   "schema": "jp.measurement.publication.v1",
   "sourceCheckpoint": "V000012 — AI keyed refresh, 5 Dec 2026; Basanti R000005 revised strap and grid-only tie/floor QTO / HOLD",
-  "readAtUtc": "2026-12-05T15:53:53.253Z",
+  "readAtUtc": "2026-12-06T13:28:12.373Z",
   "sourceMode": "AI_READ_SHEET_SNAPSHOT",
   "headers": [
     "Project",
