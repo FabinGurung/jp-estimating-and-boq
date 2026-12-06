@@ -73,6 +73,8 @@ with TemporaryDirectory() as tmp:
         payloads[f'{kind}-directory.json']=dict(schema='jp.business-directory.v1',kind=kind,source='AUTHENTICATED_SHEET_READ',readAtUtc='2026-11-27T00:00:00Z',registerUrl=url,records=[record])
     payloads['plumbing-comparison.json']=dict(schema='jp.plumbing-comparison.v2',source='REVIEWED_SHEET_SNAPSHOT',url='https://docs.google.com/spreadsheets/d/fixture-comparison-12345678901234567890/edit',title='Fixture comparison',vendors=[['Fixture A',100,'Unknown',10,'Partial'],['Fixture B',100,'30%',14,'Complete'],['Fixture C',200,'30%',21,'Complete'],['Fixture D',90,'Unknown',9,'Complete']],strategies=[['Best one',90,'Fixture D'],['Best two',80,'Conditional'],['Best three',79,'Conditional'],['All four',78,'Conditional']])
     fixture_row=['Fixture Project','Z +3000 mm','SLAB BBS · D08 MUUTHA · TRIAL','3 muutha','PRELIMINARY / HOLD — not order']
+    alias_rows=[['Samir Man Ghubaju', *fixture_row[1:]],
+                ['Samir Man Gubhaju', 'Z +6000 mm', *fixture_row[2:]]]
     assert validate_measurement_rows([MEASUREMENT_HEADERS,fixture_row])==[fixture_row]
     for bad in ([*fixture_row[:3],'3 muutha','HOLD — blocked'],['PRJ-000001',*fixture_row[1:]]):
         try:
@@ -80,7 +82,7 @@ with TemporaryDirectory() as tmp:
             raise AssertionError('Unsafe measurement row accepted')
         except SourceHold:
             pass
-    payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',sourceMode='AI_READ_SHEET_SNAPSHOT',headers=MEASUREMENT_HEADERS,rows=[fixture_row])
+    payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',sourceMode='AI_READ_SHEET_SNAPSHOT',headers=MEASUREMENT_HEADERS,rows=[fixture_row,*alias_rows])
     for name,value in payloads.items():
         (data/name).write_text(json.dumps(value))
     (site/'measurements-boq.html').write_text('Archived')
@@ -130,11 +132,13 @@ with TemporaryDirectory() as tmp:
                    'closed-and-archived-work'):
         assert measurement.count(f'id="{anchor}"') == 1
     assert '3 muutha' in measurement and 'PRELIMINARY / HOLD' in measurement
+    assert measurement.count('data-measurement-project=') == 2
+    assert '<summary>Samir Man Gubhaju</summary>' in measurement and 'Samir Man Ghubaju' not in measurement
     assert 'Open measured-work evidence' in measurement
     assert 'docs.google.com/' not in measurement and 'drive/folders/' not in measurement and '#gid=' not in measurement
     assert (site/'measurement-projects.js').is_file()
     receipt = json.loads((data/'measurement-source-receipt.json').read_text())
-    assert receipt['displayRows'] == 1 and len(receipt['displaySha256']) == 64
+    assert receipt['displayRows'] == 3 and len(receipt['displaySha256']) == 64
     assert receipt['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT'
     assert (site/'memory-posters.html').read_text().count('id="jp-meas-norm-01"') == 1
     assert 'source-gallery.js' not in (site/'index.html').read_text()

@@ -10,6 +10,8 @@ from urllib.parse import quote
 
 
 DRIVE_SEARCH = 'https://drive.google.com/drive/u/0/search?q='
+# Both source spellings resolve to the same registered project. The receipt keeps the original rows.
+PROJECT_DISPLAY_ALIASES = {'Samir Man Ghubaju': 'Samir Man Gubhaju'}
 WORKBOOK_NAMES = {
     'bbs-footing': 'FOOTING_BBS', 'bbs-column': 'COLUMN_BBS',
     'bbs-beam': 'BEAM_BBS__Multi_Project__LIVE__A9_Intake', 'bbs-slab': 'SLAB_BBS',
@@ -84,6 +86,7 @@ def source_list(items):
 def project_views(publication):
     projects = defaultdict(list)
     for project, level, measure, amount, status in publication['rows']:
+        project = PROJECT_DISPLAY_ALIASES.get(project, project)
         projects[project].append((level, measure, amount, status))
     options = ['<option value="">All projects</option>']
     blocks = []
