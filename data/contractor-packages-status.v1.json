@@ -1,0 +1,11 @@
+{
+  "schema": "jp.contractor-packages-status.v1",
+  "sourceMode": "VERIFIED_SNAPSHOT",
+  "revision": "V000010",
+  "packages": 10,
+  "registeredIdentities": 3,
+  "selectedPricedSources": 2,
+  "partitionBaselines": 1,
+  "intakeHolds": 7,
+  "codeLinks": 10
+}
