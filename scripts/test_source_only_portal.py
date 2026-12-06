@@ -83,6 +83,9 @@ with TemporaryDirectory() as tmp:
         except SourceHold:
             pass
     payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',sourceMode='AI_READ_SHEET_SNAPSHOT',headers=MEASUREMENT_HEADERS,rows=[fixture_row,*alias_rows])
+    root=Path(__file__).resolve().parents[1]
+    for name in ('contractor-packages-status.v1.json','contractor-bills-current.v1.json'):
+        payloads[name]=json.loads((root/'data'/name).read_text())
     for name,value in payloads.items():
         (data/name).write_text(json.dumps(value))
     (site/'measurements-boq.html').write_text('Archived')
@@ -110,6 +113,10 @@ with TemporaryDirectory() as tmp:
     assert 'Fixture comparison' in (site/'rate-comparisons.html').read_text()
     assert 'Fixture Vendor' in (site/'vendors.html').read_text()
     assert 'Fixture Contractor' in (site/'contractors.html').read_text()
+    assert (site/'memory-posters.html').read_text().count('id="contractor-bills-intake"') == 1
+    assert 'JP-CB-01' in (site/'contractors.html').read_text()
+    assert (data/'contractor-packages-status.v1.json').is_file()
+    assert (data/'contractor-bills-current.v1.json').is_file()
     assert 'Fixture Vendor' not in (site/'finance.html').read_text()
     for page in ('index.html','rate-sources.html','projects.html','quantity-workbooks.html','finance.html','vendors.html','contractors.html'):
         html=(site/page).read_text()
