@@ -20,7 +20,8 @@ SOURCE_TABS = (
     "14_Bishal paija (2)", "14_Bishal paija (3)", "13_hari_baral", "Sheet1",
 )
 READ_RANGES = {
-    "00_MANIFEST": "A1:C30",
+    "00_MANIFEST": "A1:C35",
+    "CT_CONTRACTOR_PACKAGES": "A1:J50",
     "CT_CURRENT_BILLS": "A1:L50",
     "CT_PAYMENT_EVIDENCE": "A1:S50",
     "CT_CLAIM_REGISTER": "A1:L50",
@@ -267,6 +268,43 @@ def discover_source_id():
     return select_unique_source(reply.json())
 
 
+PACKAGE_SNAPSHOT = ROOT / "data/contractor-packages-status.v1.json"
+PACKAGE_KEYS = ("packages", "registeredIdentities", "selectedPricedSources",
+                "partitionBaselines", "intakeHolds", "codeLinks")
+
+def valid_packages(data):
+    if set(data) != {"schema", "sourceMode", "revision", *PACKAGE_KEYS} or data["schema"] != "jp.contractor-packages-status.v1":
+        raise ValueError("PACKAGE_PUBLIC_SCHEMA")
+    if data["sourceMode"] not in ("VERIFIED_SNAPSHOT", "MANUAL_AUTHENTICATED_READ") or not re.fullmatch(r"V[0-9]{6}", data["revision"]):
+        raise ValueError("PACKAGE_PUBLIC_REVISION")
+    if any(type(data[k]) is not int or data[k] < 0 for k in PACKAGE_KEYS):
+        raise ValueError("PACKAGE_COUNTS")
+    if data["packages"] != sum(data[k] for k in ("selectedPricedSources", "partitionBaselines", "intakeHolds")) or data["codeLinks"] != data["packages"] or data["registeredIdentities"] > data["packages"]:
+        raise ValueError("PACKAGE_GRAIN")
+    return data
+
+def derive_packages(sheets):
+    manifest = {row[0]: row[1] for row in sheets["00_MANIFEST"][1:] if len(row)>1 and row[0]}
+    rows = populated(sheets["CT_CONTRACTOR_PACKAGES"], "Package key")
+    states = {"PARTITION_BASELINE", "SELECTED_PRICED_SOURCE", "INTAKE_HOLD", "PAYMENT_ONLY_HOLD", "IDENTITY_HOLD"}
+    if len(rows) != int(manifest.get("CONTRACTOR_PACKAGES", -1)):
+        raise ValueError("PACKAGE_MANIFEST_COUNT")
+    if any(len(row)!=10 or not all(row) or row[7] not in states or row[9]!="NOT_CERTIFIED" for row in rows):
+        raise ValueError("PACKAGE_FIELDS")
+    registered = [row[2] for row in rows if re.fullmatch(r"PERS-\d{6}",row[2])]
+    if len(registered) != len(set(registered)) or any(row[2]!="UNRESOLVED" and not re.fullmatch(r"PERS-\d{6}",row[2]) for row in rows):
+        raise ValueError("PACKAGE_IDENTITY")
+    return valid_packages({
+        "schema":"jp.contractor-packages-status.v1", "sourceMode":"MANUAL_AUTHENTICATED_READ",
+        "revision":manifest.get("CONTRACTOR_PACKAGE_REVISION"),
+        "packages":len(rows), "registeredIdentities":len(registered),
+        "selectedPricedSources":sum(row[7]=="SELECTED_PRICED_SOURCE" for row in rows),
+        "partitionBaselines":sum(row[7]=="PARTITION_BASELINE" for row in rows),
+        "intakeHolds":sum(row[7].endswith("_HOLD") for row in rows),
+        "codeLinks":sum(bool(row[6]) for row in rows)
+    })
+
+
 def read_live(source_id):
     import google.auth
     from google.auth.transport.requests import AuthorizedSession
@@ -299,6 +337,9 @@ def read_live(source_id):
 
 
 def self_test():
+    packages = valid_packages(json.loads(PACKAGE_SNAPSHOT.read_text()))
+    if packages['sourceMode'] != 'VERIFIED_SNAPSHOT' or packages['revision'] != 'V000010':
+        raise ValueError('PACKAGE_STATIC_REVISION')
     sample = json.loads(SNAPSHOT.read_text())
     valid(sample)
     current = valid_current(json.loads(CURRENT_SNAPSHOT.read_text()))
@@ -356,9 +397,11 @@ def main():
         sheets = read_live(source_id)
         data = derive(sheets)
         current = derive_current(sheets, data)
+        packages = derive_packages(sheets)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         args.output.with_name("contractor-bills-current.v1.json").write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+        args.output.with_name("contractor-packages-status.v1.json").write_text(json.dumps(packages, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
