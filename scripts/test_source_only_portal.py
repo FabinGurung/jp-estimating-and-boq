@@ -5,6 +5,44 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from stage_source_only_portal import stage
 from sync_estimation_sources import WORKBOOK_GROUPS, MEASUREMENT_HEADERS, validate_measurement_rows, SourceHold
+from pcc_measurement_projection import volumes
+from trade_measurement import TRADE_BASES, batch, calculate
+
+
+def check_measurement_engines():
+    fixture = {'projectId': 'P-FIXTURE', 'levelId': 'FND', 'scenarioId': 'REVIEW', 'measure': 'NET',
+               'revision': 'REV-1', 'sourceId': 'S-FIXTURE', 'geometryReviewed': True,
+               'deductionsReviewed': True, 'deductions': [], 'measurementBasis': 'DRAWING'}
+    inputs = {
+        'RECTANGULAR_AREA': ({'length_mm': 2000, 'width_mm': 3000}, '6', 'm²'),
+        'LAYER_VOLUME': ({'area_mm2': 2000000, 'thickness_mm': 100}, '0.2', 'm³'),
+        'RECTANGULAR_VOLUME': ({'length_mm': 2000, 'width_mm': 3000, 'height_mm': 1000}, '6', 'm³'),
+    }
+    for module, allowed in TRADE_BASES.items():
+        basis = next(name for name in inputs if name in allowed)
+        dimensions, expected, unit = inputs[basis]
+        record = dict(fixture, moduleId=module, memberId=f'M|{module}', basis=basis, dimensions=dimensions)
+        fact = calculate(record)
+        assert (fact['net'], fact['unit'], fact['release']) == (expected, unit, 'HOLD')
+        for duplicate in (True, False):
+            try:
+                if duplicate:
+                    batch([record, record])
+                else:
+                    calculate(dict(record, deductionsReviewed=False))
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('Unreviewed or repeated quantities reached the output')
+    rectangle = {'RCC length': 1000, 'RCC width': 1000, 'Thickness': 75,
+                 'Left projection': 100, 'Right projection': 100, 'Front projection': 100, 'Rear projection': 100}
+    assert volumes(rectangle, 100) == (0.075, {'RULE': 0.108})
+    for side in ('Left projection', 'Right projection', 'Front projection', 'Rear projection'):
+        rectangle[side] = None
+    assert volumes(rectangle, 100) == (0.075, {'LOWER': 0.075, 'UPPER': 0.099})
+
+
+check_measurement_engines()
 
 with TemporaryDirectory() as tmp:
     site=Path(tmp)
@@ -42,15 +80,14 @@ with TemporaryDirectory() as tmp:
             raise AssertionError('Unsafe measurement row accepted')
         except SourceHold:
             pass
-    payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',headers=MEASUREMENT_HEADERS,rows=[fixture_row])
+    payloads['measurement-publication.json']=dict(schema='jp.measurement.publication.v1',sourceCheckpoint='V000003 — AI keyed refresh fixture',readAtUtc='2026-11-29T00:00:00Z',sourceMode='AI_READ_SHEET_SNAPSHOT',headers=MEASUREMENT_HEADERS,rows=[fixture_row])
     for name,value in payloads.items():
         (data/name).write_text(json.dumps(value))
     (site/'measurements-boq.html').write_text('Archived')
     (site/'projects').mkdir()
     (site/'projects'/'old.html').write_text('Archived')
     stage(site)
-    assert len(json.loads((data/'home-links.json').read_text())['groups'])==6
-    assert sum(len(g['cards']) for g in json.loads((data/'home-links.json').read_text())['groups'])==48
+    assert [g['key'] for g in json.loads((data/'home-links.json').read_text())['groups']]==['core','wages','workforce']
     assert sum(len(g['cards']) for g in json.loads((data/'rates-links.json').read_text())['groups'])==2
     assert {c['key'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards']} >= {'bbs-column','bbs-footing','bbs-water-tank'}
     assert any(c['key']=='bbs-water-tank' and 'no purchase release' in c['detail'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards'])
@@ -84,15 +121,23 @@ with TemporaryDirectory() as tmp:
     assert 'pointer-events:none' in css
     assert 'N / PAGE' not in (site/'index.html').read_text()
     assert 'W / SECTIONS' not in (site/'index.html').read_text()
-    assert len(json.loads((data/'quantity-links.json').read_text())['groups']) == 2
-    assert 'id="measurement-control"' in (site/'quantity-workbooks.html').read_text()
-    assert 'id="measurement-navigation"' in (site/'quantity-workbooks.html').read_text()
-    assert 'Member register' in (site/'quantity-workbooks.html').read_text()
-    assert '3 muutha' in (site/'quantity-workbooks.html').read_text()
-    assert 'PRELIMINARY / HOLD' in (site/'quantity-workbooks.html').read_text()
-    assert 'Measured site work — Fishtail' in (site/'quantity-workbooks.html').read_text()
-    assert 'Open CLEAN work measurement register' in (site/'quantity-workbooks.html').read_text()
+    quantity = json.loads((data/'quantity-links.json').read_text())['groups']
+    assert [g['key'] for g in quantity] == ['bbs','concrete']
+    assert all('/drive/u/0/search?q=' in card['url'] for group in quantity for card in group['cards'])
+    measurement = (site/'quantity-workbooks.html').read_text()
+    for anchor in ('measurement-navigation', 'trade-reinforcement', 'trade-concrete', 'trade-foundations',
+                   'trade-formwork', 'trade-finishes', 'measurement-control', 'measurement-methodology',
+                   'closed-and-archived-work'):
+        assert measurement.count(f'id="{anchor}"') == 1
+    assert '3 muutha' in measurement and 'PRELIMINARY / HOLD' in measurement
+    assert 'Open measured-work evidence' in measurement
+    assert 'docs.google.com/' not in measurement and 'drive/folders/' not in measurement and '#gid=' not in measurement
+    assert (site/'measurement-projects.js').is_file()
+    receipt = json.loads((data/'measurement-source-receipt.json').read_text())
+    assert receipt['displayRows'] == 1 and len(receipt['displaySha256']) == 64
+    assert receipt['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT'
+    assert (site/'memory-posters.html').read_text().count('id="jp-meas-norm-01"') == 1
     assert 'source-gallery.js' not in (site/'index.html').read_text()
-    assert not (site/'measurements-boq.html').exists()
+    assert 'url=quantity-workbooks.html#closed-and-archived-work' in (site/'measurements-boq.html').read_text()
     assert not (site/'projects').exists()
-print('Compact portal fixture: 48 links, 2 rates only, archived routes removed, single navigation.')
+print('Compact portal: measurement routes, source receipt, privacy and historical redirect passed.')

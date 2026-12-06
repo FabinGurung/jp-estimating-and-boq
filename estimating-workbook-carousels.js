@@ -4,6 +4,8 @@
   const root = document.getElementById('approvedWorkbookGalleries');
   if (!root) return;
   const sourceURL = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]{20,160}\/edit$/;
+  const driveSearch = /^https:\/\/drive\.google\.com\/drive\/u\/0\/search\?q=[A-Za-z0-9_.%~-]+$/;
+  const searchOnly = root.dataset.allowDriveSearch === 'true';
   const expected = [['core',8],['wages',4],['workforce',21]];
   const make = (tag,parent,cls,text) => {
     const e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text;
@@ -27,7 +29,8 @@
     data.groups.forEach((g,i)=>{
       if(g.key!==expected[i][0]||!Array.isArray(g.cards)||g.cards.length!==expected[i][1])throw Error('Group count changed');
       g.cards.forEach(c=>{
-        if(!sourceURL.test(c.url)||keys.has(c.key)||urls.has(c.url))throw Error('Invalid workbook link');
+        const validLink = searchOnly ? driveSearch.test(c.url) : sourceURL.test(c.url);
+        if(!validLink||keys.has(c.key)||urls.has(c.url))throw Error('Invalid workbook link');
         if(g.key==='workforce'&&!/^W(?:0[1-9]|1[0-9]|2[01])$/.test(c.title))throw Error('Private worker label');
         keys.add(c.key);urls.add(c.url);
       });
@@ -38,10 +41,11 @@
     const a=make('a',parent,'',text);a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
   function gallery(group){
-    const g=make('section',root,'jp-workbook-gallery');
+    const target = searchOnly ? document.getElementById(`measurement-${group.key}-gallery`) : root;
+    const g=make('section',target ?? root,'jp-workbook-gallery');
     g.setAttribute('aria-label',group.title);
     make('h3',g,'',group.title+' ('+group.cards.length+')');
-    make('p',g,'jp-wb-meta','Swipe or drag along the arc · use arrows or keyboard · open the original in Google Sheets');
+    make('p',g,'jp-wb-meta',searchOnly ? 'Swipe, drag, or use the arrow keys. Sign in to Drive to open a workbook.' : 'Swipe or drag along the arc · use arrows or keyboard · open the original in Google Sheets');
     const scene=make('div',g,'jp-wb-scene');
     scene.tabIndex=0;scene.setAttribute('role','region');scene.setAttribute('aria-label',group.title+' curved carousel');
     const controls=make('div',g,'jp-wb-controls');
