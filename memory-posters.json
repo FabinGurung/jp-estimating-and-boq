@@ -1,7 +1,7 @@
 {
   "schema": "jp.site.memory-posters.v1",
   "version": "0.9.0",
-  "updated": "2026-11-08",
+  "updated": "2026-12-06",
   "visibility": "public_reference_only",
   "posters": [
     {
@@ -201,6 +201,17 @@
       "label": "Site overview",
       "tone": "peach",
       "priority": "DIRECTION"
+    },
+    {
+      "id": "jp-meas-norm-01",
+      "category": "Governance",
+      "title": "One measurement backend, many project views",
+      "takeaway": "JP-MEAS-NORM-01 — normalize by entity, not by project tab.",
+      "detail": "JP-MEAS-NORM-01: Measurement specialist LIVE Google Sheets are category/entity-keyed editable records, not duplicated project-specific engines. Keep project/source/member/level keys, revisions, geometry, parameter libraries, scenarios and quantity facts (member × scenario × measure × revision, explicit unit). Project tabs are derived views; new projects are rows. Google Docs own methods, Sheet/Doc store readable Python source with a versioned Git counterpart; authorized external runner executes and validates. GitHub owns code/contracts/tests, Actions validate source and publish, Pages and vector PDFs are public-safe/read-only projections. Preserve existing LIVE IDs, PRE/POST, specialist ownership, separate BBS and concrete QTO, and HOLD gates; never duplicate or release unverified quantities. This is an approved architecture, not migration or deployment proof.",
+      "href": "measurements-boq.html",
+      "label": "Open measurement workflow",
+      "tone": "cream",
+      "priority": "APPROVED RULE / MIGRATION OPEN"
     }
   ]
 }
