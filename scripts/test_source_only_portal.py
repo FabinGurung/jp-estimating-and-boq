@@ -142,9 +142,14 @@ with TemporaryDirectory() as tmp:
     assert 'N / PAGE' not in (site/'index.html').read_text()
     assert 'W / SECTIONS' not in (site/'index.html').read_text()
     quantity = json.loads((data/'quantity-links.json').read_text())['groups']
-    assert [g['key'] for g in quantity] == ['bbs','concrete']
+    assert [(g['key'],len(g['cards'])) for g in quantity] == [
+        ('bbs',7),('concrete',7),('foundations',4),('formwork',2),('finishes',6),
+    ]
+    assert len({card['url'] for group in quantity for card in group['cards']}) == 26
     assert all('/drive/u/0/search?q=' in card['url'] for group in quantity for card in group['cards'])
     measurement = (site/'quantity-workbooks.html').read_text()
+    assert measurement.count('data-workbook-fallback') == 5
+    assert 'prefers-color-scheme:dark' in css and 'A7 Memory Wall' in measurement
     for anchor in ('measurement-navigation', 'trade-reinforcement', 'trade-concrete', 'trade-foundations',
                    'trade-formwork', 'trade-finishes', 'measurement-control', 'measurement-methodology',
                    'closed-and-archived-work'):
@@ -154,9 +159,11 @@ with TemporaryDirectory() as tmp:
     assert '<summary>Samir Man Gubhaju</summary>' in measurement and 'Samir Man Ghubaju' not in measurement
     assert 'Open measured-work evidence' in measurement
     assert measurement.count('id="measurement-coverage"') == 1
-    assert '32 registered projects. 9 have Master quantity reviews.' in measurement
+    assert '32 registered projects. 9 have original Master calculation tabs.' in measurement
     assert 'PM-R000001 includes 11 registered projects with concrete quantities' in measurement
     assert '21 awaiting source measurements' in measurement
+    assert 'Both staircase workbooks track 32 registered projects.' in measurement
+    assert 'Issued concrete quantities cover 5 of those projects. Issued reinforcement schedules cover 1.' in measurement
     assert '<th scope="row">Plaster QTO</th><td>1</td><td>Intake / HOLD</td>' in measurement
     assert 'docs.google.com/' not in measurement and 'drive/folders/' not in measurement and '#gid=' not in measurement
     assert (site/'measurement-projects.js').is_file()
