@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 
 DRIVE_SEARCH = 'https://drive.google.com/drive/u/0/search?q='
+A7_MEMORY_WALL = 'https://fabingurung.github.io/jp-a7-system-registry/memory-wall.html'
 # Both source spellings resolve to the same registered project. The receipt keeps the original rows.
 PROJECT_DISPLAY_ALIASES = {'Samir Man Ghubaju': 'Samir Man Gubhaju'}
 WORKBOOK_NAMES = {
@@ -30,27 +31,60 @@ COVERAGE_MODULES = (
     'PCC_QTO',
     *(f'{item}_QTO' for item in INTAKE_ITEMS),
 )
+TRADE_GALLERIES = (
+    ('foundations', 'Foundation and earthworks', (
+        ('pcc', 'PCC bedding', 'PCC_CONCRETE_QTO', 'Footing beds, offsets and concrete materials'),
+        ('excavation', 'Excavation and earthwork', 'EXCAVATION_QTO', 'Footing pits, trenches and bank volumes'),
+        ('backfilling', 'Backfilling and compaction', 'BACKFILLING_QTO', 'Compacted fill, deductions and loose-volume factors'),
+        ('soling', 'Stone and brick soling', 'SOLING_QTO', 'Measured layer extents and thickness'),
+    )),
+    ('formwork', 'Formwork and masonry', (
+        ('shuttering', 'Shuttering and formwork', 'SHUTTERING_QTO', 'Concrete contact faces and deductions'),
+        ('masonry', 'Brick, block and stone masonry', 'MASONRY_QTO', 'Wall lengths, openings and material quantities'),
+    )),
+    ('finishes', 'Plaster and finishes', (
+        ('plaster', 'Internal and external plaster', 'PLASTER_QTO', 'Wall and ceiling extents, thickness and openings'),
+        ('paint', 'Painting and surface preparation', 'PAINT_QTO', 'Measured faces, coating systems and coats'),
+        ('flooring', 'Flooring and screeding', 'FLOORING_QTO', 'Floor zones, finish areas and build-ups'),
+        ('tiling', 'Floor and wall tiling', 'TILING_QTO', 'Tile areas, skirting and measured deductions'),
+        ('waterproofing', 'Waterproofing', 'WATERPROOFING_QTO', 'Treated surfaces, upstands and overlaps'),
+        ('ceiling', 'Ceiling and suspended finishes', 'CEILING_QTO', 'Ceiling zones, soffits and openings'),
+    )),
+)
 
 MEASUREMENT_CSS = """
-.measurement-route{background:#fff;color:#000}
-.measurement-route header{background:#000;color:#fff}
-.measurement-route header nav a[aria-current=page]{background:#fff;color:#000}
-.measurement-route main a,.measurement-route .caption,.measurement-route .sub{color:#000}
-.measurement-route .section-card,.measurement-route .source-group,.measurement-route .jp-workbook-gallery,
-.measurement-route .jp-wb-card,.measurement-route .jp-wb-controls button{background:#fff;color:#000;border-color:#000;box-shadow:none}
-.measurement-route .jp-wb-meta,.measurement-route .jp-wb-card small,.measurement-route .jp-wb-card a{color:#000}
-.measurement-route .jp-wb-card[data-active=true]{border-color:#000;box-shadow:none}
+.measurement-route{color-scheme:light;--measure-paper:#efede6;--measure-panel:#f7f5ee;--measure-card:#faf8f1;
+--measure-ink:#272d2b;--measure-muted:#49514c;--measure-line:#827e74;--measure-link:#28544a;
+--measure-header:#29332f;--measure-header-ink:#faf8f1;background:var(--measure-paper);color:var(--measure-ink)}
+.measurement-route header{background:var(--measure-header);color:var(--measure-header-ink)}
+.measurement-route header nav a[aria-current=page]{background:var(--measure-card);color:var(--measure-ink)}
+.measurement-route main a{color:var(--measure-link)}
+.measurement-route .caption,.measurement-route .sub,.measurement-route .jp-wb-card small{color:var(--measure-muted)}
+.measurement-route .section-card,.measurement-route .source-group,.measurement-route .jp-wb-controls button{
+background:var(--measure-panel);color:var(--measure-ink);border-color:var(--measure-line);box-shadow:none}
+.measurement-route .jp-workbook-gallery{background:var(--measure-paper)!important;color:var(--measure-ink)!important;
+border-color:var(--measure-line)!important;box-shadow:none}
+.measurement-route .jp-wb-card{background:var(--measure-card);color:var(--measure-ink);border-color:var(--measure-line);
+border-top-color:var(--measure-line)!important;box-shadow:none}
+.measurement-route .jp-wb-card a{color:var(--measure-link)!important}
+.measurement-route .jp-wb-card[data-active=true]{border-color:var(--measure-link)!important;box-shadow:none}
 .measurement-route a:focus-visible,.measurement-route button:focus-visible,.measurement-route select:focus-visible,
 .measurement-route summary:focus-visible,.measurement-route .jp-workbook-gallery :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .measurement-route h2,.measurement-route [id^=trade-]{scroll-margin-top:130px}
 .measurement-route [hidden]{display:none!important}
 .measurement-sections{display:flex;gap:.45rem;flex-wrap:wrap;white-space:normal;margin:0 0 1rem}
-.measurement-sections a{border:1px solid #000;padding:.45rem .65rem;line-height:1.25}
+.measurement-sections a{border:1px solid var(--measure-line);padding:.45rem .65rem;line-height:1.25}
 .measurement-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
-.measurement-actions select{background:#fff;color:#000;font:inherit;border:1px solid #000;padding:.4rem;max-width:100%}
+.measurement-actions select{background:var(--measure-panel);color:var(--measure-ink);font:inherit;
+border:1px solid var(--measure-line);padding:.4rem;max-width:100%}
 .measurement-route .measurement-table{width:100%;table-layout:fixed;font-size:.9rem;border-collapse:collapse}
-.measurement-route .measurement-table th,.measurement-route .measurement-table td{background:#fff;border-color:#000;min-width:0;overflow-wrap:anywhere}
+.measurement-route .measurement-table th,.measurement-route .measurement-table td{background:var(--measure-panel);
+border-color:var(--measure-line);min-width:0;overflow-wrap:anywhere}
 .measurement-route .measurement-table small{display:block}
+@media(prefers-color-scheme:dark){.measurement-route{color-scheme:dark;--measure-paper:#1d2321;
+--measure-panel:#252e2a;--measure-card:#303b36;--measure-ink:#f2f0e6;--measure-muted:#c2cdc4;
+--measure-line:#859286;--measure-link:#b8dace;--measure-header:#202825;--measure-header-ink:#f2f0e6}}
+@media(max-width:480px){.measurement-route .jp-wb-card[data-active=false]>*{visibility:hidden}}
 @media(max-width:600px){.measurement-route h2,.measurement-route [id^=trade-]{scroll-margin-top:1rem}.measurement-route .measurement-table{font-size:.79rem}.measurement-route .measurement-table th,.measurement-route .measurement-table td{padding:5px}}
 """
 
@@ -60,16 +94,24 @@ def search_link(title, label):
 
 
 def workbook_galleries(bbs_group, concrete_group):
-    return [
+    structural = [
         dict(group, cards=[dict(card, url=DRIVE_SEARCH + quote(WORKBOOK_NAMES[card['key']], safe=''))
                           for card in group['cards']])
         for group in (bbs_group, concrete_group)
     ]
+    trade = [
+        {'key': key, 'title': title, 'cards': [
+            {'key': card, 'title': label, 'detail': detail, 'url': DRIVE_SEARCH + quote(workbook, safe='')}
+            for card, label, workbook, detail in entries
+        ]}
+        for key, title, entries in TRADE_GALLERIES
+    ]
+    return structural + trade
 
 
 def coverage_snapshot(data):
     keys = {'schema', 'readAtUtc', 'registeredProjects', 'masterProjects', 'deskProjects', 'modules'}
-    if set(data) not in (keys, keys | {'estimatingIssue'}) or data['schema'] != 'jp.measurement.coverage.v1':
+    if not keys <= set(data) <= keys | {'estimatingIssue', 'staircaseCoverage'} or data['schema'] != 'jp.measurement.coverage.v1':
         raise ValueError('Invalid coverage snapshot shape')
     date = datetime.fromisoformat(data['readAtUtc'])
     if date.tzinfo is None:
@@ -95,6 +137,13 @@ def coverage_snapshot(data):
                 or issue['reinforcementProjects'] > registered
                 or issue['normalizedStructuralWorkbooks'] > 2 * len(STRUCTURAL_ITEMS)):
             raise ValueError('Invalid estimating issue coverage')
+    if 'staircaseCoverage' in data:
+        stairs = data['staircaseCoverage']
+        fields = {'registeredInBoth', 'concreteIssues', 'reinforcementIssues'}
+        if (not isinstance(stairs, dict) or set(stairs) != fields
+                or any(type(n) is not int or not 0 <= n <= registered for n in stairs.values())
+                or max(stairs['concreteIssues'], stairs['reinforcementIssues']) > stairs['registeredInBoth']):
+            raise ValueError('Invalid staircase coverage')
     return data
 
 
@@ -124,6 +173,13 @@ def section(id_, title, body):
 
 def source_list(items):
     return '<ul>' + ''.join(f'<li>{search_link(title, label)}</li>' for label, title in items) + '</ul>'
+
+
+def gallery_target(group):
+    return (f'<div id="measurement-{group["key"]}-gallery"><ul data-workbook-fallback>'
+            + ''.join(f'<li><a href="{escape(c["url"], quote=True)}" target="_blank" '
+                      f'rel="noopener noreferrer">{escape(c["title"])}</a></li>' for c in group['cards'])
+            + '</ul></div>')
 
 
 def project_views(publication):
@@ -169,10 +225,17 @@ def coverage_view(data):
             f'{issue["reinforcementProjects"]} with reinforcement schedules. '
             f'{issue["normalizedStructuralWorkbooks"]} specialist workbooks have keyed measurement views.</p>'
         )
+    stairs = data.get('staircaseCoverage')
+    if stairs:
+        issue_status += (
+            f'<p id="staircase-coverage">Both staircase workbooks track {stairs["registeredInBoth"]} registered projects. '
+            f'Issued concrete quantities cover {stairs["concreteIssues"]} of those projects. '
+            f'Issued reinforcement schedules cover {stairs["reinforcementIssues"]}. These estimating issues are on HOLD.</p>'
+        )
     return (
         '<details class="source-group" id="measurement-coverage">'
         '<summary>Portfolio coverage by workbook</summary>'
-        f'<p>{data["registeredProjects"]} registered projects. {data["masterProjects"]} have Master quantity reviews. '
+        f'<p>{data["registeredProjects"]} registered projects. {data["masterProjects"]} have original Master calculation tabs. '
         f'{data["deskProjects"]} have a matching Desk Resources catalogue record.</p>'
         + issue_status +
         f'<p class="caption">Coverage read {escape(data["readAtUtc"])}. A project row can represent intake or a partial review.</p>'
@@ -194,35 +257,24 @@ def render(publication, galleries, coverage):
     catalog = (
         '<div id="registeredWorkbookLinks"><div id="approvedWorkbookGalleries" '
         'data-json="data/quantity-links.json" data-allow-drive-search="true" '
-        f'data-expected="{escape(json.dumps(expected), quote=True)}"><p data-workbook-loading>'
-        'Loading workbook directories…</p></div></div>'
+        f'data-expected="{escape(json.dumps(expected), quote=True)}"></div></div>'
     )
     reading = 'Dated Sheet snapshot' if publication['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT' else 'Authenticated Sheet read'
     evidence = f'{reading} · {escape(publication["readAtUtc"])} · {escape(publication["sourceCheckpoint"])}'
     return (
         f'<nav id="measurement-navigation" class="measurement-sections" aria-label="Measurement topics">{jump}</nav>'
         '<script defer src="measurement-projects.js"></script>'
-        + section(*sections[0], '<div id="measurement-bbs-gallery"></div>' + catalog)
-        + section(*sections[1], '<div id="measurement-concrete-gallery"></div>')
-        + section(*sections[2], source_list([
-            ('PCC bedding workbook', 'PCC_CONCRETE_QTO'), ('Excavation and earthwork', 'EXCAVATION_QTO'),
-            ('Backfilling and compaction', 'BACKFILLING_QTO'), ('Stone and brick soling', 'SOLING_QTO'),
-        ]) + '<p>Excavation, backfill and soling require source, scope and measurement-unit review before BOQ admission.</p>')
-        + section(*sections[3], source_list([
-            ('Shuttering and formwork', 'SHUTTERING_QTO'), ('Brick, block and stone masonry', 'MASONRY_QTO'),
-        ]))
-        + section(*sections[4], source_list([
-            ('Internal and external plaster', 'PLASTER_QTO'), ('Painting and surface preparation', 'PAINT_QTO'),
-            ('Flooring and screeding', 'FLOORING_QTO'), ('Floor and wall tiling', 'TILING_QTO'),
-            ('Waterproofing', 'WATERPROOFING_QTO'), ('Ceiling and suspended finishes', 'CEILING_QTO'),
-        ]))
+        + '<p class="caption">Swipe, drag or use the arrows to browse workbooks. Each group also has a list of links.</p>'
+        + catalog
+        + ''.join(section(*sec, gallery_target(group)) for sec, group in zip(sections[:5], galleries, strict=True))
         + section(*sections[5], f'<p class="caption">{evidence}</p>'
                   + '<p>All HOLD and alternative rows are excluded from released totals.</p>'
                   + '<p>' + search_link('PROJECT_MATERIAL_AND_WORK_SUMMARY', 'Open Measurement Master') + ' · '
                   + search_link('Fishtail Builders Work Measurement Evidence', 'Open measured-work evidence')
                   + ' · <a href="data/measurement-source-receipt.json">Source receipt</a></p>'
                   + coverage_view(coverage) + project_views(publication))
-        + section(*sections[6], '<p><a href="memory-posters.html#jp-meas-norm-01">JP-MEAS-NORM-01 on the Memory Wall</a></p>'
+        + section(*sections[6], '<p><a href="memory-posters.html#jp-meas-norm-01">Measurement Memory Wall</a>'
+                  + f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>'
                   + source_list([('Measurement Control Protocol', 'JP Measurement Control Protocol'),
                                  ('Python calculation kernel', 'JP Measurement Python Calculation Kernel')]))
         + section(*sections[7], '<p>Earlier measurement and project costing records are available through their original custody.</p>'
@@ -234,4 +286,5 @@ def render(publication, galleries, coverage):
 def memory_rule(posters):
     poster, = [p for p in posters['posters'] if p['id'] == 'jp-meas-norm-01']
     return section(poster['id'], poster['takeaway'], f'<p>{escape(poster["detail"])}</p>'
-                   '<p><a href="quantity-workbooks.html#measurement-methodology">Open measurement methodology</a></p>')
+                   '<p><a href="quantity-workbooks.html#measurement-methodology">Open measurement methodology</a>'
+                   f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>')

@@ -44,8 +44,10 @@
     const target = searchOnly ? document.getElementById(`measurement-${group.key}-gallery`) : root;
     const g=make('section',target ?? root,'jp-workbook-gallery');
     g.setAttribute('aria-label',group.title);
-    make('h3',g,'',group.title+' ('+group.cards.length+')');
-    make('p',g,'jp-wb-meta',searchOnly ? 'Swipe, drag, or use the arrow keys. Sign in to Drive to open a workbook.' : 'Swipe or drag along the arc · use arrows or keyboard · open the original in Google Sheets');
+    if(!searchOnly){
+      make('h3',g,'',group.title+' ('+group.cards.length+')');
+      make('p',g,'jp-wb-meta','Swipe or drag along the arc · use arrows or keyboard · open the original in Google Sheets');
+    }
     const scene=make('div',g,'jp-wb-scene');
     scene.tabIndex=0;scene.setAttribute('role','region');scene.setAttribute('aria-label',group.title+' curved carousel');
     const controls=make('div',g,'jp-wb-controls');
@@ -54,10 +56,10 @@
     const next=make('button',controls,'','›');next.type='button';next.setAttribute('aria-label','Next workbook');
     const cards=group.cards.map((c,i)=>{
       const card=make('article',scene,'jp-wb-card');card.dataset.key=c.key;
-      make('small',card,'',String(i+1).padStart(2,'0')+' / '+String(group.cards.length).padStart(2,'0')+' · GOOGLE SHEET');
+      if(!searchOnly)make('small',card,'',String(i+1).padStart(2,'0')+' / '+String(group.cards.length).padStart(2,'0')+' · GOOGLE SHEET');
       make('div',card,'jp-wb-label',c.title);
       make('small',card,'',c.detail);
-      const a=externalLink(card,c,'Open Google Sheet ↗');
+      const a=externalLink(card,c,searchOnly?'Find workbook in Drive':'Open Google Sheet ↗');
       return {card,a};
     });
     const all=make('details',g,'jp-wb-all');
@@ -78,7 +80,8 @@
         card.setAttribute('aria-hidden',String(i!==selected));
         a.tabIndex=i===selected?0:-1;
       });
-      count.textContent=(selected+1)+' / '+cards.length;
+      const position=(selected+1)+' / '+cards.length;
+      if(count.textContent!==position)count.textContent=position;
       prev.disabled=selected===0;next.disabled=selected===cards.length-1;
     }
     function choose(i){selected=clamp(i);draw();}
@@ -117,6 +120,8 @@
     },true);
     if(window.ResizeObserver)new ResizeObserver(()=>draw()).observe(scene);
     draw();
+    const fallback=searchOnly&&target?.querySelector('[data-workbook-fallback]');
+    if(fallback)fallback.hidden=true;
   }
   fetch('data/estimating-workbook-links.json',{cache:'no-store'})
     .then(r=>{if(!r.ok)throw Error('No published directory');return r.json();})

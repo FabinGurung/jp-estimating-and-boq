@@ -1,9 +1,14 @@
 {
   "schema": "jp.measurement.coverage.v1",
-  "readAtUtc": "2026-12-06T23:15:32Z",
+  "readAtUtc": "2026-12-07T00:21:43Z",
   "registeredProjects": 32,
   "masterProjects": 9,
   "deskProjects": 12,
+  "staircaseCoverage": {
+    "registeredInBoth": 32,
+    "concreteIssues": 5,
+    "reinforcementIssues": 1
+  },
   "estimatingIssue": {
     "revision": "PM-R000001",
     "concreteProjects": 11,
