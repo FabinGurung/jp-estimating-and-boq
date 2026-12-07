@@ -172,6 +172,9 @@ with TemporaryDirectory() as tmp:
     assert receipt['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT'
     assert len(receipt['coverageSha256']) == 64 and receipt['coverageReadAtUtc'].endswith('Z')
     assert (site/'memory-posters.html').read_text().count('id="jp-meas-norm-01"') == 1
+    memory = (site/'memory-posters.html').read_text()
+    assert memory.count('id="google-sheets-fetched"') == 1
+    assert 'quantity-workbooks.html#measurement-control' in memory
     assert 'source-gallery.js' not in (site/'index.html').read_text()
     assert 'url=quantity-workbooks.html#closed-and-archived-work' in (site/'measurements-boq.html').read_text()
     assert not (site/'projects').exists()
