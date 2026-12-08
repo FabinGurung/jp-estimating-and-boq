@@ -1,0 +1,88 @@
+name: Publish PM-R000002 source review milestone
+on:
+  push:
+    branches:
+      - research/open-estimation-engine-v0.1
+    paths:
+      - '.github/workflows/publish-pm-r000002-source-review.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: pm-r000002-source-review
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MILESTONE_TAG: est-pm-r000002-source-review-20261209
+      PUBLIC_ROW_SHA256: 16a9f6e9b1e12527d1d5453486495fcac77d62658665078d4675a3ccfed5fce9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify CI and Pages on this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..48}; do
+            ready=true
+            for workflow in estimation-ci.yml deploy-research-pages.yml; do
+              run="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=push&head_sha=$GITHUB_SHA&per_page=20" --jq '.workflow_runs[0] // {}')"
+              if [[ "$(jq -r '.status // "pending"' <<< "$run")" != completed ]]; then
+                ready=false
+                continue
+              fi
+              jq -e --arg sha "$GITHUB_SHA" '.head_sha == $sha and .conclusion == "success"' <<< "$run" >/dev/null
+              jq -r '"Verified " + .html_url + " at " + .head_sha' <<< "$run"
+            done
+            if [[ "$ready" == true ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for CI and Pages on $GITHUB_SHA"
+          exit 1
+      - name: Verify the served measurement receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="https://fabingurung.github.io/jp-estimating-and-boq/data/measurement-source-receipt.json"
+          for attempt in {1..15}; do
+            if served="$(curl -fsSL --max-time 8 "$receipt?checkpoint=$GITHUB_SHA-$attempt")" &&
+              jq -e --arg commit "$GITHUB_SHA" --arg digest "$PUBLIC_ROW_SHA256" \
+                '.buildCommit == $commit and .displayRows == 463 and .displaySha256 == $digest' <<< "$served" >/dev/null; then
+              echo "Verified the served commit and the 463-row publication digest"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "The live Pages receipt did not match this commit and source checkpoint"
+          exit 1
+      - name: Publish the annotated tag and prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag_ref="refs/tags/$MILESTONE_TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --tags origin "$tag_ref" >/dev/null; then
+            git fetch origin "$tag_ref:$tag_ref"
+          else
+            status=$?
+            test "$status" -eq 2
+            git tag -a "$MILESTONE_TAG" "$GITHUB_SHA" -m "Measurement Portfolio PM-R000002 source review"
+            git push origin "$tag_ref"
+          fi
+          test "$(git cat-file -t "$tag_ref")" = tag
+          test "$(git rev-parse "$tag_ref^{commit}")" = "$GITHUB_SHA"
+          if ! gh release view "$MILESTONE_TAG" >/dev/null 2>&1; then
+            gh release create "$MILESTONE_TAG" --verify-tag --target "$GITHUB_SHA" --prerelease \
+              --title "Measurement Portfolio PM-R000002 — Source review" \
+              --notes-file releases/EST_PM_R000002_SOURCE_REVIEW.md
+          fi
+          gh release view "$MILESTONE_TAG" --json tagName,isDraft,isPrerelease,url |
+            jq -e --arg tag "$MILESTONE_TAG" '.tagName == $tag and .isDraft == false and .isPrerelease == true and (.url | length > 0)'
