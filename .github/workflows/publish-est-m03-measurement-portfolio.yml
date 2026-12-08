@@ -1,0 +1,69 @@
+name: Publish Estimation M03 measurement portfolio milestone
+on:
+  push:
+    branches:
+      - research/open-estimation-engine-v0.1
+    paths:
+      - '.github/workflows/publish-est-m03-measurement-portfolio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: est-m03-measurement-portfolio
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/research/open-estimation-engine-v0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_SHA: c6fad87c98d14af9963802992526ebea3c25aef1
+      MILESTONE_TAG: est-m03-measurement-portfolio-20261208
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify CI, Pages and the tagged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$SOURCE_SHA" "$GITHUB_SHA"
+          for run in 47723365977 47723366019; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" |
+              jq -e --arg sha "$SOURCE_SHA" '.status == "completed" and .conclusion == "success" and .head_sha == $sha'
+          done
+          source_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$source_dir"' EXIT
+          git archive "$SOURCE_SHA" | tar -x -C "$source_dir"
+          cd "$source_dir"
+          node scripts/qa-all-site-routes.mjs
+          python3 scripts/test_source_only_portal.py
+      - name: Publish the annotated tag and GitHub prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag_ref="refs/tags/$MILESTONE_TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --tags origin "$tag_ref" >/dev/null; then
+            git fetch origin "$tag_ref:$tag_ref"
+          else
+            tag_query_status=$?
+            test "$tag_query_status" -eq 2
+            git tag -a "$MILESTONE_TAG" "$SOURCE_SHA" -m "Estimation M03 — Measurement Portfolio QA"
+            git push origin "$tag_ref"
+          fi
+          test "$(git cat-file -t "$tag_ref")" = tag
+          test "$(git rev-parse "$tag_ref^{commit}")" = "$SOURCE_SHA"
+          if ! gh release view "$MILESTONE_TAG" >/dev/null 2>&1; then
+            gh release create "$MILESTONE_TAG" --verify-tag --target "$SOURCE_SHA" --prerelease \
+              --title "Estimation M03 — Measurement Portfolio QA" \
+              --notes-file releases/EST_M03_MEASUREMENT_PORTFOLIO.md
+          fi
+          gh release view "$MILESTONE_TAG" --json tagName,isDraft,isPrerelease,url |
+            jq -e --arg tag "$MILESTONE_TAG" '.tagName == $tag and .isDraft == false and .isPrerelease == true and (.url | length > 0)'
