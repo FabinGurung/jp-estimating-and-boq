@@ -251,6 +251,7 @@ def render(publication, galleries, coverage):
         ('trade-foundations', 'Foundation and earthworks'), ('trade-formwork', 'Formwork and masonry'),
         ('trade-finishes', 'Plaster and finishes'), ('measurement-control', 'Measurement Master and BOQ'),
         ('measurement-methodology', 'Methodology and Memory Wall'), ('closed-and-archived-work', 'Closed and archived work'),
+        ('current-material-report-editions', 'Current material planning reports'),
     ]
     jump = ''.join(f'<a href="#{id_}">{escape(title)}</a>' for id_, title in sections)
     expected = [[group['key'], len(group['cards'])] for group in galleries]
@@ -277,9 +278,14 @@ def render(publication, galleries, coverage):
                   + f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>'
                   + source_list([('Measurement Control Protocol', 'JP Measurement Control Protocol'),
                                  ('Python calculation kernel', 'JP Measurement Python Calculation Kernel')]))
-        + section(*sections[7], '<p>Earlier measurement and project costing records are available through their original custody.</p>'
+        + section(*sections[7], '<p>Earlier measurement and project costing records are available through their original custody.</p><p><a href="#current-material-report-editions">Current material planning reports</a></p>'
                   + source_list([('Measurement revision archive', 'Archive & Version History'),
                                  ('Archived Amrit Rawat measurements and BOQ', 'Amrit Rawat Measurements BOQ AOC')]))
+        + section(*sections[8], '<p class="caption">Current controlled residential report review edition R04 · 12 December 2026</p>'
+                  '<ul><li>Type 1: indexed source drawing and quantity atlas.</li>'
+                  '<li>Type 2: modular member and trade calculations including updated transverse reinforcement and separate conditional lap allowance.</li>'
+                  '<li>Type 3: combined and separate stage material and diameter schedules.</li></ul>'
+                  '<p>Base requirements, conditional reserves, external structures and alternatives stay separate. Net purchasing requires confirmed stock, deliveries, scope and engineering approval. Project-specific files and quantities stay in authorized native workbooks and controlled Drive custody. Earlier report editions remain archived. This review status does not supersede the dated public source snapshot above.</p>')
     )
 
 
