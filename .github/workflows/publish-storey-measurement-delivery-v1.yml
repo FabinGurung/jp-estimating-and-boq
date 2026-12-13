@@ -53,7 +53,8 @@ jobs:
           for attempt in {1..15}; do
             if served="$(curl -fsSL --max-time 8 "$receipt?checkpoint=$GITHUB_SHA-$attempt")" &&
               jq -e --arg commit "$GITHUB_SHA" '.buildCommit == $commit' <<< "$served" >/dev/null &&
-              curl -fsSL --max-time 8 "https://fabingurung.github.io/jp-estimating-and-boq/memory-posters.html?checkpoint=$GITHUB_SHA-$attempt" | grep -Fq 'id="jp-meas-sd-01"'; then
+              page="$(curl -fsSL --max-time 8 "https://fabingurung.github.io/jp-estimating-and-boq/memory-posters.html?checkpoint=$GITHUB_SHA-$attempt")" &&
+              grep -Fq 'id="jp-meas-sd-01"' <<< "$page"; then
               echo "Verified served commit and JP-MEAS-SD-01 memory rule"
               exit 0
             fi
