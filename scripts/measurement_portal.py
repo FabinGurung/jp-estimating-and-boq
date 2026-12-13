@@ -294,7 +294,7 @@ def memory_rule(posters):
     return section(poster['id'], poster['takeaway'], f'<p>{escape(poster["detail"])}</p>'
                    '<p><a href="quantity-workbooks.html#measurement-methodology">Open measurement methodology</a>'
                    f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>') + section(
-        'jp-meas-sd-01', 'Storey-wise Measurement & Material Delivery — V000001',
+        'jp-meas-sd-01', 'Storey-wise Measurement & Material Delivery — V000002',
         '<p><strong>Measurement Control Tower:</strong> how much and where. Reconcile live specialist BBS/QTO sources; '
         'issue an indexed, colour-coded vector plan and materials summary first, then every member detail, '
         'as a combined book and direct standalone PDFs. No ZIPs. Storey and cumulative totals; verified diameters, '
@@ -303,4 +303,6 @@ def memory_rule(posters):
         'Separate approved execution details, specifications and inspection; shared project/member IDs, not a second quantity engine. '
         'Delivery review is not engineering, procurement, construction or BOQ approval.</p>'
         '<p><a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/docs/MEASUREMENT_STOREY_DELIVERY_V1.md">Reusable procedure and acceptance checklist</a>'
+        ' · <a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/docs/MEASUREMENT_PDF_REPRODUCTION_V2.md">Detailed PDF reproduction contract (page recipes, layouts, QA)</a>'
+        ' · <a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/templates/measurement-delivery/v2/layout.json">Machine-readable layout tokens</a>'
         f' · <a href="{A7_MEMORY_WALL}#measurement-pdf-standard">A7 memory standard</a></p>')
