@@ -1,0 +1,31 @@
+# JP-MEAS-SD-01 — Storey-wise Measurement & Material Delivery
+Version: V000001 | Review-delivery milestone | Effective 2026-12-13
+
+## Ownership and intent
+Measurement Control Tower owns the quantity and material delivery; specialist LIVE Google Sheets remain authoritative and editable. A7 governs stable IDs, revisions, resume and approvals. Desk Resources holds controlled links. GitHub version-controls reusable logic and public-safe presentation. JP-WD-01 (Construction Working Drawings & Specifications) remains separate: approved detail, construction sequence, methods, materials/workmanship specifications and inspection. It consumes matching member identifiers and accepted design; it is not a second measurement engine.
+
+## Repeatable execution checklist
+1. Run JP-RESUME-01: reconcile live A7, Master Governance, source drawing register, current specialist Sheets, code and deployment. Read original drawings and verified project-specific structural/architectural database evidence. Record source revision, hash, date, stable project and member IDs. Do not restart or clone the live workbooks.
+2. Apply JP-MEAS-NORM-01: record member/zone, structure, storey, drawing witness, dimensions/levels, units, formula, deductions, source revision and review/approval state. BBS and concrete QTO remain separate. Reconcile conflicting dimensions and levels before admission; estimates are not verified quantities.
+3. Inventory all applicable stages: foundation/earthwork (excavation, founding level/status, bedding/PCC/soling, footings, starters, strap/tie/plinth, backfill); each upper storey (columns, beams, slabs, stair flights/landings, shear/retaining walls); tanks, roof, ancillary; masonry, shuttering, plaster, paint, tiling, flooring, ceiling, waterproofing, granite where applicable. Map each to its existing owner; unconfirmed scope is NOT IDENTIFIED, never a fabricated zero. Prevent overlap/double counting at interfaces and stage boundaries.
+4. Reconcile the existing specialist Sheet first. Record gross/net, payable quantities versus material allowances, mix/grade and cutting basis where verified; retain outstanding inputs separately. For steel use member/bar mark, diameter, count, cut length, theoretical kg, and separately stated procurement allowance/stock length/bundle conversion (supplier-specific; never assume a bundle). For concrete use approved mix factors and units to report volume, cement bags, sand, aggregate and water; distinguish structural concrete from PCC. For earthworks separate excavation bank quantity, disposal, fill compacted/loose, shoring and dewatering. For finishes identify room/face, layers, openings/deductions, coverage and consumption basis.
+5. Derive a combined multipage PDF for EACH applicable trade/structure and storey, with cover/overview, indexed vector plan(s), explicit member/zone labels, dimensions/levels and colour-coded ACTUAL values, legend and readable consolidated tables as first pages. Follow with individual pages for all members/zones. Also provide standalone PDF for each member/zone; no ZIPs for field delivery. Use multiple figures/pages when crowded, readable fonts at normal screen zoom and print, consistent units and colours. Use original vector geometry where verified, never raster-only screenshots in place of quantitative plans.
+6. Provide separate storey and cumulative material summaries, sequencing by stage and member family; steel kg per diameter and order/bundles only with verified procurement assumptions; concrete material breakdown by stage. Show exactly which member contributes each quantity; do not merge BBS and QTO ownership. Compare totals against the specialist records and eliminate duplicates. Include revision, provenance and review/approval status.
+7. Save ordinary folders by project/stage/trade, standalone PDFs + combined book, cumulative summary, scope register and evidence privately. Verify every direct URL, file opens, page count, vector text/linework, colour legend, complete member coverage, totals, units and source checks. Superseded PDFs archived separately; no broken links; share only authorized destinations.
+8. Read back all deliverables and owners before updating existing checklist, Measurement Master and private Desk index. Record counts, exact rev/hash, unresolved gates, owner/due/status, receipt/PR/workflow. Update A7 Memory Wall and public-safe repository template, publish only approved generic projections. Never expose unapproved client/drawing/source data on public Pages. No duplicate live workbooks.
+9. Close delivery review separately from engineering approval, procurement, construction and BOQ admission. A review milestone may close while unresolved values remain HOLD/deferred. Require the relevant design/quantity owner to approve each gate; a PDF, test pass, tag or release is not approval. Keep actual field specs, reinforcement arrangement/ductile detailing/anchorage/laps/joints/cover, concrete pour sequence/QA, masonry bonds/ties, plaster/paint/finish methods and work inspections in JP-WD-01, with source and cross-reference. Do not infer design from quantities.
+
+## Standard output hierarchy (no ZIP)
+Project / revision / stage / trade /
+- Combined_<trade>_<storey>_<revision>.pdf (summary plan and quantity tables first, detail pages next)
+- Individual / <member-ID>_<revision>.pdf
+- Stage material summary (steel by dia, concrete components and payable quantities)
+- Cumulative material summary (deduplicated cross-stage totals)
+- Scope and release-gate register; source and direct-link QA receipts (private)
+
+## Required acceptance
+- All applicable registered specialist owners checked; source revisions/hash and geometry reconciled or exceptions recorded.
+- One directly usable individual and combined vector PDF per identified scope; actual values in plan and summary; no ZIP. Counts reconcile to member inventory.
+- All source quantities, material conversions, net/gross, review states and totals reconciled; no unsafe extrapolation from unknown values.
+- Verify URLs and rendering and preserve exact live IDs. Register unresolved approval/admission gates; keep project data private by default.
+- Working Drawings: distinct approved execution/work specification release with matching IDs.
