@@ -1,0 +1,211 @@
+{
+  "schema": "jp.measurement.pdf-reproduction.v2",
+  "protocol": "JP-MEAS-SD-01",
+  "version": "V000002",
+  "parent": "V000001",
+  "scope": "presentation/layout contract, not a measurement engine or approval",
+  "page": {
+    "overview": {
+      "format": "A3",
+      "orientation": "landscape",
+      "width_mm": 420,
+      "height_mm": 297,
+      "margin_pt": 34,
+      "header_pt": 100,
+      "status_band_pt": 26,
+      "footer_rule_y_pt": 43,
+      "footer_baseline_y_pt": 28,
+      "left_plan_fraction": 0.44,
+      "right_schedule_fraction": 0.5,
+      "gutter_pt": [
+        12,
+        18
+      ]
+    },
+    "compact_footing": {
+      "format": "A4",
+      "orientation": "portrait",
+      "width_mm": 210,
+      "height_mm": 297,
+      "split_when_crowded": true
+    },
+    "font_pt": {
+      "header_company": 15,
+      "overview_title": 27,
+      "subtitle": 12,
+      "generated_body_min": 10,
+      "table": [
+        11,
+        13
+      ],
+      "notes": [
+        11,
+        12
+      ],
+      "compact_title_min": 18
+    },
+    "table_row_height_pt": [
+      30,
+      32
+    ]
+  },
+  "palette": {
+    "navy": "#17324A",
+    "bbs_blue": "#175D9E",
+    "concrete_teal": "#087B70",
+    "pcc_or_caution_orange": "#A65100",
+    "earth_soling_masonry_brown": "#88522B",
+    "schematic_or_finishes_purple": "#76419F",
+    "muted": "#53677A",
+    "stripe": "#F0F5F8",
+    "total": "#DCEAF2",
+    "status_bg": "#FFF2D8",
+    "status_text": "#A96708"
+  },
+  "sequence": [
+    "dimensioned_plan_and_clickable_index",
+    "BBS_member_value_map_and_schedule_when_applicable",
+    "concrete_member_value_map_and_material_schedule_when_applicable",
+    "layer_or_alternative_scope_comparison_when_applicable",
+    "individual_member_or_zone_pages",
+    "original_vector_source_plates"
+  ],
+  "field_groups": {
+    "identity": [
+      "project_id",
+      "company",
+      "source_sheet",
+      "source_revision",
+      "source_sha256",
+      "source_page",
+      "owner_workbook_id",
+      "owner_tab",
+      "owner_row_id",
+      "report_revision",
+      "date",
+      "storey_id",
+      "level_datum",
+      "member_or_zone_id",
+      "family",
+      "review_status",
+      "release_status"
+    ],
+    "geometry": [
+      "geometry_source",
+      "schema_coordinates_or_source_clip",
+      "dimension_values",
+      "unit",
+      "net_gross_basis",
+      "deductions",
+      "scenario_id",
+      "applicability"
+    ],
+    "bbs": [
+      "bar_mark",
+      "diameter_mm",
+      "pieces_or_runs",
+      "cut_length_m_if_verified",
+      "base_run_m",
+      "base_mass_kg",
+      "conditional_lap_bend_mass_kg",
+      "waste_basis_if_approved",
+      "stock_length_if_verified",
+      "bundle_basis_if_verified"
+    ],
+    "concrete": [
+      "rcc_or_pcc",
+      "volume_m3",
+      "net_gross_basis",
+      "grade_or_mix",
+      "approved_factor",
+      "cement_bags",
+      "bag_mass_kg",
+      "sand_m3",
+      "aggregate_m3",
+      "mixing_water_L"
+    ],
+    "trade": [
+      "face_or_zone_id",
+      "layer",
+      "gross_quantity",
+      "deduction",
+      "net_payable",
+      "unit",
+      "consumption_basis",
+      "material_amount_if_verified"
+    ]
+  },
+  "families": {
+    "footing": [
+      "grid_index",
+      "steel_map",
+      "RCC_material_map",
+      "profile_scenario",
+      "pad_detail"
+    ],
+    "earth_pcc_soling_backfill": [
+      "founding_and_pits",
+      "nonoverlapping_trenches",
+      "independent_layers",
+      "section",
+      "pad_or_trench_detail"
+    ],
+    "column": [
+      "BBS_map",
+      "RCC_map",
+      "grid_type_and_section"
+    ],
+    "beam": [
+      "span_map_steel",
+      "span_map_RCC",
+      "span_endpoints_section_clear_length"
+    ],
+    "slab": [
+      "panel_openings",
+      "steel_RCC_summary",
+      "panel_detail"
+    ],
+    "stair": [
+      "flight_landing_step_index",
+      "section",
+      "flight_component_detail"
+    ],
+    "walls_tanks": [
+      "scope_index",
+      "source_witness",
+      "confirmed_segment_component_detail"
+    ],
+    "finishes": [
+      "vector_plan_or_elevation_callouts",
+      "zone_or_face_table",
+      "deductions_and_material_basis"
+    ],
+    "cumulative": [
+      "steel_by_storey_family_diameter",
+      "concrete_by_storey_family_material",
+      "foundation_other_trade_comparison"
+    ]
+  },
+  "required_qa": [
+    "owner_row_readback",
+    "source_hash",
+    "same_id_plan_and_table",
+    "complete_member_coverage",
+    "no_duplicate_ids",
+    "no_additive_alternatives",
+    "precision_before_display_rounding",
+    "unit_reconciliation",
+    "generated_fonts_at_least_10pt",
+    "render_visual_inspection",
+    "true_vector_lines_and_selectable_text",
+    "legible_original_source_crop_or_plate",
+    "final_physical_page_counts",
+    "bookmarks_and_clickable_targets",
+    "standalone_direct_pdf_with_no_zip",
+    "metadata_link_readback",
+    "PDF_sha256_receipt",
+    "no_unapproved_construction_procurement_BOQ"
+  ],
+  "private_examples": "Native Measurement Control Protocol V000002 annex; example data not published to GitHub",
+  "public_safe": true
+}
