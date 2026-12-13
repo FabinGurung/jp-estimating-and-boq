@@ -1,0 +1,111 @@
+{
+  "schema": "jp.measurement.storey-delivery.v1",
+  "protocol": "JP-MEAS-SD-01",
+  "version": "V000001",
+  "effective": "2026-12-13",
+  "status": "review-delivery",
+  "template": true,
+  "ownership": {
+    "quantity": "Measurement Control Tower / registered specialist LIVE Sheets",
+    "execution": "JP-WD-01 Construction Working Drawings & Specifications",
+    "governance": "A7",
+    "custody": "Desk Resources"
+  },
+  "required_keys": [
+    "project_id",
+    "source_drawing_revision",
+    "source_sha256",
+    "storey_id",
+    "trade_owner_id",
+    "member_or_zone_id",
+    "units",
+    "quantity",
+    "basis",
+    "verification_status",
+    "release_status"
+  ],
+  "stages": [
+    "foundation_and_earthworks",
+    "ground",
+    "first",
+    "subsequent_storeys",
+    "roof",
+    "ancillary",
+    "finishes",
+    "cumulative"
+  ],
+  "trade_groups": {
+    "BBS": [
+      "footing",
+      "column",
+      "beam",
+      "slab",
+      "staircase",
+      "shear_wall",
+      "water_tank"
+    ],
+    "concrete_QTO": [
+      "footing",
+      "column",
+      "beam",
+      "slab",
+      "staircase",
+      "shear_wall",
+      "water_tank"
+    ],
+    "other_QTO": [
+      "PCC",
+      "excavation",
+      "backfilling",
+      "soling",
+      "shuttering",
+      "masonry",
+      "plaster",
+      "paint",
+      "flooring",
+      "tiling",
+      "waterproofing",
+      "ceiling"
+    ],
+    "additional_scope": [
+      "retaining_wall",
+      "granite",
+      "strap_tie_plinth",
+      "founding_status"
+    ]
+  },
+  "outputs": {
+    "combined": "one indexed, summary-first multipage vector PDF per trade / structure / storey",
+    "individual": "direct PDF per member / zone",
+    "summary": [
+      "storey",
+      "cumulative",
+      "rebar_by_diameter_kg",
+      "verified_bundle_conversion",
+      "approved_concrete_materials"
+    ],
+    "no_zip": true
+  },
+  "verification": [
+    "source_revision",
+    "member_coverage",
+    "vector_geometry_and_text",
+    "actual_colour_coded_values",
+    "legibility",
+    "units",
+    "deductions",
+    "totals",
+    "direct_link_readback",
+    "owner_status"
+  ],
+  "gates": [
+    "delivery_review",
+    "engineering_approval",
+    "procurement_approval",
+    "construction_release",
+    "BOQ_admission"
+  ],
+  "unknown": "NOT IDENTIFIED or HOLD, not zero",
+  "public_policy": "Generic template only; project data and unapproved links private",
+  "procedure": "docs/MEASUREMENT_STOREY_DELIVERY_V1.md"
+}
