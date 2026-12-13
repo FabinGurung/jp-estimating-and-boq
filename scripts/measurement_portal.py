@@ -293,4 +293,14 @@ def memory_rule(posters):
     poster, = [p for p in posters['posters'] if p['id'] == 'jp-meas-norm-01']
     return section(poster['id'], poster['takeaway'], f'<p>{escape(poster["detail"])}</p>'
                    '<p><a href="quantity-workbooks.html#measurement-methodology">Open measurement methodology</a>'
-                   f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>')
+                   f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>') + section(
+        'jp-meas-sd-01', 'Storey-wise Measurement & Material Delivery — V000001',
+        '<p><strong>Measurement Control Tower:</strong> how much and where. Reconcile live specialist BBS/QTO sources; '
+        'issue an indexed, colour-coded vector plan and materials summary first, then every member detail, '
+        'as a combined book and direct standalone PDFs. No ZIPs. Storey and cumulative totals; verified diameters, '
+        'weights and approved material/order factors. Unknown scope is not zero. Check direct links and source totals.</p>'
+        '<p><strong>Construction Working Drawings &amp; Specifications (JP-WD-01):</strong> what to do and how. '
+        'Separate approved execution details, specifications and inspection; shared project/member IDs, not a second quantity engine. '
+        'Delivery review is not engineering, procurement, construction or BOQ approval.</p>'
+        '<p><a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/docs/MEASUREMENT_STOREY_DELIVERY_V1.md">Reusable procedure and acceptance checklist</a>'
+        f' · <a href="{A7_MEMORY_WALL}#measurement-pdf-standard">A7 memory standard</a></p>')
