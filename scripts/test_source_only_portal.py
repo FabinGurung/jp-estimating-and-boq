@@ -159,9 +159,11 @@ with TemporaryDirectory() as tmp:
     assert '<summary>Samir Man Gubhaju</summary>' in measurement and 'Samir Man Ghubaju' not in measurement
     assert 'Open measured-work evidence' in measurement
     assert measurement.count('id="measurement-coverage"') == 1
-    assert '32 registered projects. 9 have original Master calculation tabs.' in measurement
+    assert '33 registered projects. 10 have original Master calculation tabs.' in measurement
     assert 'PM-R000001 includes 11 registered projects with concrete quantities' in measurement
     assert '21 awaiting source measurements' in measurement
+    assert 'Historical issue scope: 32 projects of the current 33 registered' in measurement
+    assert '13 have a matching Desk Resources catalogue record.' in measurement
     assert 'Both staircase workbooks track 32 registered projects.' in measurement
     assert 'Issued concrete quantities cover 5 of those projects. Issued reinforcement schedules cover 1.' in measurement
     assert '<th scope="row">Plaster QTO</th><td>1</td><td>Intake / HOLD</td>' in measurement
