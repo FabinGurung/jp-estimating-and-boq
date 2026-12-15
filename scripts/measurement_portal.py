@@ -133,8 +133,8 @@ def coverage_snapshot(data):
                 or not isinstance(issue['revision'], str)
                 or not re.fullmatch(r'PM-R[0-9]{6}', issue['revision'])
                 or any(type(issue[key]) is not int or issue[key] < 0 for key in issue_counts)
-                or issue['concreteProjects'] + issue['scopeOnlyProjects'] != registered
-                or issue['reinforcementProjects'] > registered
+                or not 0 < issue['concreteProjects'] + issue['scopeOnlyProjects'] <= registered
+                or issue['reinforcementProjects'] > issue['concreteProjects'] + issue['scopeOnlyProjects']
                 or issue['normalizedStructuralWorkbooks'] > 2 * len(STRUCTURAL_ITEMS)):
             raise ValueError('Invalid estimating issue coverage')
     if 'staircaseCoverage' in data:
@@ -223,7 +223,8 @@ def coverage_view(data):
             f'{issue["concreteProjects"]} registered projects with concrete quantities, '
             f'{issue["scopeOnlyProjects"]} awaiting source measurements and '
             f'{issue["reinforcementProjects"]} with reinforcement schedules. '
-            f'{issue["normalizedStructuralWorkbooks"]} specialist workbooks have keyed measurement views.</p>'
+            f'{issue["normalizedStructuralWorkbooks"]} specialist workbooks have keyed measurement views. '
+            f'Historical issue scope: {issue["concreteProjects"] + issue["scopeOnlyProjects"]} projects of the current {data["registeredProjects"]} registered; later registrations are not retroactive issue coverage.</p>'
         )
     stairs = data.get('staircaseCoverage')
     if stairs:
