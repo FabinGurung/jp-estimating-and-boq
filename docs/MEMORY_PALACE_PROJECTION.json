@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "NATIVE_GOOGLE_DOC_REVIEWED_PROJECTION",
+  "owner": "FabinGurung/jp-estimating-and-boq",
+  "document_title_prefix": "Memory Palace — jp-estimating-and-boq — LIVE V000001",
+  "source_mode": "authorized manual export; owner review required; no private source identifier in Git",
+  "baseline_ref": "research/open-estimation-engine-v0.1",
+  "first_verified_date": "2026-12-23",
+  "files": {
+    "data/jp-cost-memory-wall.v1.json": {
+      "git_blob_sha": "8b89e5a87ba83ce2999f0d0147276865f0cd5e7b",
+      "final_newline": true,
+      "sha256": "ad82f707a7d20d0cc7d46161ebad3e1dbc45f4bc77fb0ca960455eef9b3da122"
+    },
+    "memory-posters.html": {
+      "git_blob_sha": "533eeaf3dc3d1fd990df9124b66ecba08d049dad",
+      "final_newline": true,
+      "sha256": "0e90ca08110fba2370d76ebd4584452e39a3bfbf9df10f91713547df71177c74"
+    },
+    "memory-posters.json": {
+      "git_blob_sha": "18bc7a95bdae54abb52384b87965feb703b69676",
+      "final_newline": true,
+      "sha256": "778116a083e94d1c19da61538cf487073bc2b8cd85b72e74477876c35a2d49e6"
+    }
+  },
+  "approved_export_sha256": "76149ceb83467c73d64af8875b569b037bfc0bace5e355f9e3f917f2ed1ea03f"
+}
