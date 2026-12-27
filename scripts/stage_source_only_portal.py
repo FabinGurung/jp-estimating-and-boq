@@ -59,7 +59,7 @@ def page(path,title,subtitle,body):
     body_class = ' class="measurement-route"' if measurement else ''
     footer = (search_link('JP Estimating and BOQ Source Index', 'Find the Source Index in Drive') if measurement else
               '<a href="https://docs.google.com/spreadsheets/d/12TvdU4pI_qiTPCe1JGkc1pn1QzKqwLSIS79QUk4ATEY/edit">Source Index</a> · <a href="https://drive.google.com/drive/folders/126AVR4iacXV3bwK8St66QrUFrYqlRtWS">Estimating Drive</a>')
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js"></script><script defer src="portal-rate-evidence.js"></script><script defer src="portal-wages.js"></script></head><body{body_class}><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer">{footer}</p></main>{MASCOT}</body></html>'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js"></script><script defer src="portal-rate-evidence.js"></script></head><body{body_class}><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer">{footer}</p></main>{MASCOT}</body></html>'
 def redirect(target, label):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}">'
@@ -92,7 +92,7 @@ def stage(site):
     core=groups[0]['cards']
     rates=select('rates','Rate workbooks',core[:2])
     finance=select('finance','Payments and bills',core[2:])
-    variants={'home':groups[:3],'rates':[rates],'registers':[finance,groups[1],groups[2]],
+    variants={'home':[groups[0]],'rates':[rates],'registers':[finance],
               'quantity':workbook_galleries(*groups[3:5])}
     oldjs=(ROOT/'estimating-workbook-carousels.js').read_text()
     js=oldjs.replace("const expected = [['core',8],['wages',4],['workforce',21]];",
@@ -209,13 +209,13 @@ def stage(site):
         '<li><a href="finance.html#registerDirectory">Working finance registers</a></li></ul></section>'
     )
     pages={
-      'index.html':page('index.html','Cost & quantity dashboard','48 working Google Sheets.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
+      'index.html':page('index.html','Cost & quantity dashboard','Working source directory. Payroll records are restricted.',hero+'<div id="homeOverview"><p>Loading overview…</p></div><details class="source-group" open><summary>Interactive calculation sculpture — touch or hover</summary><iframe title="Particle dissolution — mathematics sculpture" loading="lazy" src="particle-study.html" style="width:100%;height:320px;border:0;border-radius:12px"></iframe></details>'),
       'rate-sources.html':page('rate-sources.html','Rates','Working rate libraries and source-derived handbook references.',gallery('rates')+(ROOT/'scripts/vendor-quotation-static.html').read_text(encoding='utf-8')+'<section class="section-card"><h2>Extracted rate handbook</h2><p class="caption">Browse original work-item descriptions, units, provisional values and source pages. Select an illustrated item to see its original scan.</p><div id="rateEvidence">Loading source evidence…</div></section>'),
       'quantity-workbooks.html':page('quantity-workbooks.html','Quantity workbooks','Browse measurement specialists and the latest published project quantities.',render(measurement, variants['quantity'], coverage)),
       'rate-comparisons.html':page('rate-comparisons.html','Rate comparisons','Independent quotation analysis from reviewed source Sheets.',comparison_page()),
       'vendors.html':page('vendors.html','Vendors','Supplier identities from the live Vendor Bills register. Quotation rates remain separate.',business_page('vendors')),
       'contractors.html':page('contractors.html','Contractors','Contractor-wise source packages and selected project bill views. A recorded claim is not a certified payment.',contractor_rule+business_page('contractors')),
-      'finance.html':page('finance.html','Working registers','Cross-organization original workbooks. Open a category or search for a register.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+sharada_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card"><h2>Wage List 11 — CLEAN summaries</h2><p class="caption">Existing totals and site summaries read directly from four Sheets. Worker codes only; personal payment and wage details remain in the originals.</p><div id="wageSummaries">Loading source summaries…</div></section>'),
+      'finance.html':page('finance.html','Working registers','Company and project registers. Search or open the restricted payroll cabinet.','<div id="registerDirectory"><p>Loading registers…</p></div>'+kkg_navigation+sharada_navigation+'<section class="section-card" id="vendor-contractor-business-records"><h2>Business records</h2><p><a href="vendors.html">Vendors</a> · <a href="contractors.html">Contractors</a></p></section>'+'<section class="section-card" id="workforce-payroll"><h2>Workforce payroll — restricted</h2><p>Find the approved payroll cabinet in Drive. Current statements, source evidence and archived reports are separated by report type and release date. Sign in with an authorized Google account; no worker identities, wage totals or individual reports are published on this site.</p><p>'+search_link('00 START HERE — M04 Workforce Payroll','Open the restricted payroll file cabinet')+'</p></section>'),
       'projects.html':page('projects.html','Project accounts by organization','Existing payment and bill summaries, read directly from the working Sheets. Expand a project to view each source separately.','<div id="projectDirectory"><p>Loading project records…</p></div>'),
       'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'+source_memory+normalization_rule+contractor_rule),
       'source-sheets.html':redirect('index.html#homeOverview','Open the working source directory'),
@@ -226,19 +226,20 @@ def stage(site):
         for path,body in pages.items():
             (out/path).write_text(body,encoding='utf-8')
         (out/'portal.css').write_text(CSS+EXTRA_CSS+'\n.measurement-table th,.measurement-table td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #000}\n'+MEASUREMENT_CSS,encoding='utf-8')
-        (out/'portal-directory.js').write_text(HOME_JS,encoding='utf-8')
+        public_directory_js=HOME_JS.replace('groups[0].cards.length-2+groups[1].cards.length+groups[2].cards.length','groups[0].cards.length-2')
+        assert public_directory_js != HOME_JS
+        (out/'portal-directory.js').write_text(public_directory_js,encoding='utf-8')
         (out/'portal-rate-evidence.js').write_text(RATE_JS,encoding='utf-8')
         (out/'portal-carousels.js').write_text(js,encoding='utf-8')
         (out/'portal-projects.js').write_text(PROJECTS_JS,encoding='utf-8')
-        shutil.copy2(ROOT/'scripts/portal-wages.js',out/'portal-wages.js')
+        (out/'portal-wages.js').write_text('// Payroll is restricted; retained empty for deploy QA compatibility.\n',encoding='utf-8')
         shutil.copy2(ROOT/'scripts/measurement-projects.js',out/'measurement-projects.js')
         shutil.copy2(ROOT/'scripts/particle-study.html',out/'particle-study.html')
-        if (site/'data/clean-wage-summaries.json').is_file():
-            (out/'data').mkdir(exist_ok=True)
-            shutil.copy2(site/'data/clean-wage-summaries.json',out/'data/clean-wage-summaries.json')
+        # Do not stage historic wage summaries or worker workbook links on public Pages.
+        restricted_ids={c['url'].split('/d/')[1].split('/')[0] for g in groups[1:3] for c in g['cards']}
         for key,variant in variants.items():
             write(out/'data'/f'{key}-links.json',{'schema':directory['schema'],'groups':variant})
-        write(out/'data/estimating-workbook-links.json',directory)
+        write(out/'data/estimating-workbook-links.json',dict(directory,groups=[groups[0]]))
         write(out/'data/estimating-project-directory.json',project)
         write(out/'data/measurement-source-receipt.json',measurement_receipt)
         # Restore the previously published PDF evidence, not the old knowledge pages.
@@ -265,6 +266,11 @@ def stage(site):
             p=site/'data'/name
             if p.is_file():
                 shutil.copy2(p,out/'data'/name)
+        # Fail closed if a restricted payroll workbook URL or old wage snapshot enters public routes.
+        assert not (out/'data/clean-wage-summaries.json').exists()
+        for p in list(out.glob('*.html'))+list(out.glob('*.js'))+list((out/'data').rglob('*.json')):
+            public_text=p.read_text(encoding='utf-8')
+            assert not any(file_id in public_text for file_id in restricted_ids), 'Restricted payroll URL in '+p.name
         # Strict allowlist: the old 72-page website and all legacy knowledge assets are NOT published.
         for child in site.iterdir():
             if child.is_dir():shutil.rmtree(child)
