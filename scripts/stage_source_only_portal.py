@@ -59,7 +59,7 @@ def page(path,title,subtitle,body):
     body_class = ' class="measurement-route"' if measurement else ''
     footer = (search_link('JP Estimating and BOQ Source Index', 'Find the Source Index in Drive') if measurement else
               '<a href="https://docs.google.com/spreadsheets/d/12TvdU4pI_qiTPCe1JGkc1pn1QzKqwLSIS79QUk4ATEY/edit">Source Index</a> · <a href="https://drive.google.com/drive/folders/126AVR4iacXV3bwK8St66QrUFrYqlRtWS">Estimating Drive</a>')
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js"></script><script defer src="portal-rate-evidence.js"></script></head><body{body_class}><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer">{footer}</p></main>{MASCOT}</body></html>'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{ESC(title)} | JP Cost &amp; Quantity Studio</title><link rel="stylesheet" href="portal.css"><script defer src="portal-carousels.js"></script><script defer src="portal-projects.js"></script><script defer src="portal-directory.js?v=20261228-m04"></script><script defer src="portal-rate-evidence.js"></script></head><body{body_class}><header><div class="brand-line"><span class="brand-mark" aria-hidden="true">Σ</span><strong>JP COST &amp; QUANTITY STUDIO</strong><button type="button" class="motion-toggle" aria-pressed="false">Pause mascot</button></div><nav aria-label="Main navigation">{nav}</nav></header><main><h1>{ESC(title)}</h1><p class="sub">{ESC(subtitle)}</p>{body}<p class="footer">{footer}</p></main>{MASCOT}</body></html>'
 def redirect(target, label):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}">'
@@ -227,6 +227,9 @@ def stage(site):
             (out/path).write_text(body,encoding='utf-8')
         (out/'portal.css').write_text(CSS+EXTRA_CSS+'\n.measurement-table th,.measurement-table td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #000}\n'+MEASUREMENT_CSS,encoding='utf-8')
         public_directory_js=HOME_JS.replace('groups[0].cards.length-2+groups[1].cards.length+groups[2].cards.length','groups[0].cards.length-2')
+        public_directory_js=public_directory_js.replace("fetch('data/'+(root?'home':'registers')+'-links.json')", "fetch('data/'+(root?'home':'registers')+'-links.json?v=20261228-m04',{cache:'no-store'})")
+        public_directory_js=public_directory_js.replace('const groups=d.groups;',"const groups=Array.isArray(d.groups)?d.groups.filter(g=>g.key===(root?'core':'finance')):[];")
+        assert '20261228-m04' in public_directory_js and 'd.groups.filter' in public_directory_js
         assert public_directory_js != HOME_JS
         (out/'portal-directory.js').write_text(public_directory_js,encoding='utf-8')
         (out/'portal-rate-evidence.js').write_text(RATE_JS,encoding='utf-8')
