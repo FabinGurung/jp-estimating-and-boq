@@ -103,7 +103,12 @@ with TemporaryDirectory() as tmp:
     (site/'projects').mkdir()
     (site/'projects'/'old.html').write_text('Archived')
     stage(site)
-    assert [g['key'] for g in json.loads((data/'home-links.json').read_text())['groups']]==['core','wages','workforce']
+    assert [g['key'] for g in json.loads((data/'home-links.json').read_text())['groups']]==['core']
+    assert [g['key'] for g in json.loads((data/'registers-links.json').read_text())['groups']]==['finance']
+    assert [g['key'] for g in json.loads((data/'estimating-workbook-links.json').read_text())['groups']]==['core']
+    restricted_ids={c['url'].split('/d/')[1].split('/')[0] for g in core[1:3] for c in g['cards']}
+    for path in list(site.glob('*.html'))+list(site.glob('*.js'))+list(data.rglob('*.json')):
+        assert not any(file_id in path.read_text(encoding='utf-8') for file_id in restricted_ids), path.name
     assert sum(len(g['cards']) for g in json.loads((data/'rates-links.json').read_text())['groups'])==2
     assert {c['key'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards']} >= {'bbs-column','bbs-footing','bbs-water-tank'}
     assert any(c['key']=='bbs-water-tank' and 'no purchase release' in c['detail'] for g in json.loads((data/'quantity-links.json').read_text())['groups'] for c in g['cards'])
@@ -112,8 +117,10 @@ with TemporaryDirectory() as tmp:
     assert 'id="homeOverview"' in (site/'index.html').read_text()
     assert 'id="approvedWorkbookGalleries"' not in (site/'index.html').read_text()
     assert 'id="registerDirectory"' in (site/'finance.html').read_text()
-    assert 'id="wageSummaries"' in (site/'finance.html').read_text()
-    assert (data/'clean-wage-summaries.json').is_file()
+    assert 'id="workforce-payroll"' in (site/'finance.html').read_text()
+    assert 'id="wageSummaries"' not in (site/'finance.html').read_text()
+    assert not (data/'clean-wage-summaries.json').is_file()
+    assert 'Open the restricted payroll file cabinet' in (site/'finance.html').read_text()
     assert (site/'particle-study.html').is_file()
     assert 'View all ' not in (site/'portal-directory.js').read_text()
     assert 'Work keyword category' in (site/'portal-rate-evidence.js').read_text()
