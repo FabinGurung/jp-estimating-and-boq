@@ -1,0 +1,98 @@
+name: Publish measurement public synchronization milestone
+# One-time immutable release. No scheduled source reads or publication.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-measurement-public-sync-20261229.yml'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: measurement-public-sync-20261229
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 2fbc8d178b65ba09e80d69c34ab2fe74c79a9e7c
+      TAG: measurement-public-sync-v1.0.0-review
+      ROW_SHA: 16a9f6e9b1e12527d1d5453486495fcac77d62658665078d4675a3ccfed5fce9
+      COVERAGE_SHA: c25a109b3ad804a0ddd43029b4ce5dc492063b971c4bc98027d47a4798165c53
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the frozen publishing commit and its completed runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin research/open-estimation-engine-v0.1
+          git merge-base --is-ancestor "$TARGET" FETCH_HEAD
+          for id in 52404321339 52404321354; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" |
+              jq -e --arg sha "$TARGET" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
+          done
+          base="https://fabingurung.github.io/jp-estimating-and-boq"
+          for file in measurement-source-receipt measurement-publication measurement-coverage; do
+            curl -fsSL --retry 2 --max-time 20 "$base/data/$file.json?checkpoint=$TARGET" > "/tmp/$file.json"
+          done
+          python3 - <<'PY'
+          import hashlib,json,os
+          def read(name):
+              with open('/tmp/'+name+'.json',encoding='utf-8') as f:
+                  return json.load(f)
+          def digest(value,sort=False):
+              return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=sort,separators=(',',':')).encode()).hexdigest()
+          receipt=read('measurement-source-receipt')
+          projection=read('measurement-publication')
+          coverage=read('measurement-coverage')
+          assert receipt['buildCommit']==os.environ['TARGET']
+          assert receipt['sourceMode']=='AUTHENTICATED_INDEX_SNAPSHOT'
+          assert receipt['displayRows']==463 and len(projection['rows'])==463
+          assert receipt['displaySha256']==digest(projection['rows'])==os.environ['ROW_SHA']
+          assert receipt['coverageSha256']==digest(coverage,True)==os.environ['COVERAGE_SHA']
+          assert receipt['quantityStates']=={'hold':149,'preliminary':314,'approved':0}
+          assert coverage['matrix']=={'deskScope':189,'otherReview':149,'ownerReadbacks':26,'projectWorkbookPairs':858,'registeredWorkbooks':26,'unmapped':520}
+          assert coverage['reportReview']=={'edition':'R07','heldGroups':43,'registeredReviewGroups':43}
+          print('PASS: exact served commit, row and coverage fingerprints, release gates')
+          PY
+      - name: Create immutable annotated tag and review prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref="refs/tags/$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --tags origin "$ref" >/dev/null; then
+            git fetch origin "$ref:$ref"
+          else
+            status=$?
+            test "$status" -eq 2
+            git tag -a "$TAG" "$TARGET" -m "Measurement Public Synchronization v1.0.0 — review milestone"
+            git push origin "$ref"
+          fi
+          test "$(git cat-file -t "$ref")" = tag
+          test "$(git rev-parse "$ref^{commit}")" = "$TARGET"
+          cat > /tmp/release-notes.md <<'NOTES'
+          # Measurement Public Synchronization v1.0.0 — review milestone
+
+          29 December 2026 (Nepal time). Frozen publication source: `2fbc8d178b65ba09e80d69c34ab2fe74c79a9e7c`.
+
+          - Verified 26 registered specialist workbooks and 33-project portfolio coverage (858 project/workbook combinations).
+          - Refreshed the admitted 463-row display projection through the existing authenticated source index. Exact native readback, row and coverage fingerprints, CI, Pages deployment and served readback passed.
+          - Corrected the generated quantity route, source receipt, historical redirect, current R07 review status and file-cabinet navigation. Reinforcement BBS and concrete QTO remain separate.
+          - 314 preliminary/HOLD rows, 149 HOLD rows, zero approved rows. 520 unmapped, 189 Desk scope-only and 149 other documented review combinations remain gated. R07 has 43 review index entries, all HOLD.
+          - The authorized source owner must refresh the projection after Master changes. Pages authentication is to the restricted source index, not continuous private Master access. No source quantity or sharing permission was changed.
+          - This release freezes public-safe software and display synchronization only, not engineering, procurement, construction, payment or BOQ approval.
+
+          [Quantity portal](https://fabingurung.github.io/jp-estimating-and-boq/quantity-workbooks.html#measurement-control) · [Source receipt](https://fabingurung.github.io/jp-estimating-and-boq/data/measurement-source-receipt.json) · [CI](https://github.com/FabinGurung/jp-estimating-and-boq/actions/runs/52404321339) · [Pages](https://github.com/FabinGurung/jp-estimating-and-boq/actions/runs/52404321354)
+          NOTES
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --target "$TARGET" --prerelease \
+              --title "Measurement Public Synchronization v1.0.0 — review milestone" --notes-file /tmp/release-notes.md
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,url |
+            jq -e --arg tag "$TAG" '.tagName == $tag and .isDraft == false and .isPrerelease == true and (.url|length>0)'
