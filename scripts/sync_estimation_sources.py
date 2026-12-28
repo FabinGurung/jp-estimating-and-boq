@@ -40,7 +40,7 @@ def sheet_rows(session, file_id, a1, label):
                     {'valueRenderOption': 'UNFORMATTED_VALUE'}, label).get('values', [])
 
 
-def read_registry(session, worker_codes=None):
+def find_source_index(session):
     response = get_json(session, 'https://www.googleapis.com/drive/v3/files', {
         'q': f"name = '{INDEX_TITLE}' and mimeType = '{SHEET_MIME}' and trashed = false",
         'fields': 'nextPageToken,files(id,name)', 'pageSize': 100,
@@ -48,7 +48,11 @@ def read_registry(session, worker_codes=None):
     files = response.get('files', [])
     if len(files) != 1 or response.get('nextPageToken'):
         raise SourceHold('Expected exactly one estimating source index')
-    rows = sheet_rows(session, files[0]['id'], "'Sources'!A:G", 'Source index')
+    return files[0]['id']
+
+
+def read_registry(session, worker_codes=None, index_id=None):
+    rows = sheet_rows(session, index_id or find_source_index(session), "'Sources'!A:G", 'Source index')
     if not rows or rows[0] != INDEX_HEADERS:
         raise SourceHold('Source index headers changed')
     registry = {}
@@ -244,34 +248,65 @@ def validate_measurement_rows(rows):
         seen.add(key); safe.append(row)
     return safe
 
-def publish_measurement_projection(session, file_id, site):
+def measurement_fingerprint(value, sort_keys=False):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=sort_keys,
+                                     separators=(',', ':')).encode('utf-8')).hexdigest()
+
+
+def read_measurement_index_snapshot(session, index_id):
+    """The existing source index is accessible to the publisher; it carries only admitted rows."""
+    from measurement_portal import coverage_snapshot
+    ctrl_rows = sheet_rows(session, index_id, "'MEASUREMENT_PUBLICATION_CONTROL'!A1:B9",
+                           'Measurement snapshot control')
+    if not ctrl_rows or ctrl_rows[0] != ['Key', 'Value'] or len(ctrl_rows) != 9:
+        raise SourceHold('Measurement snapshot control shape invalid')
+    if any(len(row) != 2 or not all(isinstance(x, str) for x in row) for row in ctrl_rows[1:]):
+        raise SourceHold('Measurement snapshot control cells invalid')
+    ctrl = dict(ctrl_rows[1:])
+    keys = {'schema','sourceCheckpoint','readAtUtc','displayRows','displaySha256','coverageJson','coverageSha256','scope'}
+    if set(ctrl) != keys or ctrl['schema'] != 'jp.measurement.index-snapshot.v1':
+        raise SourceHold('Measurement snapshot schema invalid')
+    stamp = datetime.fromisoformat(ctrl['readAtUtc'].replace('Z', '+00:00'))
+    if stamp.tzinfo is None or stamp > datetime.now(timezone.utc):
+        raise SourceHold('Measurement snapshot timestamp invalid')
+    version = ctrl['sourceCheckpoint']
+    if not re.match(r'^V[0-9]{6} — AI keyed refresh', version) or PRIVATE.search(version) or len(version) > 250:
+        raise SourceHold('Measurement source checkpoint missing')
+    rows = sheet_rows(session, index_id, "'MEASUREMENT_PUBLICATION'!A1:E", 'Measurement approved projection')
+    safe = validate_measurement_rows(rows)
+    if str(len(safe)) != ctrl['displayRows'] or measurement_fingerprint(safe) != ctrl['displaySha256']:
+        raise SourceHold('Measurement snapshot row count or SHA-256 mismatch')
+    coverage = coverage_snapshot(json.loads(ctrl['coverageJson']))
+    if coverage['readAtUtc'] != ctrl['readAtUtc'] or measurement_fingerprint(coverage, True) != ctrl['coverageSha256']:
+        raise SourceHold('Measurement coverage timestamp or SHA-256 mismatch')
+    if 'matrix' not in coverage or coverage['matrix']['ownerReadbacks'] != len(coverage['modules']):
+        raise SourceHold('Measurement owner catalogue readback incomplete')
+    return safe, version, ctrl['readAtUtc'], coverage
+
+
+def publish_measurement_projection(session, file_id, index_id, site):
+    safe, version, stamp, coverage = read_measurement_index_snapshot(session, index_id)
+    source_mode = 'AUTHENTICATED_INDEX_SNAPSHOT'
     try:
         rows = sheet_rows(session, file_id, "'00_PUBLICATION'!A1:E", 'Measurement projection')
         control = sheet_rows(session, file_id, "'00_PROJECTS'!A2:A2", 'Measurement checkpoint')
     except SourceHold as exc:
         if 'HTTP 403' not in str(exc):
             raise
-        snapshot = json.loads((ROOT/'data/measurement-sheet-snapshot.json').read_text(encoding='utf-8'))
-        if snapshot.get('schema') != 'jp.measurement.publication.v1' or snapshot.get('sourceMode') != 'AI_READ_SHEET_SNAPSHOT':
-            raise SourceHold('Invalid AI-read measurement snapshot')
-        rows = [snapshot['headers'], *snapshot['rows']]
-        control = [[snapshot['sourceCheckpoint']]]
-        read_at = snapshot['readAtUtc']
-        source_mode = 'AI_READ_SHEET_SNAPSHOT'
-        print('Measurement direct service-account read denied; using dated AI-read Sheet snapshot')
+        print('Private Measurement Master not accessible to publisher; verified approved snapshot in existing source index')
     else:
-        read_at = datetime.now(timezone.utc).isoformat()
-        source_mode = 'AUTHENTICATED_SHEET_READ'
-    safe = validate_measurement_rows(rows)
-    version = control[0][0] if len(control)==1 and len(control[0])==1 else ''
-    if not isinstance(version, str) or not re.match(r'^V[0-9]{6} — AI keyed refresh',version) or PRIVATE.search(version) or len(version)>250:
-        raise SourceHold('Measurement source checkpoint missing')
+        if validate_measurement_rows(rows) != safe or control != [[version]]:
+            raise SourceHold('Measurement Master changed; refresh and verify the source-index snapshot before release')
+        source_mode = 'AUTHENTICATED_MASTER_AND_INDEX_READ'
     write_json(site/'data/measurement-publication.json', {'schema':'jp.measurement.publication.v1',
-        'sourceCheckpoint':version, 'readAtUtc':read_at, 'sourceMode':source_mode,
+        'sourceCheckpoint':version, 'readAtUtc':stamp, 'sourceMode':source_mode,
         'headers':MEASUREMENT_HEADERS, 'rows':safe})
-    print('Measurement projection read:', len(safe), 'display-only rows', source_mode)
+    write_json(site/'data/measurement-coverage.json', coverage)
+    print('Measurement projection read:', len(safe), 'display-only rows', source_mode,
+          'SHA256', measurement_fingerprint(safe))
 
-def publish_quantity_and_projects(session, registry, site):
+
+def publish_quantity_and_projects(session, registry, site, index_id):
     # These are registered originals, not engineering approval or procurement authority.
     bbs_ids = [
         ('bbs-slab', 'Slab BBS', '1NWrRJlUr0bZ3TqGE1rYlQDJFaoMK02oqQQvdw0FThL4'),
@@ -320,7 +355,14 @@ def publish_quantity_and_projects(session, registry, site):
     material_id, material_tab, material_mode = registry['project-materials']
     if material_id != '1URJiDyCKxC8Y6TzQmhUwSMQByspG0F9Go4uVwck6VUI' or material_tab != '00_PROJECTS' or material_mode != 'Manual summary':
         raise SourceHold('Project materials workbook identity changed')
-    publish_measurement_projection(session, material_id, site)
+    # The twelve other specialist workbooks are restricted references, not raw public feeds.
+    for key in ('concrete-pcc', 'measurement-excavation', 'measurement-backfilling', 'measurement-soling',
+                'measurement-shuttering', 'measurement-masonry', 'measurement-plaster', 'measurement-paint',
+                'measurement-flooring', 'measurement-tiling', 'measurement-waterproofing', 'measurement-ceiling'):
+        _, tab, mode = registry[key]
+        if mode != 'Restricted reference' or tab != ('07_PROJECT_SUMMARY' if key == 'concrete-pcc' else '00_INDEX'):
+            raise SourceHold('Restricted measurement catalogue contract changed')
+    publish_measurement_projection(session, material_id, index_id, site)
     material_card = {'key':'project-materials','title':'Project Material & Work Summary','detail':'AI-maintained keyed source snapshot; no purchase release','url':f'https://docs.google.com/spreadsheets/d/{material_id}/edit'}
     write_json(site / 'data/quantity-workbook-links.json', {'groups': [
         {'key': 'bbs', 'title': 'Reinforcement BBS', 'cards': cards},
@@ -629,11 +671,12 @@ def sync(site):
     ])
     with AuthorizedSession(credentials) as session:
         worker_codes = {}
-        registry = read_registry(session, worker_codes)
+        index_id = find_source_index(session)
+        registry = read_registry(session, worker_codes, index_id)
         publish_workbook_links(registry, site)
         publish_business_directories(session, registry, site)
         publish_plumbing_comparison(session, registry, site)
-        publish_quantity_and_projects(session, registry, site)
+        publish_quantity_and_projects(session, registry, site, index_id)
         try:
             publish_clean_wages(session, registry, site, worker_codes)
         except SourceHold as exc:
