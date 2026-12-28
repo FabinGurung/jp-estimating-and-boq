@@ -55,6 +55,47 @@ def check_measurement_engines():
 
 check_measurement_engines()
 
+
+def check_index_snapshot():
+    from unittest.mock import patch
+    from sync_estimation_sources import read_measurement_index_snapshot, measurement_fingerprint, publish_measurement_projection
+    root = Path(__file__).resolve().parents[1]
+    snapshot = json.loads((root/'data'/'measurement-sheet-snapshot.json').read_text())
+    coverage = json.loads((root/'data'/'measurement-coverage-snapshot.json').read_text())
+    rows = [MEASUREMENT_HEADERS, *snapshot['rows']]
+    controls = [['Key','Value'], ['schema','jp.measurement.index-snapshot.v1'],
+                ['sourceCheckpoint',snapshot['sourceCheckpoint']], ['readAtUtc',snapshot['readAtUtc']],
+                ['displayRows',str(len(snapshot['rows']))], ['displaySha256',measurement_fingerprint(snapshot['rows'])],
+                ['coverageJson',json.dumps(coverage)], ['coverageSha256',measurement_fingerprint(coverage, True)],
+                ['scope','Display only']]
+    with patch('sync_estimation_sources.sheet_rows', side_effect=[controls, rows]):
+        got = read_measurement_index_snapshot(None, 'fixture')
+        assert got == (snapshot['rows'], snapshot['sourceCheckpoint'], snapshot['readAtUtc'], coverage)
+    tampered = [*controls[:5], ['displaySha256','0'*64], *controls[6:]]
+    with patch('sync_estimation_sources.sheet_rows', side_effect=[tampered, rows]):
+        try:
+            read_measurement_index_snapshot(None, 'fixture')
+            raise AssertionError('Tampered publication accepted')
+        except SourceHold:
+            pass
+    with TemporaryDirectory() as tmp, patch('sync_estimation_sources.sheet_rows',
+            side_effect=[controls, rows, SourceHold('Measurement projection: HTTP 403')]):
+        site = Path(tmp)
+        (site/'data').mkdir()
+        publish_measurement_projection(None, 'private', 'index', site)
+        result = json.loads((site/'data'/'measurement-publication.json').read_text())
+        assert result['sourceMode'] == 'AUTHENTICATED_INDEX_SNAPSHOT' and result['rows'] == snapshot['rows']
+    with TemporaryDirectory() as tmp, patch('sync_estimation_sources.sheet_rows',
+            side_effect=[controls, rows, rows[:-1], [[snapshot['sourceCheckpoint']]]]):
+        try:
+            publish_measurement_projection(None, 'private', 'index', Path(tmp))
+            raise AssertionError('Changed Master accepted')
+        except SourceHold:
+            pass
+
+
+check_index_snapshot()
+
 with TemporaryDirectory() as tmp:
     site=Path(tmp)
     data=site/'data'
@@ -185,6 +226,11 @@ with TemporaryDirectory() as tmp:
     assert memory.count('id="google-sheets-fetched"') == 1
     assert 'quantity-workbooks.html#measurement-control' in memory
     assert 'source-gallery.js' not in (site/'index.html').read_text()
-    assert 'url=quantity-workbooks.html#closed-and-archived-work' in (site/'measurements-boq.html').read_text()
+    assert 'url=quantity-workbooks.html#measurement-control' in (site/'measurements-boq.html').read_text()
+    assert json.loads((data/'measurement-publication.json').read_text())['rows'] == payloads['measurement-publication.json']['rows']
+    assert json.loads((data/'measurement-coverage.json').read_text())['matrix']['projectWorkbookPairs'] == 858
+    assert receipt['quantityStates']['approved'] == 0
+    assert '00_FILE_CABINET' in measurement and 'R07' in measurement
+    assert 'jp-meas-cabinet-01' in memory
     assert not (site/'projects').exists()
 print('Compact portal: measurement routes, source receipt, privacy and historical redirect passed.')
