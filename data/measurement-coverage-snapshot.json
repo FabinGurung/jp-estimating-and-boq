@@ -1,6 +1,6 @@
 {
   "schema": "jp.measurement.coverage.v1",
-  "readAtUtc": "2026-12-15T07:30:25Z",
+  "readAtUtc": "2026-12-28T22:55:47.494Z",
   "registeredProjects": 33,
   "masterProjects": 10,
   "deskProjects": 13,
@@ -147,5 +147,18 @@
       0,
       0
     ]
-  ]
+  ],
+  "matrix": {
+    "registeredWorkbooks": 26,
+    "projectWorkbookPairs": 858,
+    "unmapped": 520,
+    "deskScope": 189,
+    "otherReview": 149,
+    "ownerReadbacks": 26
+  },
+  "reportReview": {
+    "edition": "R07",
+    "registeredReviewGroups": 43,
+    "heldGroups": 43
+  }
 }
