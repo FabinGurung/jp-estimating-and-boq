@@ -111,7 +111,7 @@ def workbook_galleries(bbs_group, concrete_group):
 
 def coverage_snapshot(data):
     keys = {'schema', 'readAtUtc', 'registeredProjects', 'masterProjects', 'deskProjects', 'modules'}
-    if not keys <= set(data) <= keys | {'estimatingIssue', 'staircaseCoverage'} or data['schema'] != 'jp.measurement.coverage.v1':
+    if not keys <= set(data) <= keys | {'estimatingIssue', 'staircaseCoverage', 'matrix', 'reportReview'} or data['schema'] != 'jp.measurement.coverage.v1':
         raise ValueError('Invalid coverage snapshot shape')
     date = datetime.fromisoformat(data['readAtUtc'])
     if date.tzinfo is None:
@@ -144,6 +144,23 @@ def coverage_snapshot(data):
                 or any(type(n) is not int or not 0 <= n <= registered for n in stairs.values())
                 or max(stairs['concreteIssues'], stairs['reinforcementIssues']) > stairs['registeredInBoth']):
             raise ValueError('Invalid staircase coverage')
+    if 'matrix' in data:
+        m = data['matrix']
+        fields = {'registeredWorkbooks','projectWorkbookPairs','unmapped','deskScope','otherReview','ownerReadbacks'}
+        if (not isinstance(m, dict) or set(m) != fields or
+                any(type(n) is not int or n < 0 for n in m.values()) or
+                m['registeredWorkbooks'] != len(COVERAGE_MODULES) or
+                m['ownerReadbacks'] != m['registeredWorkbooks'] or
+                m['projectWorkbookPairs'] != registered * m['registeredWorkbooks'] or
+                m['projectWorkbookPairs'] != m['unmapped'] + m['deskScope'] + m['otherReview']):
+            raise ValueError('Coverage matrix totals do not reconcile')
+    if 'reportReview' in data:
+        r = data['reportReview']
+        if (not isinstance(r, dict) or set(r) != {'edition','registeredReviewGroups','heldGroups'} or
+                not re.fullmatch(r'R[0-9]{2}', r['edition']) or
+                type(r['registeredReviewGroups']) is not int or r['registeredReviewGroups'] < 1 or
+                r['heldGroups'] != r['registeredReviewGroups']):
+            raise ValueError('Report review coverage invalid')
     return data
 
 
@@ -160,6 +177,10 @@ def projection_receipt(publication, coverage):
         'sourceMode': publication['sourceMode'],
         'readAtUtc': publication['readAtUtc'],
         'displayRows': len(rows),
+        'displayProjects': len({PROJECT_DISPLAY_ALIASES.get(row[0], row[0]) for row in rows}),
+        'quantityStates': {'hold': sum(row[4].startswith('HOLD —') for row in rows),
+                           'preliminary': sum(row[4].startswith('PRELIMINARY / HOLD —') for row in rows),
+                           'approved': sum(row[4].startswith('APPROVED —') for row in rows)},
         'displaySha256': sha256(fingerprint).hexdigest(),
         'coverageReadAtUtc': coverage['readAtUtc'],
         'coverageSha256': sha256(coverage_fingerprint).hexdigest(),
@@ -239,6 +260,11 @@ def coverage_view(data):
         f'<p>{data["registeredProjects"]} registered projects. {data["masterProjects"]} have original Master calculation tabs. '
         f'{data["deskProjects"]} have a matching Desk Resources catalogue record.</p>'
         + issue_status +
+        (f'<p id="coverage-matrix">{data["matrix"]["registeredWorkbooks"]} registered specialist workbooks; '
+         f'{data["matrix"]["projectWorkbookPairs"]} project/workbook combinations: '
+         f'{data["matrix"]["unmapped"]} unmapped, {data["matrix"]["deskScope"]} Desk scope-only, '
+         f'{data["matrix"]["otherReview"]} other documented review states. All remain gated; registration is not a measured quantity.</p>'
+         if 'matrix' in data else '') +
         f'<p class="caption">Coverage read {escape(data["readAtUtc"])}. A project row can represent intake or a partial review.</p>'
         '<table class="measurement-table"><thead><tr><th scope="col">Workbook</th>'
         '<th scope="col">Registered project rows</th><th scope="col">Scope status</th></tr></thead>'
@@ -261,8 +287,14 @@ def render(publication, galleries, coverage):
         'data-json="data/quantity-links.json" data-allow-drive-search="true" '
         f'data-expected="{escape(json.dumps(expected), quote=True)}"></div></div>'
     )
-    reading = 'Dated Sheet snapshot' if publication['sourceMode'] == 'AI_READ_SHEET_SNAPSHOT' else 'Authenticated Sheet read'
+    reading = {'AI_READ_SHEET_SNAPSHOT': 'Dated Sheet snapshot',
+               'AUTHENTICATED_INDEX_SNAPSHOT': 'Authenticated approved Sheet snapshot',
+               'AUTHENTICATED_MASTER_AND_INDEX_READ': 'Authenticated Master and snapshot read'}.get(publication['sourceMode'], 'Unverified source mode')
     evidence = f'{reading} · {escape(publication["readAtUtc"])} · {escape(publication["sourceCheckpoint"])}'
+    states = projection_receipt(publication, coverage)['quantityStates']
+    project_count = len({PROJECT_DISPLAY_ALIASES.get(row[0], row[0]) for row in publication['rows']})
+    freshness = ('The approved snapshot is refreshed by the authorized source owner. Authentication of the index does not mean continuous access to the private Master.'
+                 if publication['sourceMode'] == 'AUTHENTICATED_INDEX_SNAPSHOT' else 'The source timestamp is the verified snapshot capture, not a construction release.')
     return (
         f'<nav id="measurement-navigation" class="measurement-sections" aria-label="Measurement topics">{jump}</nav>'
         '<script defer src="measurement-projects.js"></script>'
@@ -270,10 +302,13 @@ def render(publication, galleries, coverage):
         + catalog
         + ''.join(section(*sec, gallery_target(group)) for sec, group in zip(sections[:5], galleries, strict=True))
         + section(*sections[5], f'<p class="caption">{evidence}</p>'
-                  + '<p>All HOLD and alternative rows are excluded from released totals.</p>'
+                  + f'<p id="publication-counts">{len(publication["rows"])} display rows across {project_count} projects: {states["preliminary"]} preliminary/HOLD, {states["hold"]} HOLD, {states["approved"]} approved. All HOLD and alternative rows are excluded from released totals.</p>'
+                  + f'<p class="caption">{escape(freshness)}</p>'
+                  + '<p>For all registered projects and direct member and combined PDFs, open the Measurement Master and select <strong>00_FILE_CABINET</strong> (authorized Drive access required).</p>'
+                  + '<p><a href="https://fabingurung.github.io/jp-drawing-coordination/">Drawing library</a> · <a href="https://fabingurung.github.io/jp-field-desk-library/">Desk and working drawings</a> · <a href="#current-material-report-editions">Report editions</a></p>'
                   + '<p>' + search_link('PROJECT_MATERIAL_AND_WORK_SUMMARY', 'Open Measurement Master') + ' · '
                   + search_link('Fishtail Builders Work Measurement Evidence', 'Open measured-work evidence')
-                  + ' · <a href="data/measurement-source-receipt.json">Source receipt</a></p>'
+                  + ' · <a href="data/measurement-source-receipt.json">Source receipt</a> · <a href="data/measurement-publication.json">Approved display data</a> · <a href="data/measurement-coverage.json">Coverage data</a></p>'
                   + coverage_view(coverage) + project_views(publication))
         + section(*sections[6], '<p><a href="memory-posters.html#jp-meas-norm-01">Measurement Memory Wall</a>'
                   + f' · <a href="{A7_MEMORY_WALL}">A7 Memory Wall</a></p>'
@@ -282,8 +317,10 @@ def render(publication, galleries, coverage):
         + section(*sections[7], '<p>Earlier measurement and project costing records are available through their original custody.</p><p><a href="#current-material-report-editions">Current material planning reports</a></p>'
                   + source_list([('Measurement revision archive', 'Archive & Version History'),
                                  ('Archived Amrit Rawat measurements and BOQ', 'Amrit Rawat Measurements BOQ AOC')]))
-        + section(*sections[8], '<p class="caption">Current controlled residential report review edition R04 · 12 December 2026</p>'
-                  '<ul><li>Type 1: indexed source drawing and quantity atlas.</li>'
+        + section(*sections[8], '<p class="caption">R04 original report types; subsequent R06 foundation summaries and R07 structure-and-storey review packages.</p>'
+                  + (f'<p id="report-review-count">Latest registered {escape(coverage["reportReview"]["edition"])}: {coverage["reportReview"]["registeredReviewGroups"]} combined review/index entries, all REVIEW / HOLD. Direct PDFs remain in authorized Drive custody.</p>'
+                     if 'reportReview' in coverage else '')
+                  + '<ul><li>Type 1: indexed source drawing and quantity atlas.</li>'
                   '<li>Type 2: modular member and trade calculations including updated transverse reinforcement and separate conditional lap allowance.</li>'
                   '<li>Type 3: combined and separate stage material and diameter schedules.</li></ul>'
                   '<p>Base requirements, conditional reserves, external structures and alternatives stay separate. Net purchasing requires confirmed stock, deliveries, scope and engineering approval. Project-specific files and quantities stay in authorized native workbooks and controlled Drive custody. Earlier report editions remain archived. This review status does not supersede the dated public source snapshot above.</p>')
@@ -306,4 +343,7 @@ def memory_rule(posters):
         '<p><a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/docs/MEASUREMENT_STOREY_DELIVERY_V1.md">Reusable procedure and acceptance checklist</a>'
         ' · <a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/docs/MEASUREMENT_PDF_REPRODUCTION_V2.md">Detailed PDF reproduction contract (page recipes, layouts, QA)</a>'
         ' · <a href="https://github.com/FabinGurung/jp-estimating-and-boq/blob/research/open-estimation-engine-v0.1/templates/measurement-delivery/v2/layout.json">Machine-readable layout tokens</a>'
-        f' · <a href="{A7_MEMORY_WALL}#measurement-pdf-standard">A7 memory standard</a></p>')
+        f' · <a href="{A7_MEMORY_WALL}#measurement-pdf-standard">A7 memory standard</a></p>') + section(
+        'jp-meas-cabinet-01', 'Measurement file cabinet and publication',
+        '<p>Keep original BBS, concrete and trade workbooks with their owners. Browse the native Master file cabinet by project, structure and storey; archive older editions by date. Publish only the approved display projection and aggregate coverage, with an exact source receipt. No private source IDs, raw member data or unapproved procurement totals in the public measurement route.</p>'
+        '<p><a href="quantity-workbooks.html#measurement-control">Measurement directory and source receipt</a></p>')
