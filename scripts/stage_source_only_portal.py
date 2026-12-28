@@ -197,7 +197,8 @@ def stage(site):
     measurement = read(site/'data/measurement-publication.json')
     assert measurement['schema']=='jp.measurement.publication.v1'
     assert measurement['headers']==['Project','Level / scope','Module · measure · scenario','Reported quantity','Status']
-    coverage = coverage_snapshot(read(ROOT/'data/measurement-coverage-snapshot.json'))
+    coverage_path = site/'data/measurement-coverage.json'
+    coverage = coverage_snapshot(read(coverage_path if coverage_path.is_file() else ROOT/'data/measurement-coverage-snapshot.json'))
     measurement_receipt = projection_receipt(measurement, coverage)
     normalization_rule = memory_rule(read(ROOT/'memory-posters.json'))
     source_memory = (
@@ -219,7 +220,7 @@ def stage(site):
       'projects.html':page('projects.html','Project accounts by organization','Existing payment and bill summaries, read directly from the working Sheets. Expand a project to view each source separately.','<div id="projectDirectory"><p>Loading project records…</p></div>'),
       'memory-posters.html':page('memory-posters.html','Memory Wall','Decisions and working principles to remember.','<section class="section-card" id="static-modular-discord-20261130"><p class="caption">30 November 2026 · User-approved operating decision</p><h2>Static modules first. Normalize later.</h2><div class="project-grid"><article class="project"><h3>Person-wide payments</h3><p>Maintain each payer’s payments across all projects as a separate workstream.</p></article><article class="project"><h3>Project accounts</h3><p>Maintain project bills, payments and liabilities independently. Same Discord evidence may appear in multiple static snapshots.</p></article><article class="project"><h3>Selected channels only</h3><p>Manually run the relevant notebook. No whole-server message capture, scheduled ingestion or mandatory shared evidence database.</p></article><article class="project"><h3>One accounting authority</h3><p>Preserve source links and capture dates. Reconcile before posting; never double count the same payment within a register. Defer relational normalization.</p></article><article class="project"><h3>One channel, one review document</h3><p>Keep threads inside the channel Doc, with linked contents at the top. Share the original evidence links for human verification first. Only after explicit owner approval may AI prepare the clean statement and reconcile the register. Uncaptured channels remain clearly marked.</p></article></div><p><a href="finance.html#kkg-project-payments">Krishna Kumar Gupta payment workspace ↗</a></p></section>'+source_memory+normalization_rule+contractor_rule),
       'source-sheets.html':redirect('index.html#homeOverview','Open the working source directory'),
-      'measurements-boq.html':redirect('quantity-workbooks.html#closed-and-archived-work','Open the measurement archive'),
+      'measurements-boq.html':redirect('quantity-workbooks.html#measurement-control','Open the measurement directory'),
     }
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(tmp)
@@ -245,6 +246,8 @@ def stage(site):
         write(out/'data/estimating-workbook-links.json',dict(directory,groups=[groups[0]]))
         write(out/'data/estimating-project-directory.json',project)
         write(out/'data/measurement-source-receipt.json',measurement_receipt)
+        write(out/'data/measurement-publication.json',measurement)
+        write(out/'data/measurement-coverage.json',coverage)
         # Restore the previously published PDF evidence, not the old knowledge pages.
         rate_manifest = read(ROOT/'data/rate-source-derived.v0.5.15.json')
         road_manifest = read(ROOT/'data/contractor-work-items.v0.1.json')
@@ -282,7 +285,7 @@ def stage(site):
     assert sorted(p.name for p in site.glob('*.html'))==sorted(list(pages)+['particle-study.html'])
     assert not (site/'projects').exists()
     assert len(list(site.rglob('*.html'))) == len(pages) + 1
-    print('CALCULATION STUDIO PASS: canonical measurement route, dated source receipt and archived route redirect.')
+    print('CALCULATION STUDIO PASS: canonical measurement route, source receipt and legacy measurement redirect.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--site',required=True,type=Path);stage(p.parse_args().site)
