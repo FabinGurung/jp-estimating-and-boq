@@ -1,0 +1,39 @@
+{
+  "schema": "jp.estimation.cabinet.public.v1",
+  "reviewed_date": "2026-12-30",
+  "title": "Drive cabinet and resume",
+  "intro": "Use the native Google Docs Memory Palace and the cabinet directory as the starting point. Sign in with an authorized Google account; access remains governed by Drive.",
+  "sections": [
+    {
+      "title": "Start here — Memory Palace",
+      "description": "Operating principles, prior decisions and the resume procedure in the repository's working Google Doc.",
+      "search": "Memory Palace jp-estimating-and-boq"
+    },
+    {
+      "title": "Complete cabinet directory",
+      "description": "Search the repository's folder and file index, current source locations and verified history.",
+      "search": "JP Estimation Cabinet Directory LIVE V000001"
+    },
+    {
+      "title": "Estimating sources",
+      "description": "Original records, working Sheets, project registers, rate evidence and publication receipts.",
+      "search": "02 Estimating Sources and History"
+    },
+    {
+      "title": "Measurement workbooks",
+      "description": "Separate BBS, concrete QTO, trade QTO and project material summaries.",
+      "search": "01 Measurement LIVE"
+    },
+    {
+      "title": "Company and project cabinets",
+      "description": "Restricted project, finance, vendor, contractor and manpower records; use existing account permissions.",
+      "search": "jp-estimating-and-boq"
+    },
+    {
+      "title": "Archives and version history",
+      "description": "Historical editions, earlier checkpoints and PRE/POST movement receipts, separate from current work.",
+      "search": "90 Repository Cabinet PRE POST"
+    }
+  ],
+  "notice": "GitHub Pages is a reviewed, non-sensitive navigation and publication layer. Live Sheets and private evidence remain in their owning Drive folders. Archived or unadmitted records must not be treated as current authority."
+}
