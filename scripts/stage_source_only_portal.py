@@ -58,7 +58,7 @@ def cabinet_navigation():
     data=read(ROOT/'data/estimation-cabinet-public.v1.json')
     assert set(data)=={'schema','reviewed_date','title','intro','sections','notice'}
     assert data['schema']=='jp.estimation.cabinet.public.v1'
-    assert re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', data['reviewed_date'])
+    assert re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', data['reviewed_date'])
     assert len(data['sections'])==6
     # No source IDs, direct private URLs, account identifiers, financial or worker specifics.
     assert not re.search(r'https?://|@|[A-Za-z0-9_-]{28,}', json.dumps(data, ensure_ascii=False))
